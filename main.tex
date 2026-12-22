@@ -65,63 +65,64 @@
 \vspace{-0.5\baselineskip}
 
 \begin{abstract}
-A polynomial batch of parallel queries strictly accelerates smooth convex minimization on the probability simplex and the $\ell_1$ ball beyond Nesterov's sequential $T^{-2}$ barrier: with unit gradient Lipschitz constant in the $\ell_1$ norm, $T$ adaptive rounds achieve suboptimality $\widetilde{O}(T^{-3})$ in the large-dimension regime, matching our $\widetilde{\Omega}(\min\{\eta^{-1/3},\sqrt{d}\})$ lower bound where $\eta=\eps/L$. In contrast, on the Euclidean ball $B_2^d$ the rate remains $\Theta(T^{-2})$ up to $\sqrt{d}$ depth, and on the hypercube $B_\infty^d$ it is $\widetilde{\Theta}(T^{-1})$ up to $\sqrt{d}$ depth. We determine the exact dimension-accuracy query-depth exponent on every unit $\ell_p$ ball ($1\le p\le\infty$) and on the probability simplex across the entire polynomial-accuracy spectrum $\eta=d^{-\alpha}$ ($\alpha>0$), showing that the exponent is $\min\{\alpha/2,\,(\alpha+2-2/p)/3,\,1/2\}$ for $1\le p\le 2$, $\min\{\alpha p/(p+2),\,1/2\}$ for $2\le p<\infty$, $\min\{\alpha,1/2\}$ for $p=\infty$, and $\min\{\alpha/3,1/2\}$ on the simplex. In particular, the Euclidean rate is $\Theta(d^{2/5})$ at $\eta=d^{-4/5}$ and $\Omega(\sqrt{d\log d})$ for $\alpha>1$, refuting any $\widetilde{O}(d^{1/3})$ depth ceiling.
+A polynomial batch of parallel queries strictly accelerates smooth convex minimization on the probability simplex and the $\ell_1$ ball beyond Nesterov's sequential $T^{-2}$ barrier: with unit gradient Lipschitz constant in the $\ell_1$ norm, $R$ adaptive rounds achieve suboptimality $\widetilde{O}(R^{-3})$ in the large-dimension regime, matching our logarithm-free $\Omega(R^{-3})$ lower bound for all fixed powers $R=d^\theta$ ($0<\theta<1/2$) and our $\widetilde{\Omega}(\min\{\eta^{-1/3},\sqrt{d}\})$ lower bound across the entire spectrum, where $\eta=\eps/L$. In contrast, on the Euclidean ball $B_2^d$ the rate remains $\Theta(R^{-2})$ up to $\sqrt{d}$ depth, and on the hypercube $B_\infty^d$ it is $\Theta(R^{-1})$ in the short range (with no logarithmic loss) up to $\sqrt{d}$ depth. We determine the exact dimension-accuracy query-depth exponent on every unit $\ell_p$ ball ($1\le p\le\infty$) and on the probability simplex across the entire polynomial-accuracy spectrum $\eta=d^{-\alpha}$ ($\alpha>0$): $\min\{\alpha/2,\,(\alpha+2-2/p)/3,\,1/2\}$ for $1\le p\le 2$ (with absolute constants completely uniform as $p\to 1^+$), $\min\{\alpha p/(p+2),\,1/2\}$ for $2\le p<\infty$, $\min\{\alpha,1/2\}$ for $p=\infty$, and $\min\{\alpha/3,1/2\}$ on the simplex. At and above each geometry's critical saturation threshold $\alpha_c(p)$, we further prove sharp transition lower bounds $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha=\alpha_c(p)$ and $\Omega(\sqrt{d\log d})$ for every fixed $\alpha>\alpha_c(p)$ across all $p\in[1,\infty]$ and the simplex (in particular, Euclidean depth is $\Theta(d^{2/5})$ at $\eta=d^{-4/5}$ and $\Omega(\sqrt{d\log d})$ for $\alpha>1$, refuting any $\widetilde{O}(d^{1/3})$ ceiling).
 
-Over arbitrary known compact convex bodies $K\subset\RR^d$ measured in the affine-invariant difference-body norm $D=K-K$, we establish the sharp universal envelopes $\widetilde{\Omega}(\min\{\eta^{-1/3},\sqrt{d}\})$ and $\widetilde{O}(\min\{\eta^{-1},\sqrt{d}\})$, both attained in powers (on simplices and cubes respectively), with uniform saturation to exponent $1/2$ on every body for all $\alpha\ge 3/2$. Finally, in the arbitrarily-high-precision regime with a fixed batch width $Q=\poly(d)$ independent of $\eta$, we refute the classical linear-in-$d$ conjecture $\Omega(\frac{d}{\ln Q}\ln(1/\eta))$ of Nemirovski (1994) and Diakonikolas--Guzm\'an (2020) on every convex body: we prove an unconditional lower bound $\Omega(\sqrt{d/\log((Q+1)d)}\,\log(1/\eta))$ for all $\eta\le\exp(-80\log(10^5(Q+1)d^3))$ and a matching fixed-$\poly(d)$-width upper bound $O(\sqrt{d}\log^{5/2}(2d)[1+\log_+(1/\eta)/\log(2d)])$ on every known body. Our parallel upper bounds in Sections~4--6, 8, and~10 establish parallel oracle query depth (allowing unbounded local computation and free operations on the known body) using exact relative-interior gradient queries (with value-only queries also sufficing in Sections~8 and~10), whereas our lower bounds hold against arbitrary randomized algorithms receiving joint exact values and gradients anywhere in $\RR^d$.
+Over arbitrary known compact convex bodies $K\subset\RR^d$ measured in the affine-invariant difference-body norm $D=K-K$, we establish the sharp universal envelopes $\widetilde{\Omega}(\min\{\eta^{-1/3},\sqrt{d}\})$ and $\widetilde{O}(\min\{\eta^{-1},\sqrt{d}\})$, both attained in powers (on simplices and cubes respectively), with uniform saturation to exponent $1/2$ on every body for all $\alpha\ge 3/2$. Finally, in the arbitrarily-high-precision regime with a fixed batch width $Q=\poly(d)$ independent of $\eta$, we refute the smooth high-probability linear-in-$d$ lower-bound conjecture of Diakonikolas--Guzm\'an (COLT~2019) on every convex body: we prove an unconditional lower bound $\Omega(\sqrt{d/\log((Q+1)d)}\,\log(1/\eta))$ for all $\eta\le\exp(-80\log(10^5(Q+1)d^3))$ and a matching fixed-$\poly(d)$-width upper bound $O(\sqrt{d}\log^{5/2}(2d)[1+\log_+(1/\eta)/\log(2d)])$ on every known body (extending directly to randomized value-oracle continuous convex objectives on the cube). Our parallel upper bounds in Sections~4--6, 8, 10, and~11 establish parallel oracle query depth (allowing unbounded local computation and free operations on the known body) using exact relative-interior gradient queries (with value-only queries also sufficing in Sections~8 and~10), whereas our lower bounds hold against arbitrary randomized algorithms receiving joint exact values and gradients anywhere in $\RR^d$. Accompanying Python scripts check selected analytical identities and finite-dimensional instances without replacing the analytical proofs.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-How many adaptive rounds of polynomially many parallel gradient queries are needed to minimize a convex function with $L$-Lipschitz gradient over a known convex body $K$ of dimension $d$? In the sequential setting ($Q=1$ query per round), the classical theory of Nemirovski, Yudin, and Nesterov resolves the dimension-independent regime across $\ell_p$ balls: optimal error decays as $O(T^{-1})$ on $B_\infty^d$, $O(T^{-1-2/p})$ on $B_p^d$ for $2\le p<\infty$, $O((p-1)^{-1}T^{-2})$ for $1<p\le 2$, and $O(\log(2d)/T^2)$ on $B_1^d$ and the probability simplex $\Delta_d$. When $Q=\poly(d)$ simultaneous queries are allowed in each round, fundamental questions have remained unresolved across the smooth landscape: whether parallel batches can beat Nesterov's $T^{-2}$ barrier on the simplex or $\ell_1$ ball; what exact tradeoff between dimension $d$, accuracy $\eta=\eps/L$, and geometry $p\in[1,\infty]$ governs parallel smooth depth; whether every convex body shares a single dimension-accuracy curve; and whether arbitrarily high precision at fixed width $Q=\poly(d)$ requires $\Omega((d/\log Q)\log(1/\eta))$ rounds as conjectured by Nemirovski~\cite{Nem} and Diakonikolas--Guzm\'an~\cite{DG}.
+How many adaptive rounds of polynomially many parallel gradient queries are needed to minimize a convex function with $L$-Lipschitz gradient over a known convex body $K$ of dimension $d$? In the sequential setting ($Q=1$ query per round), the classical theory of Nemirovski, Yudin, Nesterov, and Guzm\'an--Nemirovski~\cite{Nes,GN15} resolves the deterministic dimension-independent regime across $\ell_p$ balls: optimal error decays as $\Theta(T^{-1})$ on $B_\infty^d$, $\Theta_p(T^{-1-2/p})$ on $B_p^d$ for $2\le p<\infty$, $\Theta_p(T^{-2})$ for $1<p\le 2$, and $\widetilde{\Theta}(T^{-2})$ on $B_1^d$ and the probability simplex $\Delta_d$ (with deterministic lower bounds in~\cite[Proposition~3]{GN15}; see also randomized sequential bounds in~\cite{WS,DG}). When $Q=\poly(d)$ simultaneous queries are allowed in each round, fundamental questions have remained unresolved across the smooth landscape: whether parallel batches can beat Nesterov's $T^{-2}$ barrier on the simplex or $\ell_1$ ball; what exact tradeoff between dimension $d$, accuracy $\eta=\eps/L$, and geometry $p\in[1,\infty]$ governs parallel smooth depth (including uniform behavior as $p\to 1^+$ and the logarithmic behavior at and above each geometry's saturation threshold); whether every convex body shares a single dimension-accuracy curve; and whether arbitrarily high precision at fixed width $Q=\poly(d)$ requires linear-in-$d$ rounds $\Omega((d/\log Q)\log(1/\eta))$ as conjectured in the smooth randomized setting by Diakonikolas--Guzm\'an~\cite[\S 4]{DG19} (analogous to Nemirovski's deterministic value-oracle cube conjecture~\cite{Nem}).
 
-We resolve all four questions completely across $\ell_p$ balls, simplices, and arbitrary known compact convex bodies. Most strikingly, a polynomial batch genuinely changes the smooth convergence exponent on the probability simplex and the $\ell_1$ ball: after $T$ rounds, the optimal parallel error scales as $\widetilde{\Theta}(T^{-3})$ in the large-dimension regime, strictly surpassing Nesterov's sequential $T^{-2}$ rate. On the Euclidean ball $B_2^d$, by contrast, parallel batches yield no power improvement before the $\sqrt{d}$ depth ceiling, where the optimal rate remains $\Theta(T^{-2})$. On the hypercube $B_\infty^d$, the rate stays $\widetilde{\Theta}(T^{-1})$ until $\sqrt{d}$ depth. Consequently, no single dimension-accuracy curve can describe all known convex bodies below the universal saturation threshold $\eta=d^{-3/2}$.
+We resolve all four questions completely across $\ell_p$ balls, simplices, and arbitrary known compact convex bodies. Most strikingly, a polynomial batch genuinely changes the smooth convergence exponent on the probability simplex and the $\ell_1$ ball: after $R$ actual adaptive rounds, the optimal parallel error scales as $\widetilde{O}(R^{-3})$ and $\Omega(R^{-3})$ in the large-dimension regime, strictly surpassing Nesterov's sequential $R^{-2}$ rate. On the Euclidean ball $B_2^d$, by contrast, parallel batches yield no power improvement before the $\sqrt{d}$ depth ceiling, where the optimal rate remains $\Theta(R^{-2})$. On the hypercube $B_\infty^d$, the rate stays $\Theta(R^{-1})$ (without even a logarithmic loss in the short range) until $\sqrt{d}$ depth. Consequently, no single dimension-accuracy curve can describe all known convex bodies below the universal saturation threshold $\eta=d^{-3/2}$.
 
 \subsection{Model, Normalization, and Computational Framing}\label{sec:model}
 
-Let $K\subset\RR^d$ be a known nonempty compact convex set of affine dimension $d\ge 1$ (a singleton requires zero queries). Equip the difference space $E=\aff K-\aff K\cong\RR^d$ with a norm $\|\cdot\|$ and dual norm $\|\cdot\|_*$. An objective $f:K\to\RR$ is convex and $L$-smooth ($L>0$) with respect to $\|\cdot\|$ if it is continuously differentiable on $\ri K$ with gradient extending continuously to $K$ and satisfying
+Let $K\subset\RR^d$ be a known nonempty compact convex set of affine dimension $d\ge 1$ (a singleton requires zero queries). Equip the difference space $E=\aff K-\aff K\cong\RR^d$ with a norm $\|\cdot\|$ and dual norm $\|\cdot\|_*$. An objective $f:K\to\RR$ is convex and $L$-smooth ($L>0$) with respect to $\|\cdot\|$ if it is \emph{continuous on the compact set $K$}, continuously differentiable on $\ri K$, and its gradient extends continuously to $K$ and satisfies
 \[
  \|\nabla f(x)-\nabla f(y)\|_*\le L\|x-y\|\qquad\text{for all }x,y\in K.
 \]
-We place no a priori bound on the affine part of $f$, and write $\eta=\eps/L$ for the dimensionless target accuracy; dividing $f$ by $L$ reduces to $L=1$ throughout unless stated otherwise. For specific geometries, $B_p^d=\{x\in\RR^d:\|x\|_p\le 1\}$ carries its defining norm $\|\cdot\|_p$, and the probability simplex $\Delta_m=\{x\in\RR_{\ge 0}^m:\sum_{i=1}^m x_i=1\}$ (of affine dimension $d=m-1$) carries the $\ell_1$ norm. For an arbitrary compact convex body $K$ of affine dimension $d$, following~\cite{PWGen}, we normalize displacements by the affine-invariant difference body $D=K-K$, whose gauge $\|\cdot\|_D$ gives $K$ diameter $1$ and whose dual norm is the support function $h_D(g)=\sup_{z\in D}\langle g,z\rangle$. On symmetric norm balls, passing to $D=2B$ rescales $L$ by $4$; on a probability simplex, $\|\cdot\|_D$ is total variation (half the $\ell_1$ norm). Numerical constants absorb these normalization factors.
+Equivalently, any convex function differentiable on $\ri K$ whose interior gradient is $L$-Lipschitz admits a unique continuous extension to $K$ (which necessarily attains its minimum on the compact set $K$), and we identify $f$ with this continuous extension on $\partial K$ so that boundary values are controlled by interior limits and cannot exhibit jumps. We place no a priori bound on the affine part of $f$, and write $\eta=\eps/L$ for the dimensionless target accuracy; dividing $f$ by $L$ reduces to $L=1$ throughout unless stated otherwise. For specific geometries, $B_p^d=\{x\in\RR^d:\|x\|_p\le 1\}$ carries its defining norm $\|\cdot\|_p$, and the probability simplex $\Delta_m=\{x\in\RR_{\ge 0}^m:\sum_{i=1}^m x_i=1\}$ (of affine dimension $d=m-1$) carries the $\ell_1$ norm. For an arbitrary compact convex body $K$ of affine dimension $d$, following~\cite{PWGen}, we normalize displacements by the affine-invariant difference body $D=K-K$, whose gauge $\|\cdot\|_D$ gives $K$ diameter $1$ and whose dual norm is the support function $h_D(g)=\sup_{z\in D}\langle g,z\rangle$. On symmetric norm balls, passing to $D=2B$ rescales $L$ by $4$; on a probability simplex, $\|\cdot\|_D$ is total variation (half the $\ell_1$ norm). Numerical constants absorb these normalization factors.
 
 \lead{Parallel oracle model}
-A randomized parallel algorithm of depth $R$ and batch width $Q$ operates against an oblivious objective $f$ fixed before drawing the algorithm's private random coins. In each round $r=1,\dots,R$, based on the prior transcript and its internal randomness, the algorithm submits at most $Q$ query points simultaneously and receives exact oracle replies before proceeding to round $r+1$, outputting a feasible point $\hat x\in K$ after round $R$. All upper bounds in this paper query exclusively \emph{exact relative-interior gradients} $\nabla f(x)$ at points $x\in\ri K$ (and in Sections~\ref{sec:high-acc} and~\ref{sec:fixed-width}, exact function values alone also suffice; see Section~\ref{sec:conv}), and return a feasible output on every execution path. All lower bounds hold even against algorithms receiving \emph{joint exact function values and gradients} $(f(x),\nabla f(x))$ at arbitrary centers $x\in\RR^d$ outside $K$, for globally convex $L$-smooth objectives.
+A randomized parallel algorithm of depth $R$ and batch width $Q$ operates against an oblivious objective $f$ fixed before drawing the algorithm's private random coins. In each round $r=1,\dots,R$, based on the prior transcript and its internal randomness, the algorithm submits at most $Q$ query points simultaneously and receives exact oracle replies before proceeding to round $r+1$, outputting a feasible point $\hat x\in K$ after round $R$. All upper bounds in this paper query exclusively \emph{exact relative-interior gradients} $\nabla f(x)$ at points $x\in\ri K$ (and in Sections~\ref{sec:high-acc} and~\ref{sec:fixed-width}, exact relative-interior function values alone also suffice via the forward-difference localization of Section~\ref{sec:conv}), and return a feasible output on every execution path. All lower bounds hold even against algorithms receiving \emph{joint exact function values and gradients} $(f(x),\nabla f(x))$ at arbitrary centers $x\in\RR^d$ outside $K$, for globally convex $C^1$ $L$-smooth objectives.
 
 \lead{Error criteria and query-depth framing}
-We consider both standard guarantees (assuming measurability of the relevant loss or event): (i) \emph{high-probability}: $\PP(f(\hat x)-\min_{K} f\le\eps)\ge 2/3$; and (ii) \emph{expected-error}: $\EE[f(\hat x)-\min_{K} f]\le\eps$. All main theorems below hold for both criteria. Importantly, our parallel upper bounds in Sections~\ref{sec:posterior}--\ref{sec:small-p}, \ref{sec:high-acc}, and~\ref{sec:fixed-width} establish \emph{parallel oracle query depth}: local computation, exact finite minimax strategy selection, and geometric operations on the known body $K$ are treated as free, with no polynomial-time implementation claim for the minimax or cutting-plane steps. We contrast these information-theoretic query-depth upper bounds explicitly with the polynomial-time sequential baselines reviewed in Section~\ref{sec:seq}.
+We consider both standard guarantees (assuming measurability of the relevant loss or event): (i) \emph{high-probability}: $\PP(f(\hat x)-\min_{K} f\le\eps)\ge 2/3$; and (ii) \emph{expected-error}: $\EE[f(\hat x)-\min_{K} f]\le\eps$. All main theorems below hold for both criteria. Importantly, our parallel upper bounds in Sections~\ref{sec:posterior}--\ref{sec:small-p}, \ref{sec:high-acc}, \ref{sec:fixed-width}, and~\ref{sec:uniform-p} establish \emph{parallel oracle query depth}: local computation, exact finite minimax strategy selection, and geometric operations on the known body $K$ are treated as free, with no polynomial-time implementation claim for the minimax or cutting-plane steps. We contrast these information-theoretic query-depth upper bounds explicitly with the polynomial-time sequential baselines reviewed in Section~\ref{sec:seq}.
 
 Throughout, $\widetilde{O}$, $\widetilde{\Omega}$, and $\widetilde{\Theta}$ suppress factors polynomial in $\log(2d/\eta)$. For dimension-exponent statements we consider $d\to\infty$ with $\eta=d^{-\alpha}$ for fixed $\alpha>0$ and fixed $p\in[1,\infty]$, where an exponent $\theta$ means depth $d^{\theta+o(1)}$. For the power laws in Theorems~\ref{thm:lp} and~\ref{thm:bodies}, the upper-bound batch width is $\poly(d,1/\eta)$ (hence a fixed polynomial in $d$ at each fixed $\alpha>0$), while the lower bounds hold for every fixed polynomial width $Q\le d^a$. Theorems~\ref{thm:high-prec-lb} and~\ref{thm:fixed-width-ub} explicitly treat the regime where $Q=\poly(d)$ is fixed independently of $\eta$ and $\log(1/\eta)$ may grow arbitrarily fast.
 
 \subsection{Main Results}\label{sec:results}
 
 \begin{theorem}[Parallel smooth query depth on $\ell_p$ balls and the simplex]\label{thm:lp}
-Under the exact relative-interior gradient model (parallel oracle query depth with unbounded local computation for the upper bounds, and arbitrary global joint value-gradient queries for the lower bounds), for every fixed $p\in[1,\infty]$ and fixed $\alpha>0$ with $\eta=\eps/L=d^{-\alpha}$, the randomized query depth with sufficiently large polynomial batch width $Q=\poly(d,1/\eta)$ (upper bounds) and any fixed polynomial batch width $Q=\poly(d)$ (lower bounds) satisfies Table~\ref{tab:lp} under both the probability-$2/3$ and expected-error criteria.
+Under the exact relative-interior gradient model (parallel oracle query depth with unbounded local computation for the upper bounds, and arbitrary global joint value-gradient queries for the lower bounds), for every fixed $p\in[1,\infty]$ and fixed $\alpha>0$ with $\eta=\eps/L=d^{-\alpha}$, the randomized query depth with sufficiently large polynomial batch width $Q=\poly(d,1/\eta)$ (upper bounds) and any fixed polynomial batch width $Q\le d^a$ (lower bounds, for $d\ge d_0(a)$) satisfies Table~\ref{tab:lp} under both the probability-$2/3$ and expected-error criteria. Moreover, at each geometry's critical threshold $\alpha_c(p)$ listed in Table~\ref{tab:lp}, the depth is at least $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha=\alpha_c(p)$ and at least $\Omega(\sqrt{d\log d})$ for every fixed $\alpha>\alpha_c(p)$.
 \end{theorem}
 
 \begin{table}[t]
 \centering
-\caption{Parallel smooth query depth on unit $\ell_p$ balls and the $d$-dimensional probability simplex at dimensionless accuracy $\eta=\eps/L=d^{-\alpha}$ (fixed $p\in[1,\infty]$ and fixed $\alpha>0$).}
+\caption{Parallel smooth query depth on unit $\ell_p$ balls and the $d$-dimensional probability simplex at dimensionless accuracy $\eta=\eps/L=d^{-\alpha}$ (fixed $p\in[1,\infty]$ and fixed $\alpha>0$), together with each geometry's saturation threshold $\alpha_c(p)$ (Theorem~\ref{thm:ordered-trans}).}
 \label{tab:lp}
 \smallskip
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}lll@{}}
+\small
+\begin{tabular}{@{}llll@{}}
 \toprule
-Geometry & Depth up to $\poly\log(2d/\eta)$ & Dimension exponent $\theta(\alpha,p)$ \\
+Geometry & Depth up to $\poly\log(2d/\eta)$ & Exponent $\theta(\alpha,p)$ & Threshold $\alpha_c(p)$ \\
 \midrule
-$B_p^d$, $1\le p\le 2$ & $\min\bigl\{\eta^{-1/2},\,(d^{2-2/p}/\eta)^{1/3},\,\sqrt{d}\bigr\}$ & $\min\bigl\{\alpha/2,\,(\alpha+2-2/p)/3,\,1/2\bigr\}$ \\
-$B_p^d$, $2\le p<\infty$ & $\min\bigl\{\eta^{-p/(p+2)},\,\sqrt{d}\bigr\}$ & $\min\bigl\{\alpha p/(p+2),\,1/2\bigr\}$ \\
-$B_\infty^d$ ($p=\infty$) & $\min\bigl\{\eta^{-1},\,\sqrt{d}\bigr\}$ & $\min\{\alpha,\,1/2\}$ \\
-Simplex $\Delta_{d+1}$ (dim.\ $d$) & $\min\bigl\{\eta^{-1/3},\,\sqrt{d}\bigr\}$ & $\min\{\alpha/3,\,1/2\}$ \\
+$B_p^d$, $1\le p\le 2$ & $\min\bigl\{\eta^{-1/2},\,(d^{2-2/p}/\eta)^{1/3},\,\sqrt{d}\bigr\}$ & $\min\bigl\{\tfrac{\alpha}{2},\,\tfrac{\alpha+2-2/p}{3},\,\tfrac{1}{2}\bigr\}$ & $\max\bigl(1,\,\tfrac{2}{p}-\tfrac{1}{2}\bigr)$ \\
+$B_p^d$, $2\le p<\infty$ & $\min\bigl\{\eta^{-p/(p+2)},\,\sqrt{d}\bigr\}$ & $\min\bigl\{\tfrac{\alpha p}{p+2},\,\tfrac{1}{2}\bigr\}$ & $\tfrac{1}{2}+\tfrac{1}{p}$ \\
+$B_\infty^d$ ($p=\infty$) & $\min\bigl\{\eta^{-1},\,\sqrt{d}\bigr\}$ & $\min\bigl\{\alpha,\,\tfrac{1}{2}\bigr\}$ & $\tfrac{1}{2}$ \\
+Simplex $\Delta_{d+1}$ (dim.\ $d$) & $\min\bigl\{\eta^{-1/3},\,\sqrt{d}\bigr\}$ & $\min\bigl\{\tfrac{\alpha}{3},\,\tfrac{1}{2}\bigr\}$ & $\tfrac{3}{2}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Several structural consequences of Theorem~\ref{thm:lp} deserve highlighting:
+Several structural and sharp refinements beyond exponents deserve highlighting:
 \begin{itemize}
 \setlength{\itemsep}{2pt}
-\item \textbf{Genuine parallel acceleration for $1\le p<4/3$:} The middle branch $(\alpha+2-2/p)/3$ strictly beats both $\alpha/2$ and $1/2$ precisely when $1\le p<4/3$ and $4(1-1/p)<\alpha<2/p-1/2$. At $p=1$ and on $\Delta_{d+1}$, it governs the entire pre-saturation range $0<\alpha<3/2$, delivering error $\widetilde{O}(T^{-3})$ in $T$ parallel rounds versus Nesterov's sequential $\widetilde{\Theta}(T^{-2})$.
-\item \textbf{Refutation of a $\widetilde{O}(d^{1/3})$ Euclidean ceiling:} On $B_2^d$, the exact depth is $\Theta(\eta^{-1/2})$ (without logarithmic factors) for every $0<\alpha<1$---for example, $\Theta(d^{2/5})$ at $\alpha=4/5$, strictly exceeding $d^{1/3}$ well before $\sqrt{d}$ depth. For every fixed $\alpha>1$, the Euclidean lower bound sharpens to $\Omega(\sqrt{d\log d})$ (Section~\ref{sec:euclid-lb}).
-\item \textbf{Tight sequential-matching regime for $p\ge 2$:} For fixed finite $p\ge 2$ and $\alpha<(1+2/p)/2$, our lower bound~\eqref{eq:disjoint-lb} and sequential acceleration (Section~\ref{sec:seq}) even match up to constant factors independent of $d$ and $\eta$.
+\item \textbf{Genuine parallel acceleration for $1\le p<4/3$, matching $\Omega(R^{-3})$ lower bound, and uniform constants as $p\to 1^+$:} The middle branch $(\alpha+2-2/p)/3$ strictly beats both $\alpha/2$ and $1/2$ precisely when $1\le p<4/3$ and $4(1-1/p)<\alpha<2/p-1/2$. On $\Delta_{d+1}$ and $B_1^d$, Theorem~\ref{thm:simplex-ub} achieves error $O(\log(2m)\log(2T)/T^3)$ in $O(T\log(2m))$ rounds---that is, $\widetilde{O}(R^{-3})$ error in $R$ actual adaptive rounds, strictly surpassing Nesterov's sequential $\widetilde{\Theta}(R^{-2})$ barrier---while Theorem~\ref{thm:simplex-lb} (Section~\ref{sec:simplex-lb}) proves a matching logarithm-free lower bound $\Omega(R^{-3})$ for every fixed power $R=d^\theta$ ($0<\theta<1/2$). Furthermore, Theorem~\ref{thm:uniform-p} (Section~\ref{sec:uniform-p}) removes all $1/(p-1)$ blow-up as $p\to 1^+$, yielding error $O(\log^4(2dT)/T^3)$ in $O(T\log^4(2dT))$ rounds with absolute constants for $1<p\le 1+1/\log(2d)$, and $O(\log^{11}(2dT)D_p^2/T^3)$ uniformly across all $1<p\le 2$.
+\item \textbf{Logarithm-free short-range optimality across $2\le p\le\infty$ (including $B_\infty^d$):} Using an asymmetric ordered maximum $D_\gamma$, Theorem~\ref{thm:ordered-trans}(a) (Section~\ref{sec:ordered-trans}) removes the $\log N$ factor in Proposition~\ref{prop:disjoint-lb} to prove the exact bound $cN^{-1-2/p}$ for \emph{all} $2\le p\le\infty$ (including $c/N$ on the hypercube $B_\infty^d$) whenever $d\ge CN^2\log(2N(Q+1))$, matching Frank--Wolfe (Proposition~\ref{prop:fw}) and sequential acceleration (Proposition~\ref{prop:seq-acc}) up to absolute constants for every fixed $2\le p\le\infty$ and $\alpha<\alpha_c(p)$.
+\item \textbf{Universal transition lower bounds across all $p\in[1,\infty]$ and refutation of a $\widetilde{O}(d^{1/3})$ Euclidean ceiling:} On $B_2^d$, the exact depth is $\Theta(\eta^{-1/2})$ for $0<\alpha<1$ (e.g.\ $\Theta(d^{2/5})$ at $\alpha=4/5$, strictly exceeding $d^{1/3}$). More generally, via multi-group orthogonal and reused sparse-block constructions, Theorem~\ref{thm:ordered-trans}(b) (Section~\ref{sec:ordered-trans}) proves $\Omega(\sqrt{d/\log d}\,\log\log d)$ rounds at $\alpha=\alpha_c(p)$ and $\Omega(\sqrt{d\log d})$ rounds for every fixed $\alpha>\alpha_c(p)$, simultaneously for every fixed $p\in[1,\infty]$ and the simplex $\Delta_{d+1}$.
 \end{itemize}
 
 \begin{figure}[t]
@@ -138,7 +139,7 @@ Several structural consequences of Theorem~\ref{thm:lp} deserve highlighting:
   % (1, 0)     -> (5.4, 0)
 
   % Shaded regions
-  % Universal saturation: alpha >= alpha_sat(p)
+  % Universal saturation: alpha >= alpha_c(p)
   \fill[slatefill] (0,1.3) -- (2.7,2.6) -- (4.05,2.6) -- (5.4,3.9) -- (5.4,5.0) -- (0,5.0) -- cycle;
   % p >= 2 sequential-matching
   \fill[sandfill] (0,0) -- (2.7,0) -- (2.7,2.6) -- (0,1.3) -- cycle;
@@ -171,7 +172,8 @@ Several structural consequences of Theorem~\ref{thm:lp} deserve highlighting:
   }
 
   % Region labels
-  \node[align=center, text=ink] at (2.7, 4.38) {\textbf{Saturation regime}\\$\theta = \tfrac12$ (all bodies for $\alpha\ge\tfrac32$)};
+  \node[align=center, text=ink] at (2.7, 4.42) {\textbf{Saturation regime} ($\alpha>\alpha_c(p)$)\\{\scriptsize$\theta = \tfrac12$,\quad $\Omega(\sqrt{d\log d})$ (all $p$ \& $\Delta_d$)}};
+  \node[align=center, text=ink] at (1.35, 2.38) {\scriptsize$\alpha=\alpha_c(p)$};
   \node[align=center] at (1.35, 0.90) {\scriptsize$p\ge 2$\\$\theta=\dfrac{\alpha p}{p+2}$};
   \node[align=center] at (3.62, 0.85) {\scriptsize Nesterov\\[-1pt]\scriptsize$\theta=\dfrac{\alpha}{2}$};
   \node[align=center, text=accentgreen] at (4.88, 2.25) {\tiny\textbf{Parallel}\\[-2pt]\tiny\textbf{speedup}\\[1pt]{\scriptsize$\frac{\alpha+2-\frac{2}{p}}{3}$}};
@@ -247,7 +249,7 @@ Several structural consequences of Theorem~\ref{thm:lp} deserve highlighting:
   \node[below] at (2.7,-1.05) {(b) Depth exponent $\theta(\alpha,p)$ vs.\ $\alpha$};
 \end{scope}
 \end{tikzpicture}
-\caption{Complete smooth parallel query-depth phase diagram at dimensionless accuracy $\eta=\eps/L=d^{-\alpha}$. \textbf{(a)}~In the $(1/p,\alpha)$ plane, all regime transitions are exact straight lines meeting at $(0,\tfrac12)$, $(\tfrac12,1)$, $(\tfrac34,1)$, $(1,\tfrac32)$, and $(1,0)$; the parallel speedup wedge ($1\le p<4/3$) beats Nesterov's $T^{-2}$ rate, reaching $T^{-3}$ on $B_1^d$ and $\Delta_d$. \textbf{(b)}~Depth exponent $\theta(\alpha,p)$ across representative geometries; the shaded envelope between $p=1$ (simplex) and $p=\infty$ (cube) encloses every known compact convex body and collapses to $\theta=1/2$ for all $\alpha\ge 3/2$.}
+\caption{Complete smooth parallel query-depth phase diagram at dimensionless accuracy $\eta=\eps/L=d^{-\alpha}$. \textbf{(a)}~In the $(1/p,\alpha)$ plane, all regime transitions are exact straight lines meeting at $(0,\tfrac12)$, $(\tfrac12,1)$, $(\tfrac34,1)$, $(1,\tfrac32)$, and $(1,0)$; along the upper boundary $\alpha=\alpha_c(p)$ the depth is $\Omega(\sqrt{d/\log d}\,\log\log d)$ and above it $\Omega(\sqrt{d\log d})$ for every $p\in[1,\infty]$ and $\Delta_d$, while the parallel speedup wedge ($1\le p<4/3$) beats Nesterov's $T^{-2}$ rate and reaches $\widetilde{O}(R^{-3})$ and $\Omega(R^{-3})$ on $B_1^d$ and $\Delta_d$. \textbf{(b)}~Depth exponent $\theta(\alpha,p)$ across representative geometries; the shaded envelope between $p=1$ (simplex) and $p=\infty$ (cube) encloses every known compact convex body and collapses to $\theta=1/2$ for all $\alpha\ge 3/2$.}
 \label{fig:phase}
 \end{figure}
 
@@ -287,30 +289,30 @@ Together, Theorems~\ref{thm:high-prec-lb} and~\ref{thm:fixed-width-ub} determine
 
 \subsection{Relation to Prior Art and Literature Discrepancies}\label{sec:prior}
 
-Our results resolve three prominent technical discrepancies and open conjectures in the parallel convex optimization literature, and build transparently upon prior non-smooth constructions:
+Our results resolve three distinct technical discrepancies and open conjectures in the parallel convex optimization literature, and relate transparently to prior and contemporary works:
 
 \begin{enumerate}
 \setlength{\itemsep}{3pt}
-\item \textbf{Smooth parallel complexity on $\Delta_m$ and $B_1^d$ (Diakonikolas--Guzm\'an~\cite{DG}).}
-In~\cite[Theorem~15, p.~29]{DG} (see also the preprint \texttt{arXiv:1811.01903}), a reduction from $1$-smooth to $1$-Lipschitz objectives on $\ell_p$ balls (including $p=1$ and the simplex) was used to assert an $\Omega(\eta^{-1/2})$ parallel smooth lower bound matching sequential Nesterov acceleration. That reduction rescales the accuracy parameter linearly as $\eps'=2\eps\sqrt{T}$ rather than quadratically as $\eps(2\sqrt{T})^2=4\eps T$: under radial rescaling by $R=2\sqrt{T}$, gradient-Lipschitzness scales quadratically in $R$ relative to function Lipschitzness. Replacing $2\eps\sqrt{T}$ by the true quadratic scaling $4\eps T$ drops the implied lower bound from $\Omega(\eta^{-1/2})$ to $\Omega(\eta^{-1/3})$. Our Sections~\ref{sec:posterior}--\ref{sec:simplex} prove that this drop is not an artifact of the reduction: polynomial parallel batches genuinely achieve error $\widetilde{O}(T^{-3})$ ($\widetilde{O}(\eta^{-1/3})$ rounds) on $\Delta_m$ and $B_1^d$, strictly beating sequential Nesterov acceleration and matching our lower bounds in Sections~\ref{sec:dense-lb} and~\ref{sec:universal-lb}.
+\item \textbf{Smooth parallel complexity on $B_1^d$ (Diakonikolas--Guzm\'an~\cite{DG}).}
+In~\cite[Theorem~15, p.~19 and p.~29]{DG} (preprint \texttt{arXiv:1811.01903}), Diakonikolas and Guzm\'an state a randomized parallel lower bound with exponent $2/5$ for $1$-smooth objectives ($\kappa=1$) on domains $X\supseteq B_p^d$ ($1\le p\le 2$), explicitly noting their gap to $1/2$ (and not stating a theorem for the simplex). Their reduction on p.~29 from $1$-smooth to $1$-Lipschitz objectives conflicts with their Remark~4 on p.~9: under radial rescaling by $R=2\sqrt{T}$, gradient smoothness scales quadratically in $R$, so substituting the true $\eps'=4\eps T$ (rather than $2\eps\sqrt{T}$) into the two terms of their p.~29 argument yields, suppressing logarithms, $\min\{1/(\eps T),\,\eps^2 T^3\}$, whose balance gives $T\asymp\eps^{-3/4}$ (exponent $1/4$, while reaching exponent $1/3$ requires a sharper construction). More decisively, our Theorem~\ref{thm:simplex-ub} directly contradicts~\cite[Theorem~15]{DG} at $p=1$: setting $p=1$, $d=\lceil\eps^{-2}\rceil$ (which satisfies their dimension hypothesis), fixed confidence, and sufficiently large polynomial batch width $Q=\poly(d,1/\eps)$, and appending the output as a final probe with coins fixed per input distribution to match their~\S 1.4.3 model, Theorem~\ref{thm:simplex-ub} solves $1$-smooth minimization on $B_1^d$ in $\widetilde{O}(\eps^{-1/3})$ parallel rounds versus their stated $\widetilde{\Omega}(\eps^{-2/5})$ lower bound. Moreover, Theorem~\ref{thm:simplex-lb} proves a matching logarithm-free $\Omega(R^{-3})$ lower bound on $B_1^d$ and $\Delta_m$.
 
 \item \textbf{Endpoint degeneration at $p=1$ (Contreras, Guzm\'an, and Mart\'inez-Rubio~\cite{CGMR}).}
-The non-Euclidean high-order smooth lower-bound framework of Contreras, Guzm\'an, and Mart\'inez-Rubio~\cite[Appendix~E]{CGMR} (preprint \texttt{arXiv:2411.08987v2}) relies on a concentration parameter $\tilde{M}=d^{2/p^*}$, where $1/p+1/p^*=1$. At the endpoint $p=1$ ($p^*=\infty$), one has $\tilde{M}=d^0=1$, which renders their condition~(iv) vacuous. A naive extrapolation of their interior-$p$ lower-bound formula to $p=1$ therefore misses the $\widetilde{\Theta}(\eta^{-1/3})$ speedup; our Theorem~\ref{thm:lp} shows that the true transition occurs smoothly across the entire range $1\le p<4/3$.
+The published COLT~2025 paper~\cite{CGMR} is a one-page extended abstract; the full preprint (\texttt{arXiv:2411.08987v2}, pp.~11 and 42--45) explicitly claims the $1/2$ endpoint at $p=1$ as an application of their Theorem~26. Their non-Euclidean high-order framework relies on a concentration parameter $\widetilde{M}=d^{2/p^*}$ ($1/p+1/p^*=1$). At $p=1$ ($p^*=\infty$), one has $\widetilde{M}=1$, under which their condition Theorem~26(iv) requires $\Theta\ge 64T\sqrt{\log(TK/\eta)}$---impossible on the unit ball where $\Theta\le 1$. Thus their conditional theorem itself survives, while its application to the $p=1$ endpoint fails; our Theorem~\ref{thm:lp} shows that the true parallel exponent decreases continuously across $1\le p<4/3$ down to $1/3$ at $p=1$.
 
-\item \textbf{High-precision linear-in-$d$ conjecture (Nemirovski~\cite{Nem}; Diakonikolas--Guzm\'an~\cite[\S 5]{DG}).}
-Motivated by classical cutting-plane lower bounds, Nemirovski~\cite{Nem} and Diakonikolas--Guzm\'an~\cite[\S 5]{DG} conjectured that minimizing a convex function to arbitrarily small tolerance $\eta$ with $Q$ parallel queries per round requires $\Omega(\frac{d}{\ln Q}\ln(1/\eta))$ rounds---linear in the dimension $d$. Likewise, in the smooth Euclidean regime, parallelizing ball-optimization methods (cf.~\cite{BJLLS,Ball,ReSQue,JST}) suggested a potential $\widetilde{O}(d^{1/3})$ depth cap. Our Section~\ref{sec:euclid-lb} refutes the $\widetilde{O}(d^{1/3})$ cap already at $\eta=d^{-4/5}$ (exact depth $\Theta(d^{2/5})$), while Theorems~\ref{thm:high-prec-lb} and~\ref{thm:fixed-width-ub} completely refute the linear-in-$d$ conjecture on every convex body, establishing the tight $\sqrt{d}$-scaled growth $\widetilde{\Theta}(\sqrt{d}\,\log(1/\eta))$ across all tolerances at fixed width $Q=\poly(d)$.
+\item \textbf{High-precision linear-in-$d$ conjecture and smooth ceilings~\cite{DG19,DG,Nem,BJLLS}.}
+In the smooth setting, Diakonikolas--Guzm\'an~\cite[\S 4, p.~12]{DG19} expressly conjecture a high-probability parallel lower bound with linear dimension dependence and denominator $\ln(K/\gamma)$. At fixed confidence, sufficiently large polynomial batch width $Q=\poly(d)$, and arbitrarily high precision, Theorem~\ref{thm:fixed-width-ub} refutes this smooth randomized conjecture on every convex body: the coefficient of $\log(1/\eta)$ is $O(\sqrt{d}\log^{3/2}(2d))=o(d/\log d)$. By contrast,~\cite[\S 5]{DG} discusses the nonsmooth hypercube and Nemirovski~\cite{Nem} concerns \emph{deterministic} worst-case continuous convex objectives valued in $[0,1]$ on the cube; a randomized smooth upper bound does not refute a deterministic worst-case conjecture, though Section~\ref{sec:fixed-width} also yields the same $O(\sqrt{d}\log^{5/2}(2d)[1+\log_+(1/\eta)/\log(2d)])$ bound for \emph{randomized} value-oracle continuous convex objectives on the cube (Corollary~\ref{cor:value-cube}). In the Euclidean regime, Bubeck--Jiang--Lee--Li--Sidford~\cite[\S 1.2]{BJLLS} conjecture an accuracy-dependent nonsmooth rate (not a uniform smooth $d^{1/3}$ ceiling), whereas parallel ball-optimization methods (cf.~\cite{Ball,ReSQue,JST}) achieve $\widetilde{O}(d^{1/3})$ depth only at modest accuracy; our Section~\ref{sec:euclid-lb} gives $\Theta(d^{2/5})$ at $\eta=d^{-4/5}$ and $\Omega(\sqrt{d\log d})$ for every fixed $\alpha>1$, excluding any uniform $\widetilde{O}(d^{1/3})$ smooth ceiling.
 
-\item \textbf{Transparent relation to our prior non-smooth works~\cite{PWEuc,PWGen,PWLp}.}
-The high-accuracy Euclidean obstruction in Section~\ref{sec:euclid-lb} is a parameter consequence of the finite-neighborhood lower bound~\cite[equations (B1)--(B2)]{PWEuc}. The universal quotient and translated-support machinery in Section~\ref{sec:universal-lb} derives from~\cite[Sections~3--5 and geometry appendix]{PWGen}, simplified here with a single accuracy-independent smoothing scale. The shrinking Gaussian-frame algorithm of Section~\ref{sec:high-acc} (two-minimization predictions, signed Lagrange interpolation, positive random time, and shifted-inverse matrix-exponential trace accounting) is due to~\cite[Section~2 and Gaussian algorithm appendix]{PWGen}, building on~\cite{PWEuc} (see also the companion non-smooth $\ell_p$ characterization~\cite{PWLp}). All other components---the disjoint-block common-correction lower bound (Section~\ref{sec:disjoint-lb}), the dense orthogonal barrier (Section~\ref{sec:dense-lb}), the posterior-prediction Poisson-perspective $T^{-3}$ simplex algorithm (Sections~\ref{sec:posterior}--\ref{sec:simplex}), the feasible symmetric-Poisson $1<p\le 2$ epoch algorithm (Section~\ref{sec:small-p}), the nested-level superpolynomial-precision obstruction (Section~\ref{sec:high-prec}), and the fixed-width perspective certification reduction (Section~\ref{sec:fixed-width})---are newly developed here. To keep the paper completely self-contained and allow every smoothness and curvature constant to be audited directly, we include complete proofs of Sections~\ref{sec:euclid-lb}, \ref{sec:universal-lb}, and~\ref{sec:high-acc} alongside the new constructions.
+\item \textbf{Recent 2026 related works and transparent relation to our companion papers~\cite{PWEuc,PWGen,PWLp}.}
+Two recent preprints study distinct non-Euclidean regimes: Aguirre and Ostrovskii~\cite{AO26} prove an $\Omega(L/T)$ non-acceleration barrier on the simplex under smoothness \emph{relative to negative Shannon entropy} (rather than the $\ell_1$-norm gradient Lipschitzness considered here), and Nie, Shyam, and Bullins~\cite{NSB26} study parallel heavy-tailed stochastic convex optimization on $\ell_p$ balls ($2\le p<\infty$) without a prescribed gradient modulus. Within our own companion non-smooth series, the high-accuracy Euclidean obstruction in Section~\ref{sec:euclid-lb} is a parameter consequence of~\cite[equations (B1)--(B2)]{PWEuc}. Our earlier general-body paper~\cite{PWGen} already states the universal smooth lower rates (including the critical logarithmic refinement at and above $\alpha=3/2$) and supplies the shrinking Gaussian-frame algorithm of Section~\ref{sec:high-acc} (building on~\cite{PWEuc}). Here we credit~\cite{PWGen} for those two components and isolate this paper's distinct contributions: localization to the bounded-oscillation slab $K_0$, sharpness of both universal envelopes via the simplex and cube, the complete all-$p$ smooth phase diagram, the disjoint-block common-correction and dense orthogonal barriers (Sections~\ref{sec:disjoint-lb}--\ref{sec:dense-lb}), the posterior-prediction $T^{-3}$ simplex and feasible $1<p\le 2$ algorithms with uniform-in-$p$ constants as $p\to 1^+$ (Sections~\ref{sec:posterior}--\ref{sec:small-p} and~\ref{sec:uniform-p}), the asymmetric ordered-maximum and multi-group transition lower bounds across all $p\in[1,\infty]$ (Section~\ref{sec:ordered-trans}), the sharp $\Omega(N^{-3})$ simplex lower bound adapting the predictable multiplicative weights of~\cite[\S 6.2]{PWLp} to the smooth setting (Section~\ref{sec:simplex-lb}), and the fixed-polynomial-width high-precision pair (Sections~\ref{sec:high-prec}--\ref{sec:fixed-width}). To keep the manuscript completely self-contained and allow every smoothness and curvature constant to be audited directly, we include full proofs of Sections~\ref{sec:euclid-lb}, \ref{sec:universal-lb}, and~\ref{sec:high-acc} alongside the new constructions.
 \end{enumerate}
 
 \subsection{Overview of Techniques}\label{sec:overview}
 
-\lead{Lower bounds on $\ell_p$ balls (Section~\ref{sec:lb})}
-For $p\ge 2$, a fresh signed average over a small random block can spike on an isolated coordinate. To clip that spike without breaking convexity, we add a single coordinatewise convex correction $H(y)$ outside the entire maximum (Section~\ref{sec:disjoint-lb}): $H$ costs zero at the planted signed-block sum, makes every clipped score $H+s_i$ convex, and pairs with a separate Euclidean projection barrier $W$ smoothed at a \emph{constant} scale (preventing an extra curvature power from the competition with $W$). For $1\le p\le 2$ (Section~\ref{sec:dense-lb}), we replace disjoint blocks with a dense random orthonormal frame and an unbounded-score exclusion check driven by the Euclidean norm of the unexplored projection.
+\lead{Lower bounds on $\ell_p$ balls and through the transition (Sections~\ref{sec:lb}, \ref{sec:ordered-trans}, and~\ref{sec:simplex-lb})}
+For $p\ge 2$, a fresh signed average over a small random block can spike on an isolated coordinate. To clip that spike without breaking convexity, we add a single coordinatewise convex correction $H(y)$ outside the entire maximum (Section~\ref{sec:disjoint-lb}): $H$ costs zero at the planted signed-block sum, makes every clipped score $H+s_i$ convex, and pairs with a separate Euclidean projection barrier $W$ smoothed at a \emph{constant} scale. For $1\le p\le 2$ (Section~\ref{sec:dense-lb}), we replace disjoint blocks with a dense random orthonormal frame and an unbounded-score exclusion check driven by the Euclidean norm of the unexplored projection. In Section~\ref{sec:ordered-trans}, an asymmetric ordered maximum $D_\gamma(s_1,\dots,s_b;0)$ eliminates the $\log N$ loss on $B_\infty^d$ and all $2\le p\le\infty$, and nesting $k$ scaled groups (via a single dense frame for $1\le p\le 2$, and reused sparse blocks with an exponential-moment projection bound and Euclidean-capped correction for $2\le p\le\infty$) yields $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha_c(p)$ and $\Omega(\sqrt{d\log d})$ above $\alpha_c(p)$ for every $p\in[1,\infty]$. In Section~\ref{sec:simplex-lb}, decoupling optimizer displacements from slopes via guarded predictable multiplicative weights, projected sign slopes, an unweighted Euclidean barrier, and $D_{1/(64N)}$ delivers the logarithm-free $\Omega(N^{-3})$ lower bound on $B_1^d$ and $\Delta_m$.
 
-\lead{Posterior predictions and reusable Poisson batches (Sections~\ref{sec:posterior}--\ref{sec:small-p})}
-By finite minimax (Section~\ref{sec:finite-game}), it suffices to design a strategy under an arbitrary known prior on a finite table of objectives. On $\Delta_m$ (Section~\ref{sec:simplex}), we maintain the posterior mean $p$ of a fixed optimizer $u$ and its coordinatewise running maximum $M$. A single batch samples independent Poisson coordinates $a_i\Pois((C_i+bp_i)/a_i)$ with $A=t^3$, $b=t^3-(t-1)^3$, and adaptive jump sizes $a_i=AM_i/(C_i+bM_i)$. Whenever the updated posterior mean $p'$ stays within triangular discrimination $1/t$ of $p$, the batch likelihood ratio has $\chi^2$ exponent at most $27$, letting the \emph{same} batch estimate perspective gradients at the new posterior law without fresh queries; large changes consume entropy and are bounded in total by $O(T\log(2m))$ rejections. For $1<p\le 2$ (Section~\ref{sec:small-p}), off-ball probes are avoided by running slack-halving epochs around the posterior mean $c$: uniform convexity bounds the $\ell_1$ dispersion by $S=O_p(D_p\sqrt{s})$, enabling symmetric Poisson noise with radial tail far below the slack $s$.
+\lead{Posterior predictions, reusable Poisson batches, and uniform $p\to 1^+$ rates (Sections~\ref{sec:posterior}--\ref{sec:small-p} and~\ref{sec:uniform-p})}
+By finite minimax (Section~\ref{sec:finite-game}), it suffices to design a strategy under an arbitrary known prior on a finite table of objectives. On $\Delta_m$ (Section~\ref{sec:simplex}), we maintain the posterior mean $p$ of a fixed optimizer $u$ and its coordinatewise running maximum $M$. A single batch samples independent Poisson coordinates $a_i\Pois((C_i+bp_i)/a_i)$ with $A=t^3$, $b=t^3-(t-1)^3$, and adaptive jump sizes $a_i=AM_i/(C_i+bM_i)$. Whenever the updated posterior mean $p'$ stays within triangular discrimination $1/t$ of $p$, the batch likelihood ratio has $\chi^2$ exponent at most $27$, letting the \emph{same} batch estimate perspective gradients at the new posterior law without fresh queries; large changes consume entropy and are bounded in total by $O(T\log(2m))$ rejections. For $1<p\le 2$ (Section~\ref{sec:small-p}), off-ball probes are avoided by running slack-halving epochs around the posterior mean $c$: uniform convexity bounds the $\ell_1$ dispersion by $S=O_p(D_p\sqrt{s})$, enabling symmetric Poisson noise with radial tail far below the slack $s$. As $p\to 1^+$ ($1<p\le 1+1/\log(2d)$, Section~\ref{sec:uniform-p}), a partially randomized cone representation replaces a fraction $r$ of the current iterate by coordinatewise Poisson atoms while retaining a strictly feasible deterministic base, making room for the entire incoming $\ell_1$ mass $hD$ with absolute constants independent of $p$.
 
 \lead{Universal bodies, nested precision, and fixed-width certification (Sections~\ref{sec:universal-lb}--\ref{sec:fixed-width})}
 For general bodies, a simultaneous primal-polar cover yields a proportional-dimension quotient supporting translated regularized supports (Section~\ref{sec:universal-lb}), while shrinking Gaussian frames achieve $O(\sqrt{d}\log^{5/2}(2d/\eta))$ depth (Section~\ref{sec:high-acc}). For fixed width $Q=\poly(d)$ and arbitrary $\log(1/\eta)$, Theorem~\ref{thm:high-prec-lb} (Section~\ref{sec:high-prec}) nests independently rotated copies of the finite Euclidean barrier inside shrinking balls under one global Moreau envelope, skipping any level whose concentration test fails to avoid a union bound over the number of levels $J$. Conversely, Theorem~\ref{thm:fixed-width-ub} (Section~\ref{sec:fixed-width}) maintains an affine chart sandwiching the $\delta$-sublevel set between $B_2^d$ and $DB_2^d$ ($D=\poly(d)$): a partial perspective minimization defines a globally $1$-Lipschitz unit-scale objective $e(y)$ evaluated in one batch by one-sided right-endpoint Riemann quadrature (immune to arbitrarily steep sublevel cliffs), solved to polynomial inverse temperature via Section~\ref{sec:high-acc}, and deterministically certified via sampled affine minorants and $2d$ axial tests before shrinking $\delta\leftarrow\delta/(2d)$.
@@ -320,44 +322,59 @@ For general bodies, a simultaneous primal-polar cover yields a proportional-dime
 % ============================================================================
 \section{Conventions, Elementary Tools, and Sequential Baselines}\label{sec:conv}
 
-Work with $L=1$ unless specified. By convexity and integration along a segment, $1$-smoothness of $f$ with $g=\nabla f$ yields
+Work with $L=1$ unless specified. Because $f$ is continuous on the compact set $K$ and continuously differentiable on $\ri K$ with gradient $g=\nabla f$ extending continuously to $K$, applying the fundamental theorem of calculus on open interior subsegments and passing to limits gives, by convexity and $1$-smoothness,
 \begin{equation}\label{eq:smooth-pair}
  0\le f(y)-f(x)-\langle g(x),y-x\rangle\le\tfrac{1}{2}\|y-x\|^2\qquad\text{for all }x,y\in K.
 \end{equation}
-Conversely, on the full space $\RR^d$, the pair of inequalities~\eqref{eq:smooth-pair} with upper constant $M/2$ implies that $g$ is $M$-Lipschitz from $\|\cdot\|$ to $\|\cdot\|_*$. Indeed, subtracting the affine tangent at $y$ from the upper model at $x$ and minimizing over $z-x$ along a unit direction maximizing $\langle g(y)-g(x),v\rangle$ gives
+In particular, $f$ attains its minimum on $K$. Conversely, on the full space $\RR^d$, the pair of inequalities~\eqref{eq:smooth-pair} with upper constant $M/2$ implies that $g$ is $M$-Lipschitz from $\|\cdot\|$ to $\|\cdot\|_*$. Indeed, subtracting the affine tangent at $y$ from the upper model at $x$ and minimizing over $z-x$ along a unit direction maximizing $\langle g(y)-g(x),v\rangle$ gives
 \[
  f(x)-f(y)-\langle g(y),x-y\rangle\ge\frac{\|g(x)-g(y)\|_*^2}{2M}.
 \]
 Adding the reversed inequality and applying duality $\langle g(x)-g(y),x-y\rangle\le\|g(x)-g(y)\|_*\|x-y\|$ gives $\|g(x)-g(y)\|_*\le M\|x-y\|$. On a compact set $K$, the Lipschitz promise ensures that $g$ extends uniquely and continuously to $K$ by limits from $\ri K$.
 
-\lead{Initial localization and residual quadrature}
-One gradient query at a fixed interior point $o\in\ri K$ reveals $l=g(o)$. Let $z\in\arg\min_{x\in K}\langle l,x\rangle$ on a body $K$ of diameter $B$. By~\eqref{eq:smooth-pair}, $f(z)-\min_K f\le B^2/2$, and every minimizer of $f$ on $K$ lies in the localized slab
+\lead{Initial localization, residual quadrature, and value-only initialization}
+One gradient query at a fixed interior point $o\in\ri K$ reveals $l=g(o)$. Let $z\in\arg\min_{x\in K}\langle l,x\rangle$ on a body $K$ of diameter $B$. By~\eqref{eq:smooth-pair} (which holds up to the boundary by continuity of $f$ on $K$), $f(z)-\min_K f\le B^2/2$, and every minimizer of $f$ on $K$ lies in the localized slab
 \begin{equation}\label{eq:K0}
  K_0=\{x\in K:\langle l,x-z\rangle\le B^2/2\}.
 \end{equation}
-Indeed, for any minimizer $x_*\in K$, $f(o)+\langle l,x_*-o\rangle\le f(x_*)\le f(z)\le f(o)+\langle l,z-o\rangle+B^2/2$. The residual $F(x)=f(x)-f(o)-\langle l,x-o\rangle$ has dual gradient bounded by $B$ and satisfies $0\le F(x)\le B^2/2$ on $K$. In the high-accuracy algorithms (Sections~\ref{sec:high-acc} and~\ref{sec:fixed-width}), we optimize $f$ on $K_0$ after removing the constant $f(o)$, exploiting its bounded oscillation there; in Sections~\ref{sec:posterior}--\ref{sec:small-p}, we retain the known linear term $l$ explicitly. For any requested inverse-polynomial accuracy, one parallel batch along the segment $[o,x]$ approximates $F(x)=\int_0^1 \langle\nabla F(o+t(x-o)),x-o\rangle\,dt$ by a Riemann sum of $k$ equal subintervals to error at most $B^2/k$. Similarly, any boundary gradient $\nabla F(x)$ can be evaluated to dual error $\xi$ by querying the interior point $(1-\tau)x+\tau o$ with $\tau\le\xi/B$. All these error bounds are completely independent of $l$.
+Indeed, for any minimizer $x_*\in K$, $f(o)+\langle l,x_*-o\rangle\le f(x_*)\le f(z)\le f(o)+\langle l,z-o\rangle+B^2/2$. The residual $F(x)=f(x)-f(o)-\langle l,x-o\rangle$ has dual gradient bounded by $B$ and satisfies $0\le F(x)\le B^2/2$ on $K$. In the high-accuracy algorithms (Sections~\ref{sec:high-acc} and~\ref{sec:fixed-width}), we optimize $f$ on $K_0$ after removing the constant $f(o)$, exploiting its bounded oscillation there; in Sections~\ref{sec:posterior}--\ref{sec:small-p} and~\ref{sec:uniform-p}, we retain the known linear term $l$ explicitly. For any requested inverse-polynomial accuracy, one parallel batch along the segment $[o,x]$ approximates $F(x)=\int_0^1 \langle\nabla F(o+t(x-o)),x-o\rangle\,dt$ by a Riemann sum of $k$ equal subintervals (querying strictly interior points) to error at most $B^2/k$ (holding up to $x\in\partial K$ by continuity of $f$ on $K$). Similarly, any boundary gradient $\nabla F(x)$ can be evaluated to dual error $\xi$ by querying the interior point $(1-\tau)x+\tau o$ with $\tau\le\xi/B$. All these error bounds are completely independent of $l$.
+
+When only \emph{exact relative-interior function values} are available (as an optional variant of Sections~\ref{sec:high-acc} and~\ref{sec:fixed-width}), we obtain an equivalent localized slab in one initial parallel batch of $d+1$ interior value queries without any gradient query. Place $\aff K$ in a known affine chart with origin $o\in\ri K$ and standard basis $u_1,\dots,u_d$ such that $o+r_0 B_2^d\subset K$ ($r_0>0$). Choose the known step size
+\[
+ h=\min\!\left(\frac{r_0}{2},\;\frac{2B}{\bigl(\max_{1\le i\le d}\|u_i\|^2\bigr)\bigl(\sup_{\|w\|=1}\|w\|_1\bigr)}\right)>0,
+\]
+query $f(o)$ and $f(o+hu_i)$ ($i=1,\dots,d$) simultaneously, and form the forward-difference vector $\hat l_i=(f(o+hu_i)-f(o))/h$. By~\eqref{eq:smooth-pair}, $0\le\hat l_i-\langle g(o),u_i\rangle\le\tfrac{h}{2}\|u_i\|^2$ for each $i$, so $\|\hat l-g(o)\|_*\le B$ by H\"older's inequality. Letting $\hat z\in\arg\min_{x\in K}\langle\hat l,x\rangle$ and widening the slab by $B\|\hat l-g(o)\|_*\le B^2$ to
+\[
+ \widehat K_0=\{x\in K:\langle\hat l,x-\hat z\rangle\le\tfrac{3}{2}B^2\},
+\]
+every minimizer $x_*$ of $f$ on $K$ satisfies $\langle\hat l,x_*-\hat z\rangle\le\langle g(o),x_*-\hat z\rangle+B^2\le\tfrac{3}{2}B^2$ and hence lies in $\widehat K_0$. Moreover, for all $x\in\widehat K_0$,~\eqref{eq:smooth-pair} yields $f(o)+\langle\hat l,\hat z-o\rangle-B^2\le f(x)\le f(o)+\langle\hat l,\hat z-o\rangle+3B^2$, so $f$ has oscillation at most $4B^2$ and Lipschitz constant at most $\tfrac{7}{2}B^2$ in $\|\cdot\|_{\widehat K_0-\widehat K_0}$ on $\widehat K_0$. Rescaling $f$ by an absolute constant reduces verbatim to the unit-oscillation, unit-Lipschitz starting hypotheses of Sections~\ref{sec:high-acc} and~\ref{sec:fixed-width}, where every subsequent query evaluates exact values of $f$ at strictly interior points.
 
 For a singleton $K$, return its unique point with zero queries. Linear objectives ($L=0$) take at most one gradient. When $\eta=\Omega(1)$, constant upper bounds apply. Conversely, whenever $K$ contains a nontrivial line segment, opposite steep linear objectives rule out zero-round algorithms under either error criterion.
 
 \subsection{Sequential Upper Bounds Used for Comparison}\label{sec:seq}
 
-We record the classical polynomial-time sequential upper bounds (requiring one query per round, $Q=1$) used both as benchmarks and as fallbacks in low-accuracy or small-slack regimes.
+We record the classical polynomial-time sequential upper bounds (requiring one query per round, $Q=1$) used both as benchmarks (alongside the deterministic sequential lower bounds of Guzm\'an--Nemirovski~\cite[Proposition~3]{GN15}) and as fallbacks in low-accuracy or small-slack regimes.
 
 \begin{proposition}[Universal Frank--Wolfe bound]\label{prop:fw}
-On any compact convex set $K$ of diameter $B$, $j$ sequential gradient queries achieve error at most $2B^2/(j+2)$ (with an additive $B\xi$ error if each gradient is perturbed by dual error at most $\xi$).
+On any compact convex set $K$ of diameter $B$, $j\ge 1$ sequential gradient queries (counting initialization at $o\in\ri K$ as query~$1$) achieve error at most $2B^2/(j+2)$ (with an additive $B\xi$ error if each subsequent gradient is perturbed by dual error at most $\xi$, e.g.\ when approximating boundary queries from $\ri K$).
 \end{proposition}
 \begin{proof}
-Initialize at $x_0=z\in\arg\min_{x\in K}\langle g(o),x\rangle$, which has error at most $B^2/2$. At step $j\ge 1$, pick $v_j\in\arg\min_{v\in K}\langle g(x_{j-1}),v\rangle$ and set $x_j=(1-\theta_j)x_{j-1}+\theta_j v_j$ with $\theta_j=2/(j+2)$. By~\eqref{eq:smooth-pair} and convexity, the gap $e_j=f(x_j)-\min_K f$ satisfies $e_j\le(1-\theta_j)e_{j-1}+\tfrac{1}{2}B^2\theta_j^2$, and induction gives $e_j\le 2B^2/(j+2)$. Perturbing gradients by $\xi$ adds at most $B\xi\theta_j$ per step, yielding at most $B\xi$ in total.
+Using query~$1$ at $o\in\ri K$, initialize at $x_1=z\in\arg\min_{x\in K}\langle g(o),x\rangle$, which has error $e_1\le B^2/2\le 2B^2/(1+2)$ by~\eqref{eq:smooth-pair}. At query $j\ge 2$, evaluate $g(x_{j-1})$, pick $v_j\in\arg\min_{v\in K}\langle g(x_{j-1}),v\rangle$, and set $x_j=(1-\theta_j)x_{j-1}+\theta_j v_j$ with $\theta_j=2/(j+2)$. By~\eqref{eq:smooth-pair} and convexity, $e_j=f(x_j)-\min_K f$ satisfies $e_j\le(1-\theta_j)e_{j-1}+\tfrac{1}{2}B^2\theta_j^2$; assuming $e_{j-1}\le 2B^2/(j+1)$ gives
+\[
+ e_j\le\frac{j}{j+2}\cdot\frac{2B^2}{j+1}+\frac{2B^2}{(j+2)^2}=2B^2\frac{j^2+3j+1}{(j+1)(j+2)^2}<\frac{2B^2}{j+2}.
+\]
+Perturbing gradients at steps $j\ge 2$ by dual error at most $\xi$ adds at most $\theta_j B\xi$ per step, preserving the bound $e_j\le 2B^2/(j+2)+B\xi$ inductively for all $j\ge 1$.
 \end{proof}
 
 \begin{proposition}[Sequential acceleration on $\ell_p$ balls and the simplex]\label{prop:seq-acc}
-Let $K=B_p^d$ (with $1\le p<\infty$) or $K=\Delta_m$ (with $p=1$). In $T\ge 1$ sequential gradient queries, accelerated mirror descent achieves error:
+Let $K=B_p^d$ (with $1\le p<\infty$) or $K=\Delta_m$ (with $p=1$), of diameter $B$. With exact gradient queries on $K$ (including boundary points), $T\ge 1$ sequential queries of accelerated mirror descent achieve error:
 \begin{itemize}
 \setlength{\itemsep}{1pt}
 \item $O(T^{-1-2/p})$ for $2\le p<\infty$;
 \item $O\bigl((p-1)^{-1}T^{-2}\bigr)$ for $1<p\le 2$, and more generally $O\bigl(\|u-c_0\|_p^2/((p-1)T^2)\bigr)$ relative to any minimizer $u\in K$ when centered at $c_0\in K$;
 \item $O\bigl(\log(2d)/T^2\bigr)$ for $p=1$ ($B_1^d$ or $\Delta_d$).
 \end{itemize}
+When only exact relative-interior gradient queries are permitted (approximating each query $y\in K$ by $(1-\tau)y+\tau o\in\ri K$ with $\tau\le\xi/B$, for any prescribed $\xi>0$), the same $T$-query algorithm achieves each bound above plus a deterministic additive error at most $2B\xi$.
 \end{proposition}
 \begin{proof}
 Choose a regularizer $\psi$ as follows. For $2\le p<\infty$, set $\psi(x)=\|x\|_p^p$. In one coordinate, for all $a,b\in\RR$, $\tfrac{1}{2}(|a+b|^p+|a-b|^p)\ge(a^2+b^2)^{p/2}\ge|a|^p+|b|^p$ (by convexity of $s\mapsto s^{p/2}$ and superadditivity of $s^{p/2}$). Applying this at the midpoint $(x+y)/2$ with offset $(x-y)/2$ and using a supporting tangent at $(x+y)/2$ shows that the Bregman remainder of $\psi$ is at least $2^{1-p}\|x-y\|_p^p$. For $1<p\le 2$, set $\psi(x)=\tfrac{1}{2}\|x-c_0\|_p^2$ (with $c_0=0$ unless translated). Along any line, discarding the nonnegative rank-one square in the second directional derivative and applying H\"older's inequality yields
@@ -376,7 +393,7 @@ The constant function values $f(y_i)$ are analysis-only and require no oracle qu
 \[
  A_j f(x_j)-m_j\le A_{j-1}f(x_{j-1})-m_{j-1}+\frac{a_j^2}{2A_j}\|v_j-v_{j-1}\|_p^2-R_j.
 \]
-Note $a_j^2/A_j\le 4c$. In the quadratic case, $\tfrac{a_j^2}{2A_j}\|v_j-v_{j-1}\|_p^2-R_j\le(2c-\kappa_0/2)\|v_j-v_{j-1}\|_p^2=0$. In the power case ($p\ge 2$), if $\|v_j-v_{j-1}\|_p\le 4T^{-1/p}$ then the positive term is at most $2c\cdot 16T^{-2/p}=8/T$; if $\|v_j-v_{j-1}\|_p>4T^{-1/p}$ then $R_j\ge 2^{1-p}\|v_j-v_{j-1}\|_p^p\ge 2c\|v_j-v_{j-1}\|_p^2$ dominates (since $2^{1-p}\cdot 4^{p-2}T^{-(p-2)/p}=\tfrac{1}{2}T^{2/p-1}=2c$). Summing $j=1,\dots,T$ and comparing $m_T$ against any optimizer $u\in K$ yields all stated bounds. With approximate gradients of dual error at most $\xi$, the comparison at $u$ adds at most $B\xi A_T$ and the one-step gradient error on $a_j(v_j-y_j)$ adds another $B\xi A_T$, giving total additive error $2B\xi$.
+Note $a_j^2/A_j\le 4c$. In the quadratic case, $\tfrac{a_j^2}{2A_j}\|v_j-v_{j-1}\|_p^2-R_j\le(2c-\kappa_0/2)\|v_j-v_{j-1}\|_p^2=0$. In the power case ($p\ge 2$), if $\|v_j-v_{j-1}\|_p\le 4T^{-1/p}$ then the positive term is at most $2c\cdot 16T^{-2/p}=8/T$; if $\|v_j-v_{j-1}\|_p>4T^{-1/p}$ then $R_j\ge 2^{1-p}\|v_j-v_{j-1}\|_p^p\ge 2c\|v_j-v_{j-1}\|_p^2$ dominates (since $2^{1-p}\cdot 4^{p-2}T^{-(p-2)/p}=2^{p-3}T^{2/p-1}\ge\tfrac{1}{2}T^{2/p-1}=2c$). Summing $j=1,\dots,T$ and comparing $m_T$ against any optimizer $u\in K$ yields all stated exact-boundary bounds. With approximate gradients of dual error at most $\xi$ (obtained from interior queries $(1-\tau)y_j+\tau o$ with $\tau\le\xi/B$), the comparison at $u$ adds at most $B\xi A_T$ and the one-step gradient error on $a_j(v_j-y_j)$ adds another $B\xi A_T$, giving total additive error at most $2B\xi$ after dividing by $A_T$. (Notice that for arbitrary boundary centers $c_0\in\partial K$, strictly interior queries cannot achieve a pure multiplicative $O(\|u-c_0\|_p^2/T^2)$ bound without this additive term, as functions agreeing everywhere away from $c_0$ cannot be separated without probing near $c_0$; choosing $\xi\le T^{-4}$ renders $2B\xi$ negligible in all applications below.)
 \end{proof}
 
 \subsection{Regularized Maxima with Exact Exclusion}\label{sec:max-excl}
@@ -411,7 +428,7 @@ For~(1), each partial derivative of $\tfrac{1}{2}\|w\|_q^2$ on $\Delta_{\le}$ is
 % ============================================================================
 \section{Lower Bounds on \texorpdfstring{$\ell_p$}{lp} Balls and the Simplex}\label{sec:lb}
 
-We first record the standard deterministic-simulation reduction used in all lower bounds (Sections~\ref{sec:disjoint-lb}, \ref{sec:dense-lb}, \ref{sec:euclid-lb}, \ref{sec:universal-lb}, and~\ref{sec:high-prec}). Fix a finite random family of convex $1$-smooth objectives indexed by hidden directions $h_1,\dots,h_N$. Against any deterministic algorithm of $N-1$ rounds and width $Q$, append its output as an extra query in round $N$ (so each round $i=1,\dots,N$ has at most $Q+1$ probes). Run the algorithm against a simulator whose replies in round $i$ depend only on the prefix $(h_1,\dots,h_i)$ and the algorithm's queries through round $i$; hence the query centers of round $i$ are determined solely by $(h_1,\dots,h_{i-1})$. Without conditioning on prior success events, show that with probability at least $0.99$ the true and simulated replies (values and gradients) coincide identically at every probe of every round and the final output has suboptimality at least $g$. By induction on rounds, the simulated and true executions agree on this event. For a randomized algorithm, condition on its private coins and average over the finite family: an average probability at least $0.99$ of gap at least $g$ implies the existence of a fixed objective in the family with that property. Taking $g>2\eta$ defeats both the probability-$2/3$ and expected-error criteria (for measurability of the success event alone, average the indicator of failure at tolerance $\eta$).
+We first record the standard deterministic-simulation reduction used in all lower bounds (Sections~\ref{sec:disjoint-lb}, \ref{sec:dense-lb}, \ref{sec:euclid-lb}, \ref{sec:universal-lb}, \ref{sec:high-prec}, \ref{sec:ordered-trans}, and~\ref{sec:simplex-lb}). Fix a finite random family of convex $1$-smooth objectives indexed by hidden directions $h_1,\dots,h_N$. Against any deterministic algorithm of $N-1$ rounds and width $Q$, append its output as an extra query in round $N$ (so each round $i=1,\dots,N$ has at most $Q+1$ probes). Run the algorithm against a simulator whose replies in round $i$ depend only on the prefix $(h_1,\dots,h_i)$ and the algorithm's queries through round $i$; hence the query centers of round $i$ are determined solely by $(h_1,\dots,h_{i-1})$. Without conditioning on prior success events, show that with probability at least $0.99$ the true and simulated replies (values and gradients) coincide identically at every probe of every round and the final output has suboptimality at least $g$. By induction on rounds, the simulated and true executions agree on this event. For a randomized algorithm, condition on its private coins and average over the finite family: an average probability at least $0.99$ of gap at least $g$ implies the existence of a fixed objective in the family with that property. Taking $g>2\eta$ defeats both the probability-$2/3$ and expected-error criteria (for measurability of the success event alone, average the indicator of failure at tolerance $\eta$).
 
 \subsection{Disjoint Blocks with a Common Convex Correction (\texorpdfstring{$2\le p\le\infty$}{2 <= p <= inf})}\label{sec:disjoint-lb}
 
@@ -506,7 +523,7 @@ First consider an unrounded rotation-invariant frame $V_0$. Any Euclidean $1$-Li
 \begin{equation}\label{eq:gauss-lip}
  \PP\bigl(|h(G)-\EE h(G)|>u\bigr)\le 2\exp(-2u^2/\pi^2).
 \end{equation}
-Indeed, for an independent copy $G'$ of $G\sim\mathcal{N}(0,I_d)$, Jensen's inequality gives $\EE[e^{\lambda(h(G)-\EE h(G))}]\le\EE[e^{\lambda(h(G)-h(G'))}]$. Smooth approximation by convolution justifies writing $h(G)-h(G')=\int_0^{\pi/2}\langle\nabla h(G\cos v+G'\sin v),-G\sin v+G'\cos v\rangle\,dv$, where at each $v$ the velocity is a standard Gaussian independent of the position; Jensen on the normalized interval $[0,\pi/2]$ gives $\EE[e^{\lambda(h(G)-h(G'))}]\le\exp(\lambda^2\pi^2/8)$, and optimizing $\lambda$ yields~\eqref{eq:gauss-lip}. Now apply~\eqref{eq:gauss-lip} to the $1$-Lipschitz function $h(x)=\|x\|_q$ (since $q\ge 2$). Because $(\EE|G_1|^q)^{1/q}\le C\sqrt{q}$ and $\EE\|G\|_\infty\le C\sqrt{\log(2d)}$, we have $\EE\|G\|_q\le C b_q D_p$. Moreover, $\PP(\|G\|_2<\sqrt{d}/2)\le e^{-\Omega(d)}$ by the exponential moment of $-\|G\|_2^2$. Taking a $1/2$-net of the Euclidean unit sphere in $\RR^N$ of size at most $5^N$ (by packing disjoint $1/4$-balls), union-bounding at deviation $C'\sqrt{N}$ for $V_0\theta\stackrel{d}{=}G/\|G\|_2$, and approximating a maximizing $\theta$ proves~\eqref{eq:V-op} for $V_0$. To couple the rounded frame $V$ with $V_0$, after rounding column $i$ apply the plane rotation mapping the unrounded column to the rounded one (fixing $h_1,\dots,h_{i-1}$); each rotation differs from $I$ in operator norm by at most $d^{-4}$, preserves conditional uniformity in the remaining subspace, and changes $V_0$ by at most $N d^{-4}$ in operator norm, transferring~\eqref{eq:V-op} to $V$.
+Indeed, for an independent copy $G'$ of $G\sim\mathcal{N}(0,I_d)$, Jensen's inequality and symmetry of $(G,G')$ give $\EE[e^{\lambda(h(G)-\EE h(G))}]\le\EE[e^{\lambda(h(G')-h(G))}]$. Smooth approximation by convolution justifies writing $h(G')-h(G)=\int_0^{\pi/2}\langle\nabla h(G\cos v+G'\sin v),-G\sin v+G'\cos v\rangle\,dv$, where at each $v$ the velocity is a standard Gaussian independent of the position; Jensen on the normalized interval $[0,\pi/2]$ gives $\EE[e^{\lambda(h(G')-h(G))}]\le\exp(\lambda^2\pi^2/8)$, and optimizing $\lambda$ yields~\eqref{eq:gauss-lip}. Now apply~\eqref{eq:gauss-lip} to the $1$-Lipschitz function $h(x)=\|x\|_q$ (since $q\ge 2$). Because $(\EE|G_1|^q)^{1/q}\le C\sqrt{q}$ and $\EE\|G\|_\infty\le C\sqrt{\log(2d)}$, we have $\EE\|G\|_q\le C b_q D_p$. Moreover, $\PP(\|G\|_2<\sqrt{d}/2)\le e^{-\Omega(d)}$ by the exponential moment of $-\|G\|_2^2$. Taking a $1/2$-net of the Euclidean unit sphere in $\RR^N$ of size at most $5^N$ (by packing disjoint $1/4$-balls), union-bounding at deviation $C'\sqrt{N}$ for $V_0\theta\stackrel{d}{=}G/\|G\|_2$, and approximating a maximizing $\theta$ proves~\eqref{eq:V-op} for $V_0$. To couple the rounded frame $V$ with $V_0$, after rounding column $i$ apply the plane rotation mapping the unrounded column to the rounded one (fixing $h_1,\dots,h_{i-1}$); each rotation differs from $I$ in operator norm by at most $d^{-4}$, preserves conditional uniformity in the remaining subspace, and changes $V_0$ by at most $N d^{-4}$ in operator norm, transferring~\eqref{eq:V-op} to $V$.
 
 \lead{Objective, unbounded-score exclusion, and curvature}
 Define
@@ -519,7 +536,7 @@ Define
 \end{align*}
 At $y_*=\sum_{i=1}^N h_i$, $\|y_*\|_2=\sqrt{N}$, so $\|y_*\|_p\le d^{\beta-1/2}\|y_*\|_2=d^{\beta-1/2}\sqrt{N}$ and the corresponding $x_*$ lies in $B_p^d$. We have $s_i(y_*)=-i/(4N)\le 0$ and $W(y_*)\le\sum_{i=1}^N\tfrac{1}{64N}=1/64$, hence $F(y_*)\le 1/64$.
 
-Simulate round $i$ with scores $s_1,\dots,s_i$ and slabs strictly before $i$ in $W$. The relaxed optimizer $v_0$ of $W_0(y)$ is the Euclidean projection of $y/R^2$ onto its constraint set; holding its coordinates along $h_1,\dots,h_{i-1}$ fixed, its orthogonal component in $\operatorname{im}P_i$ is a nonnegative scalar multiple of $P_i y$ of norm at most $1/R$. By~\eqref{eq:cap-test}, $|h_j^\top v_0|\le t/R=1/(512N)<1/(64N)$ for every $j\ge i$, so $W=W_0$ and $\nabla W=\nabla W_0$.
+Simulate round $i$ with scores $s_1,\dots,s_i$ and slabs strictly before $i$ in $W$. The relaxed optimizer $v_0$ of $W_0(y)$ is the Euclidean projection of $y/R^2$ onto its constraint set; holding its coordinates along $h_1,\dots,h_{i-1}$ fixed, its orthogonal component in $\operatorname{im}P_i$ is a nonnegative scalar multiple of $P_i y$ of norm at most $1/R$. By~\eqref{eq:cap-test} and $Nt\le 10^{-4}$, $|h_j^\top v_0|\le t/R=512Nt^2\le 1/(512N)<1/(64N)$ for every $j\ge i$, so $W=W_0$ and $\nabla W=\nabla W_0$.
 
 Now distinguish two cases for $W_0(y)$:
 \begin{itemize}
@@ -586,9 +603,9 @@ The next three sections establish our parallel upper bounds for $1\le p\le 2$ an
 
 Fix the domain $K$ (of diameter $B$) and the first gradient $l=g(o)$ returned at the initial interior reference point $o\in\ri K$. To establish query-depth upper bounds via Bayes-risk strategies without any measurability or continuity subtleties in infinite dimensions, we reduce to a finite list of actual $1$-smooth objectives and a deterministic table oracle.
 
-Choose an arbitrarily small inverse-polynomial mesh $\delta>0$ and fix a finite $\delta$-net $\mathcal{N}\subset\ri K$ covering $K$. For any $1$-smooth objective $f$ with $g(o)=l$, round every residual gradient $\nabla F(x)$ ($x\in\mathcal{N}$) to dual error at most $\delta$ on a finite grid in the dual ball of radius $B$. Since residual gradients are bounded by $B$, there are only finitely many realizable tables; retain one actual $1$-smooth representative objective $f_\omega$ for each realizable table $\omega\in\Omega$. At execution time, whenever an algorithm requests a gradient at $x\in K$, it queries the nearest net point $x'\in\mathcal{N}$ (an exact interior gradient query) and rounds it to its table entry, incurring dual error at most $2\delta$ for every $f$ sharing that table. Residual values $F(x)$ are likewise approximated to error $O_B(\delta)$ in one parallel batch by Riemann integration along $[o,x]$ using table lookups (Section~\ref{sec:conv}). Actual and representative residual values differ uniformly by $O_B(\delta)$ on $K$ because they match at $o$ and their gradients differ by at most $4\delta$. The algorithm interacts exclusively through this table interface, querying only the entries it actually requests.
+Choose an arbitrarily small inverse-polynomial mesh $\delta>0$ and fix a finite $\delta$-net $\mathcal{N}\subset\ri K$ covering $K$. For any continuous $1$-smooth objective $f$ on $K$ with $g(o)=l$, round every residual gradient $\nabla F(x)$ ($x\in\mathcal{N}$) to dual error at most $\delta$ on a finite grid in the dual ball of radius $B$. Since residual gradients are bounded by $B$, there are only finitely many realizable tables; retain one actual continuous $1$-smooth representative objective $f_\omega$ on $K$ for each realizable table $\omega\in\Omega$. At execution time, whenever an algorithm requests a gradient at $x\in K$ (including boundary points), it queries the nearest net point $x'\in\mathcal{N}$ (an exact interior gradient query) and rounds it to its table entry, incurring dual error at most $2\delta$ for every $f$ sharing that table. Residual values $F(x)$ are likewise approximated to error $O_B(\delta)$ in one parallel batch by Riemann integration along $[o,x]$ using table lookups (Section~\ref{sec:conv}). Actual and representative residual values differ uniformly by $O_B(\delta)$ across all of $K$ (including $\partial K$) by continuity on $K$ and integration along $[o,x]$, since they match at $o$ and their gradients differ by at most $4\delta$. The algorithm interacts exclusively through this table interface, querying only the entries it actually requests.
 
-For each representative $\omega\in\Omega$, fix once and for all a global minimizer $u(\omega)\in K_0$. Given any prior distribution $\pi$ over the finite set $\Omega$, posterior probabilities are computed explicitly from $\pi$, the table responses observed to date, and the algorithm's observed internal randomness. Each batch's query locations depend only on the pre-batch history $\mathcal{H}_{\rm before}$, while the posterior update uses the completed batch $\mathcal{H}_{\rm after}$. On zero-probability histories, the strategy defaults to the initial linear minimizer $z\in K_0$. All algorithmic outputs below either lie in $K_0$ as convex combinations of points in $K_0$, or are replaced by $z$ whenever they leave the enlarged slab $K_1=\{x\in K:\langle l,x-z\rangle\le B^2\}$ (outside $K_1$, the tangent inequalities~\eqref{eq:smooth-pair} guarantee $f(x)\ge f(z)$); thus on every execution path, even upon failure, the final suboptimality is bounded by an absolute constant $O(B^2)$.
+For each representative $\omega\in\Omega$, continuity on $K$ ensures attainment of $\min_K f_\omega$, so fix once and for all a global minimizer $u(\omega)\in K_0$. Given any prior distribution $\pi$ over the finite set $\Omega$, posterior probabilities are computed explicitly from $\pi$, the table responses observed to date, and the algorithm's observed internal randomness. Each batch's query locations depend only on the pre-batch history $\mathcal{H}_{\rm before}$, while the posterior update uses the completed batch $\mathcal{H}_{\rm after}$. On zero-probability histories, the strategy defaults to the initial linear minimizer $z\in K_0$. All algorithmic outputs below either lie in $K_0$ as convex combinations of points in $K_0$, or are replaced by $z$ whenever they leave the enlarged slab $K_1=\{x\in K:\langle l,x-z\rangle\le B^2\}$ (outside $K_1$, the tangent inequalities~\eqref{eq:smooth-pair} guarantee $f(x)\ge f(z)$); thus on every execution path, even upon failure, the final suboptimality is bounded by an absolute constant $O(B^2)$.
 
 \begin{lemma}[Finite minimax and expected-error boost]\label{lem:minimax}
 If for every prior $\pi$ on the finite representative list $\Omega$ there exists a strategy whose prior-averaged probability of exceeding suboptimality $e$ is below $0.1$, then there exists a single randomized strategy whose failure probability is below $0.2$ on every $\omega\in\Omega$, and therefore achieves suboptimality at most $e+O_B(\delta)$ with probability at least $0.8$ on every actual $1$-smooth objective with $g(o)=l$. Running $O(\log(2B^2/e))$ independent copies in parallel and selecting the minimum-value candidate via one final value-estimation batch yields expected suboptimality $O(e)$ as well.
@@ -645,12 +662,12 @@ and the fact that adding an independent Poisson increment adds the means.
 \begin{lemma}[Uniform posterior importance sampling in one batch]\label{lem:uniform-is}
 Fix a base mean vector $\nu\in\RR_{\ge 0}^m$ and an admissible set $\mathcal{V}\subset\RR_{\ge 0}^m$ of target mean vectors $\nu'$ such that $\nu'_i=0$ whenever $\nu_i=0$, $\|\nu'\|_1\le\Lambda$, and $\EE_\nu[(dP_{\nu'}/dP_\nu)^2]\le\rho^2$. Suppose we observe $r$ bounded scalar functions $h_1,\dots,h_r$ of the count vector (with $|h_s|\le B_0$, evaluated up to deterministic error $\zeta$ at each sample). Then for any target accuracy $\xi>0$ and failure probability $\beta\in(0,1)$, a single batch of
 \[
- k=O\!\left(\frac{B_0^4\rho^4}{\xi^4}\left(m\log\!\left(\frac{2\Lambda B_0}{\xi}\right)+\log\!\left(\frac{2r}{\beta}\right)\right)\right)
+ k=O\!\left(\frac{B_0^4\rho^4}{\xi^4}\left(m\log\!\left(2+\frac{\Lambda B_0}{\xi}\right)+\log\!\left(\frac{2r}{\beta}\right)\right)\right)
 \]
 independent samples from $P_\nu$ suffices (provided $\zeta\le c\xi^2/(B_0\rho^2)$) to produce history-measurable estimates $\widehat{h}_s(\nu')$ satisfying $|\widehat{h}_s(\nu')-\EE_{\nu'}h_s|\le\xi$ simultaneously for all $s\in\{1,\dots,r\}$ and all $\nu'\in\mathcal{V}$ with probability at least $1-\beta$, conditional on any pre-batch history.
 \end{lemma}
 \begin{proof}
-Cover $\mathcal{V}$ in $\ell_1$ at mesh $\delta_0=\xi/(8B_0)$ by retaining one admissible point in each occupied cell of a coordinate grid of spacing $\delta_0/m$; the log cardinality is $O(m\log(2\Lambda B_0/\xi))$ (never needing efficient enumeration). Two Poisson vectors with means $\nu',\tilde\nu'$ can be coupled by adding independent Poisson increments to their coordinatewise minimum, so their total variation distance is at most $\|\nu'-\tilde\nu'\|_1\le\delta_0$, controlling interpolation error by $2B_0\delta_0\le\xi/4$. At each net point $\tilde\nu$, truncate the likelihood ratio $R=dP_{\tilde\nu}/dP_\nu$ at level $M=4B_0\rho^2/\xi$, giving bias at most $B_0\EE_\nu[R\ind_{R>M}]\le B_0\EE_\nu[R^2]/M\le\xi/4$. Deterministic evaluation error $\zeta$ perturbs the truncated estimator by at most $M\zeta\le\xi/4$. Finally, for variables bounded in $[-B_0 M,B_0 M]$, Hoeffding's inequality (obtained via the tilted variance bound $\le(B_0 M)^2$ on the cumulant generating function) gives error probability at most $2\exp(-k\xi^2/(32 B_0^2 M^2))$ for deviation $\xi/4$; choosing $k$ as stated and taking a union bound over all $r$ functions and all net points completes the proof.
+Cover $\mathcal{V}$ in $\ell_1$ at mesh $\delta_0=\xi/(8B_0)$ by retaining one admissible point in each occupied cell of a coordinate grid of spacing $\delta_0/m$; the number of nonnegative integer grid cells with coordinate sum at most $\lceil\Lambda m/\delta_0\rceil$ is $\binom{m+\lceil\Lambda m/\delta_0\rceil}{m}$, whose logarithm is $O(m\log(2+\Lambda B_0/\xi))$ even for arbitrarily small $\Lambda$ (never needing efficient enumeration). Two Poisson vectors with means $\nu',\tilde\nu'$ can be coupled by adding independent Poisson increments to their coordinatewise minimum, so their total variation distance is at most $\|\nu'-\tilde\nu'\|_1\le\delta_0$, controlling interpolation error by $2B_0\delta_0\le\xi/4$. At each net point $\tilde\nu$, truncate the likelihood ratio $R=dP_{\tilde\nu}/dP_\nu$ at level $M=4B_0\rho^2/\xi$, giving bias at most $B_0\EE_\nu[R\ind_{R>M}]\le B_0\EE_\nu[R^2]/M\le\xi/4$. Deterministic evaluation error $\zeta$ perturbs the truncated estimator by at most $M\zeta\le\xi/4$. Finally, for variables bounded in $[-B_0 M,B_0 M]$, Hoeffding's inequality (obtained via the tilted variance bound $\le(B_0 M)^2$ on the cumulant generating function) gives error probability at most $2\exp(-k\xi^2/(32 B_0^2 M^2))$ for deviation $\xi/4$; choosing $k$ as stated and taking a union bound over all $r$ functions and all net points completes the proof.
 \end{proof}
 
 Crucially, because Lemma~\ref{lem:uniform-is} holds uniformly over $\mathcal{V}$ conditional on the pre-batch history, the algorithm may select $\nu'\in\mathcal{V}$ \emph{after} observing all replies in the batch (in particular, as a function of the updated posterior). All count tails beyond a sufficiently large polynomial cutoff have inverse-polynomial probability by the Poisson exponential moment, and affine terms of the objective are always added exactly after estimation. Notice also that the batch width $k$ in Lemma~\ref{lem:uniform-is} is $\poly(m,T)$ whenever $\rho$ is an absolute constant, carrying an explicit large constant factor $\rho^4$ (for example, in Section~\ref{sec:simplex} where $\rho^2=e^{27}$, the constant factor is of order $e^{54}$, independent of $m$ and $T$). On any failed measurement event we clip each residual estimate to its a priori bound, so the expected error from failed batches is bounded by a constant times the failure probability.
@@ -686,7 +703,7 @@ taking $g(0)=g(o)$ (or any fixed supporting slope of $F$ at $o$) at $Y=0$. Then 
 \begin{equation}\label{eq:persp-lip}
  \|g(Y+D)-g(Y)\|_\infty\le C\min\!\left(1,\frac{|D|}{|Y|}\right),
 \end{equation}
-because $\| (Y+D)/|Y+D|-Y/|Y| \|_1\le 2|D|/|Y|$ and both $F$ and $\nabla F$ are $O(1)$-Lipschitz on $\Delta_m$ (intrinsic gradients suffice since all arguments of $\nabla F$ are zero-sum differences). Restore the known linear part by setting $H_l(Y)=H(Y)+l\cdot Y$ (dropping the constant $f(o)$ throughout), which contributes its exact linear term to every expectation, including at $Y=0$.
+because $\| (Y+D)/|Y+D|-Y/|Y| \|_1\le 2|D|/|Y|$ and both $F$ and $\nabla F$ are $O(1)$-Lipschitz on $\Delta_m$ (intrinsic gradients suffice since all arguments of $\nabla F$ are zero-sum differences). Normalize $f$ upfront by subtracting the constant $f(o)-l\cdot o$ (which leaves all suboptimality gaps unchanged), so that $f(z)=F(z)+l\cdot z$ on $\Delta_m$, and restore the known linear part by setting $H_l(Y)=H(Y)+l\cdot Y=|Y|\,f(Y/|Y|)$ (with $H_l(0)=0$), which contributes its exact linear term to every expectation, including at $Y=0$.
 
 For positive jump sizes $a=(a_1,\dots,a_m)\in\RR_{>0}^m$ and mean vector $C\in\RR_{\ge 0}^m$, let $P_a(C)$ denote the random vector with independent coordinates $a_i\Pois(C_i/a_i)$, and set $\Phi_a(C)=\EE[H_l(P_a(C))]$.
 
@@ -728,7 +745,7 @@ Notice the sharp deterministic jump-size bounds: since $C_i\le|C|=A-b$ and $M_i\
 \end{equation}
 In particular, all Poisson count means $(C_i+bp_i)/a_i$ are polynomially bounded in $(m,T)$.
 
-Execute one parallel batch sampling from the count law of $P_a(C+bp)$, querying the normalized interior points $Y/|Y|\in\Delta_m$ via the table interface of Section~\ref{sec:finite-game} (with deterministic default slope $g(0)$ whenever $Y=0$). Let $p'$ be the updated posterior mean after observing the batch replies.
+Execute one parallel batch sampling from the count law of $P_a(C+bp)$, querying the normalized points $Y/|Y|\in\Delta_m$ via the interior table interface of Section~\ref{sec:finite-game} (since normalized counts can lie on boundary faces of $\Delta_m$, the table interface maps each point to its nearest interior net point in $\mathcal{N}\subset\ri\Delta_m$, with deterministic default slope $g(0)$ whenever $Y=0$). Let $p'$ be the updated posterior mean after observing the batch replies.
 \begin{itemize}
 \setlength{\itemsep}{1pt}
 \item \emph{Rejection:} If $d_\triangle(p',p)>1/t$, reject the trial, keeping $C$ and $t$ unchanged (retaining the batch information and updating $M_i\leftarrow\max(M_i,p'_i)$).
@@ -761,7 +778,7 @@ where the last step applies~\eqref{eq:persp-lip} on $|X|\ge A_0/2$ and~\eqref{eq
 \end{equation}
 For $t=1$ ($A=b=1$, $C=0$),~\eqref{eq:accept-cost} holds with an enlarged constant directly from the bounded residual $F\in[0,2]$.
 
-In expectation over the prior, we may replace $p'$ by the true minimizer $u$ inside $b(l+\bar g)\cdot p'$ on accepted steps: temporarily replace $\bar g$ by its clipped history-measurable batch estimate $\widehat g$; because the acceptance event and $\widehat g$ are measurable with respect to $\mathcal{H}_{\rm after}$ and $p'=\EE[u\mid\mathcal{H}_{\rm after}]$, we have $\EE[\ind_{\rm acc} b(l+\widehat g)\cdot p']=\EE[\ind_{\rm acc} b(l+\widehat g)\cdot u]$ identically. Switching back from $\widehat g$ to $\bar g$ incurs at most $2b\,\EE\|\widehat g-\bar g\|_\infty$ per trial, which summed across all $C_2 T\log(2m)$ trials is at most $O(1)$ by our $(2mT)^{-20}$ precision and failure budget. Because $(l+\bar g)\cdot u=\EE[(l+g(X))\cdot u]\le f(u)$, the expected sum of the leading terms across all accepted steps is at most $\EE\bigl[\sum_{\rm accepted} b f(u)\bigr]+O(1)$ under the original prior (including paths that terminate early).
+In expectation over the prior, we may replace $p'$ by the true minimizer $u$ inside $b(l+\bar g)\cdot p'$ on accepted steps: temporarily replace $\bar g$ by its clipped history-measurable batch estimate $\widehat g$; because the acceptance event and $\widehat g$ are measurable with respect to $\mathcal{H}_{\rm after}$ and $p'=\EE[u\mid\mathcal{H}_{\rm after}]$, we have $\EE[\ind_{\rm acc} b(l+\widehat g)\cdot p']=\EE[\ind_{\rm acc} b(l+\widehat g)\cdot u]$ identically. Switching back from $\widehat g$ to $\bar g$ incurs at most $2b\,\EE\|\widehat g-\bar g\|_\infty$ per trial, which summed across all $C_2 T\log(2m)$ trials is at most $O(1)$ by our $(2mT)^{-20}$ precision and failure budget. Because $(l+\bar g)\cdot u=\EE[(l+g(X))\cdot u]\le F(u)+l\cdot u=f(u)$ under the normalization $f(z)=F(z)+l\cdot z$, the expected sum of the leading terms across all accepted steps is at most $\EE\bigl[\sum_{\rm accepted} b f(u)\bigr]+O(1)$ under the original prior (including paths that terminate early).
 
 \subsection{Summing the Variance Prices and Completing the Proof}\label{sec:simplex-sum}
 
@@ -795,11 +812,16 @@ Since $b_t\ge 1$ and $C_{t,i}-C_{t-1,i}=b_t p'_{t,i}\le b_t\widehat M_i$, the fr
 \]
 By Lemma~\ref{lem:info} (including the $1/m$ floor contributing $1$), $\EE\sum_{i=1}^m\widehat M_i=O(\log(2m))$. Summing all price terms in~\eqref{eq:accept-cost} and~\eqref{eq:jump-change} therefore yields total expected cost $O(\log(2m)\log(2T))$.
 
-Finally, by Jensen's inequality, $\Phi_{a_{T_{\rm end}}}(C_{T_{\rm end}})\ge H_l(C_{T_{\rm end}})=|C_{T_{\rm end}}|f(C_{T_{\rm end}}/|C_{T_{\rm end}}|)$ (and $\ge 0$ when $C_{T_{\rm end}}=0$). Subtracting $|C_{T_{\rm end}}|f(u)$ from the telescoped inequalities produces a terminal quantity that is \emph{nonnegative on every path} (including paths that stop early, even with zero acceptances), and on completion ($T_{\rm end}=T$, $|C_T|=T^3$) equals $T^3\bigl(f(C_T/T^3)-f(u)\bigr)$. Taking expectations gives
+Finally, by Jensen's inequality,
+\[
+ \Phi_{a_{T_{\rm end}}}(C_{T_{\rm end}})-|C_{T_{\rm end}}|f(u)
+ \ge H_l(C_{T_{\rm end}})-|C_{T_{\rm end}}|f(u)\ge 0
+\]
+on every path (including paths that stop early, even with zero acceptances where $H_l(0)=0$). Here only $H_l(C_{T_{\rm end}})-|C_{T_{\rm end}}|f(u)$ equals the scaled loss---which on completion ($T_{\rm end}=T$, $|C_T|=T^3$) is $T^3\bigl(f(C_T/T^3)-f(u)\bigr)$---while the telescoped terminal $\Phi$-gap dominates it on every path. Taking expectations gives
 \[
  \EE\bigl[\ind_{\rm complete}\,T^3\bigl(f(C_T/T^3)-f(u)\bigr)\bigr]\le O\bigl(\log(2m)\log(2T)\bigr).
 \]
-Applying Markov's inequality, adding the $0.01$ early-stop probability, and invoking Lemma~\ref{lem:minimax} completes the proof of Theorem~\ref{thm:simplex-ub}. \qed
+Applying Markov's inequality, adding the $0.01$ early-stop probability, and invoking Lemma~\ref{lem:minimax} completes the proof of Theorem~\ref{thm:simplex-ub}. (Converting $O(T\log(2m))$ rounds to actual depth $R$ yields error $O(\log^4(2m)\log(2R)/R^3)=\widetilde{O}(R^{-3})$, and depth $O(\eta^{-1/3}\log^{4/3}(2m)\log^{1/3}(2/\eta))=\widetilde{O}(\eta^{-1/3})$.) \qed
 
 % ============================================================================
 % SECTION 6: FEASIBLE SAMPLING ON 1 < p <= 2
@@ -811,16 +833,16 @@ The enclosing $\ell_1$ ball around $B_p^d$ has radius $D_p=d^{1-1/p}$, suggestin
 \begin{theorem}[Feasible parallel rate on $B_p^d$ for $1<p\le 2$]\label{thm:small-p}
 Let $1<p\le 2$, $\kappa=p-1$, $D_p=d^{1-1/p}$, and $T\ge 2$, and set $\ell=\log(2dT)$. In the parallel query-depth model with exact interior gradient queries inside $B_p^d$ and batch width $Q=\poly(d,T)$, there exists a randomized algorithm using $O(T\ell^4)$ adaptive rounds that achieves suboptimality
 \[
- O_\kappa\!\left(\frac{\ell^8 D_p^2}{T^3}\right)
+ O\!\left(\frac{\ell^8 D_p^2}{\kappa^3 T^3}\right)
 \]
-under both the probability-$2/3$ and expected-error criteria (with constants depending on $\kappa=p-1$).
+under both the probability-$2/3$ and expected-error criteria (with an absolute implied constant; in Section~\ref{sec:uniform-p} we remove all $1/\kappa$ blow-up as $p\to 1^+$).
 \end{theorem}
 
-Throughout this section write $D=D_p=d^{1-1/p}$, $h=1/T$, and $\ell=\log(2dT)$. We may assume $D^2\le T$, since otherwise sequential acceleration (Proposition~\ref{prop:seq-acc}) already gives $O(\kappa^{-1}T^{-2})\le O(\kappa^{-1}D^2/T^3)$ in $T$ rounds. We may also assume
+Throughout this section write $D=D_p=d^{1-1/p}$, $h=1/T$, and $\ell=\log(2dT)$. We may assume $D^2\le T$, since otherwise sequential acceleration with interior queries at perturbation $\xi\le T^{-4}$ (Proposition~\ref{prop:seq-acc}) already gives $O(\kappa^{-1}T^{-2})+4T^{-4}\le O(\kappa^{-1}D^2/T^3)$ in $T$ rounds. We may also assume
 \begin{equation}\label{eq:small-p-T}
  B=C_0\ell^3,\qquad T\ge 2^{32} B^2\ell^2/\kappa^2,
 \end{equation}
-where $C_0$ is a sufficiently large absolute constant; if~\eqref{eq:small-p-T} fails, then $T=O(\kappa^{-2}\ell^8)$, so $T$ steps of Proposition~\ref{prop:seq-acc} already achieve $O(\kappa^{-1}T^{-2})=O_\kappa(\ell^8/T^3)\le O_\kappa(\ell^8 D^2/T^3)$.
+where $C_0$ is a sufficiently large absolute constant; if~\eqref{eq:small-p-T} fails, then $T=O(\kappa^{-2}\ell^8)$, so $T$ steps of Proposition~\ref{prop:seq-acc} (with interior perturbation $\xi\le T^{-4}$) already achieve $O(\kappa^{-1}T^{-2})+4T^{-4}=O(\kappa^{-3}\ell^8/T^3)\le O(\kappa^{-3}\ell^8 D^2/T^3)$.
 
 \subsection{Epochs and Stopping}\label{sec:small-p-epochs}
 
@@ -832,7 +854,7 @@ taking conditional expectations given the entry history kills the linear term an
 \begin{equation}\label{eq:slack-disp}
  \EE\bigl[\|u-c\|_p^2\bigm|\text{entry}\bigr]\le\frac{1-\|c\|_p^2}{\kappa}\le\frac{2(1-\|c\|_p)}{\kappa}.
 \end{equation}
-If $1-\|c\|_p\le 2/T$, terminate the algorithm by running $T$ ordinary sequential accelerated steps from $c_0=c$ (Proposition~\ref{prop:seq-acc}): by~\eqref{eq:slack-disp}, the conditional expected error is $O\bigl(\EE[\|u-c\|_p^2\mid\text{entry}]/(\kappa T^2)\bigr)=O(\kappa^{-2}T^{-3})$.
+If $1-\|c\|_p\le 2/T$, terminate the algorithm by running $T$ sequential accelerated steps centered at $c_0=c$ using interior gradient queries with perturbation $\xi\le T^{-4}$ (Proposition~\ref{prop:seq-acc}): by~\eqref{eq:slack-disp} and the additive $2B\xi\le 4T^{-4}$ bound for interior queries, the conditional expected error is $O\bigl(\EE[\|u-c\|_p^2\mid\text{entry}]/(\kappa T^2)\bigr)+4T^{-4}=O(\kappa^{-2}T^{-3})$.
 
 Otherwise $1-\|c\|_p>2/T$. Put $s=(1-\|c\|_p)/2>1/T$ and
 \[
@@ -860,9 +882,9 @@ Within an epoch of slack threshold $s$, set the common jump size $a$ and coordin
 \end{equation}
 independently across coordinates and signs. Set $y=(1-h)x+hp_0$ (which has slack at least $s$). The batch draws independent copies of $W$ and evaluates the residual gradient $\nabla F(y+W)$ whenever $y+W\in\operatorname{int} B_p^d$, returning the zero vector otherwise; hence every query is strictly feasible in $\operatorname{int} B_p^d$.
 
-For the mathematical analysis only, extend $F$ globally to $\RR^d$ as the supremum of its supporting tangents on $B_p^d$. Since $\|\nabla F\|_q\le 2$ on $B_p^d$, this extension is globally convex, $2$-Lipschitz in $\|\cdot\|_p$, and agrees identically with $F$ on $B_p^d$. Choose an attaining supporting slope outside $B_p^d$, restore the exact linear part $l$, and write $f,g$ for the extended function and its chosen supporting slope. Every expectation below at a fixed state is an absolutely convergent countable sum.
+For the mathematical analysis only, extend $F$ globally to $\RR^d$ as the supremum of its supporting tangents on $B_p^d$. Because $F$ is continuous on the closed ball $B_p^d$ with continuous gradient satisfying $\|\nabla F\|_q\le 2$, this extension is globally convex, $2$-Lipschitz in $\|\cdot\|_p$, and agrees identically with $F$ everywhere on $B_p^d$ (including $\partial B_p^d$). Choose an attaining supporting slope outside $B_p^d$, restore the exact linear part $l$, and write $f,g$ for the extended function and its chosen supporting slope. Every expectation below at a fixed state is an absolutely convergent countable sum.
 
-On an accepted trial, apply~\eqref{eq:clip-dtri} to $v,v'\in\RR_{\ge 0}^{2d}$ to obtain clipped nonnegative changes $\delta^+,\delta^-\in\RR^d$ and set $\delta=\delta^+-\delta^-$ and $r=p_1-p_0-\delta$. Since $(u_1-u_2)^2/(x_1+x_2)\le u_1^2/x_1+u_2^2/x_2$ for $x_1,x_2>0$ and $v_i^++v_i^-\le M_i$ with $\sum_i M_i\le BS$ and $d_\triangle(v',v)\le Sh$,~\eqref{eq:clip-dtri} and Cauchy--Schwarz give
+On an accepted trial, apply~\eqref{eq:clip-dtri} to $v,v'\in\RR_{\ge 0}^{2d}$ to obtain signed clipped component increments $\delta^+,\delta^-\in\RR^d$ (with $\delta_i^\pm\in[-v_i^\pm,v_i^\pm]$) and set $\delta=\delta^+-\delta^-$ and $r=p_1-p_0-\delta$. Since $(u_1-u_2)^2/(x_1+x_2)\le u_1^2/x_1+u_2^2/x_2$ for all real $u_1,u_2$ and $x_1,x_2>0$, and $v_i^++v_i^-\le M_i$ with $\sum_i M_i\le BS$ and $d_\triangle(v',v)\le Sh$,~\eqref{eq:clip-dtri} and Cauchy--Schwarz give
 \begin{equation}\label{eq:small-p-clip}
  \sum_{i=1}^d\frac{\delta_i^2}{M_i}\le 3Sh,\qquad
  \|\delta\|_1\le\sqrt{3B}\,S\sqrt{h},\qquad
@@ -891,7 +913,7 @@ The same bound holds for $W$ alone, for $W+P$, and for any centered law with sma
 
 \subsection{A Transport Inequality}\label{sec:small-p-transport}
 
-For a fixed objective and state, define the noisy value $F_V(x)=\EE[f(x+W)]$ under~\eqref{eq:small-p-pois} (with fresh mathematical variables $W,P$ separate from the actual batch). Since $\EE[Y+hr]=y+h(\delta+r)=(1-h)x+hp_1=x^+$, Jensen's inequality gives $F_V(x^+)\le\EE[f(Y+hr)]$. Observe $h\|r\|_1\le 3Sh^2\le s/4$ under~\eqref{eq:small-p-T}. Off the tail event above (of probability $\le(2dT)^{-100}$), both $Y$ and $Y+hr$ lie strictly inside $B_p^d$ (with remaining slack at least $s/2$), so $1$-smoothness~\eqref{eq:smooth-pair} applies along $[Y,Y+hr]$; on the tail, the global $2$-Lipschitz residual bounds the excess while canceling $l$ identically. Thus
+For a fixed objective and state, define the noisy value $F_V(x)=\EE[f(x+W)]$ under~\eqref{eq:small-p-pois} (with fresh mathematical variables $W,P$ separate from the actual batch). Because $P$ is independent of $W$ with $\EE[P\mid W]=h\delta$, we have $\EE[Y+hr\mid W]=y+W+h(\delta+r)=x^++W$; applying Jensen's inequality conditionally on $W$ gives $f(x^++W)\le\EE[f(Y+hr)\mid W]$, and averaging over $W$ yields $F_V(x^+)\le\EE[f(Y+hr)]$. Observe $h\|r\|_1\le 3Sh^2\le s/4$ under~\eqref{eq:small-p-T}. Off the tail event above (of probability $\le(2dT)^{-100}$), both $Y$ and $Y+hr$ lie strictly inside $B_p^d$ (with remaining slack at least $s/2$), so $1$-smoothness~\eqref{eq:smooth-pair} applies along $[Y,Y+hr]$; on the tail, the global $2$-Lipschitz residual bounds the excess while canceling $l$ identically. Thus
 \[
  F_V(x^+)\le\EE\bigl[f(Y)+g(Y)\cdot hr\bigr]+\tfrac{1}{2}h^2\|r\|_1^2+(2dT)^{-30}.
 \]
@@ -909,7 +931,7 @@ To bound $\EE[g(Y)\cdot(hW+P-h\delta)]$, apply the Poisson shift identity~\eqref
 \[
  \EE\bigl[g(Y)\cdot(hW+P-h\delta)\bigr]\le h\sum_{i=1}^d V_i+ah\|\delta\|_1+(2dT)^{-25}.
 \]
-Substituting~\eqref{eq:small-p-pois} and~\eqref{eq:small-p-clip} bounds $h\sum V_i+ah\|\delta\|_1+\tfrac{1}{2}h^2\|r\|_1^2\le C_\kappa B^2 D^2 h^4$ (noting $S^2\le 16D^2/\kappa$ and $a\sqrt{B}S h^{3/2}=O_\kappa(B^{3/2}D^2 h^4)$). As in Section~\ref{sec:simplex-accept}, replacing $\bar g$ by its history-measurable batch estimate makes the expected contribution of $h\bar g\cdot(p_1-u)$ vanish (even when multiplied by the acceptance indicator and any deterministic factor depending on the acceptance count), up to negligible estimation error.
+Substituting~\eqref{eq:small-p-pois} and~\eqref{eq:small-p-clip} bounds $h\sum V_i+ah\|\delta\|_1+\tfrac{1}{2}h^2\|r\|_1^2\le C\kappa^{-3/2}B^{3/2}D^2 h^4\le C\kappa^{-2}B^2 D^2 h^4$ (noting $S^2\le 16D^2/\kappa$ and $a\sqrt{B}S h^{3/2}=O(\kappa^{-3/2}B^{3/2}D^2 h^4)$). As in Section~\ref{sec:simplex-accept}, replacing $\bar g$ by its history-measurable batch estimate makes the expected contribution of $h\bar g\cdot(p_1-u)$ vanish (even when multiplied by the acceptance indicator and any deterministic factor depending on the acceptance count), up to negligible estimation error.
 
 Finally, we pay for increasing the variances $V_i=SM_ih^3$ as $M_i$ grows (including from rejections and initial turn-on from $0$).
 
@@ -932,25 +954,25 @@ Off the radial tail (of probability $\le(2dT)^{-100}$), all three points lie in 
 Within an epoch of threshold $s$, start at $x_0=c$ with deterministic initial gap $f(c)-f(u)\le C$. Apply Lemma~\ref{lem:var-inc} at initialization ($0\to V^{(1)}$) and between consecutive acceptances (absorbing intervening rejections into the variance jump), multiplying~\eqref{eq:transport} at acceptance number $j$ by $(1-h)^{J-j}$. Because $V$ is coordinatewise nondecreasing and $\sum V_i\le BS^2h^3$, the total weighted variance-increase cost is at most $2BS^2h^3$. On any path stopping with $k\le J$ acceptances (whether due to epoch restart, abort, or completion), the telescoped left-hand side is $(1-h)^{J-k}(F_V(x_k)-f(u))\ge 0$ by Jensen's inequality and feasibility of $x_k\in B_p^d$ (with $k=0$ using $f(c)-f(u)\ge 0$). Taking conditional expectations given epoch entry (before restricting to paths completing the epoch) yields
 \begin{align*}
  \EE\bigl[\ind_{\text{complete epoch}}\bigl(f(x_J)-f(u)\bigr)\bigm|\text{entry}\bigr]
- &\le C(1-h)^J+\frac{C_\kappa B^2 D^2 h^4}{h}+2BS^2h^3+(2dT)^{-10}\\
- &\le C'_\kappa\frac{B^2 D^2}{T^3},
+ &\le C(1-h)^J+\frac{C\kappa^{-2} B^2 D^2 h^4}{h}+2BS^2h^3+(2dT)^{-10}\\
+ &\le C'\frac{B^2 D^2}{\kappa^2 T^3},
 \end{align*}
 since $(1-h)^J\le e^{-10\ell}=(2dT)^{-10}$ and $BS^2h^3\le 16BD^2/(\kappa T^3)$.
 
 Now sum over all at most $2+\log_2 T\le 2\ell$ possible epoch indices, and include the final small-slack termination epoch ($1-\|c\|_p\le 2/T$), whose conditional expected error is $O(\kappa^{-2}T^{-3})$ by Section~\ref{sec:small-p-epochs}. Since $B=C_0\ell^3$, the total expected error on the successful completion event is at most
 \[
- (2\ell)\cdot C'_\kappa\frac{B^2 D^2}{T^3}+O\!\left(\frac{1}{\kappa^2 T^3}\right)
- =O_\kappa\!\left(\frac{\ell^7 D^2}{T^3}\right)
- \le O_\kappa\!\left(\frac{\ell^8 D^2}{T^3}\right).
+ (2\ell)\cdot C'\frac{B^2 D^2}{\kappa^2 T^3}+O\!\left(\frac{1}{\kappa^2 T^3}\right)
+ =O\!\left(\frac{\ell^7 D^2}{\kappa^2 T^3}\right)
+ \le O\!\left(\frac{\ell^8 D^2}{\kappa^3 T^3}\right).
 \]
-Combining this bound with the $0.01$ total abort probability via Markov's inequality, applying Lemma~\ref{lem:minimax}, and recalling the small-$T$ fallback $O_\kappa(\ell^8 D^2/T^3)$ when~\eqref{eq:small-p-T} fails proves Theorem~\ref{thm:small-p}. \qed
+Combining this bound with the $0.01$ total abort probability via Markov's inequality, applying Lemma~\ref{lem:minimax}, and recalling the small-$T$ fallback $O(\kappa^{-3}\ell^8 D^2/T^3)$ when~\eqref{eq:small-p-T} fails proves Theorem~\ref{thm:small-p}. \qed
 
 % ============================================================================
 % SECTION 7: THE OBSTRUCTION COMMON TO ALL BODIES
 % ============================================================================
 \section{The Obstruction Common to All Known Convex Bodies}\label{sec:universal-lb}
 
-We now establish the universal lower envelope of Theorem~\ref{thm:bodies} for \emph{every} compact convex body $K\subset\RR^d$ in its difference norm $\|\cdot\|_D$ ($D=K-K$). This section builds on the quotient and translated-support framework of Peng and Wu~\cite[Sections~3--5 and the geometry appendix]{PWGen}, simplified here via a direct radius argument and a single accuracy-independent smoothing scale so that the objective is globally $1$-smooth without needing an interior minimizer or explicit neighborhood agreement around every query.
+We now establish the universal lower envelope of Theorem~\ref{thm:bodies} for \emph{every} compact convex body $K\subset\RR^d$ in its difference norm $\|\cdot\|_D$ ($D=K-K$). As noted in Section~\ref{sec:prior}, our earlier general-body paper~\cite[Sections~3--5 and the geometry appendix]{PWGen} already states these smooth universal lower rates (including the critical logarithmic refinement at and above $\alpha=3/2$); we give a complete self-contained proof here via a direct radius argument and a single accuracy-independent smoothing scale so that the objective is globally $1$-smooth without needing an interior minimizer or explicit neighborhood agreement around every query.
 
 \subsection{A Proportional-Dimension Quotient with Controlled Volume Radius}\label{sec:quotient}
 
@@ -979,7 +1001,12 @@ Minimize $\EE[h_{C^\circ}(TG)]$ over $T\in\mathrm{SL}_k(\RR)$; a minimizer exist
 
 Record the Ornstein--Uhlenbeck semigroup $\mathcal{U}_t b(x)=\EE[b(tx+\sqrt{1-t^2}G')]$ (for independent standard Gaussians $G,G'$ and $t\in[-1,1]$). In $L^2(\gamma_k)$, $\mathcal{U}_t$ multiplies degree-$j$ Hermite polynomials by $t^j$: expanding $\exp(z^\top x-\|z\|^2/2)$ in $z^\alpha/\sqrt{\alpha!}$ and integrating the product of two generating functions yields $\exp(z^\top z')$, proving orthonormality, while $\mathcal{U}_t$ maps $z\mapsto tz$; completeness follows because any function orthogonal to all polynomials has vanishing complex exponential transform, hence vanishing Fourier transform and zero Gaussian convolutions of every variance.
 
-Now consider $\phi(t)=\EE[\langle\mathcal{U}_t u(G),v(G)\rangle]$. Since $u\in A^\circ$ and $v\in A$, $|\phi(t)|\le 1$ for all $t\in[-1,1]$. Writing $\phi(t)=\sum_{j\ge 0} c_j t^j$ via the Hermite expansion, Cauchy--Schwarz applied to $T^{-\top}u(G)\in C^\circ\subset B_2^k$ and $Tv(G)\in C\subset\Delta B_2^k$ gives $\sum_{j\ge 0}|c_j|\le\EE[\|T^{-\top}u(G)\|_2\|Tv(G)\|_2]\le\Delta$. By $\EE[u(G)G^\top]=\tfrac{w(A^\circ)}{k}I_k$, the degree-$1$ Hermite projection of $u$ is $\tfrac{w(A^\circ)}{k}x$, so the linear coefficient is $c_1=\tfrac{w(A^\circ)}{k}\EE[\langle G,v(G)\rangle]=\tfrac{w(A^\circ)w(A)}{k}$. Truncating the series at the first positive odd integer $M\ge\log_2\Delta$ yields a polynomial $p(t)$ of degree at most $M$ satisfying $|p(t)|\le 1+\Delta 2^{-M}\le 2$ on $[-1/2,1/2]$. On $[-1,1]$, any polynomial $q$ of odd degree at most $M$ satisfies $|q'(0)|\le M\max_{[-1,1]}|q|$: Lagrange interpolation at the Chebyshev extrema $x_j=\cos(j\pi/M)$ ($0\le j\le M$) has even node product $P(x)=\prod(x-x_j)$, so the derivative weights at $0$ are $-P(0)/(x_j^2 P'(x_j))$ with strictly alternating signs, attained by $T_M(x)=\cos(M\arccos x)$ with $|T_M'(0)|=M$. Rescaling $[-1/2,1/2]$ to $[-1,1]$ gives $c_1=|p'(0)|\le 4M$, proving~\eqref{eq:MMstar}.
+Now consider $\phi(t)=\EE[\langle\mathcal{U}_t u(G),v(G)\rangle]$. Since $u\in A^\circ$ and $v\in A$, $|\phi(t)|\le 1$ for all $t\in[-1,1]$. Writing $\phi(t)=\sum_{j\ge 0} c_j t^j$ via the Hermite expansion $u(G)=\sum_{j\ge 0}\hat u_j$ and $v(G)=\sum_{j\ge 0}\hat v_j$, noting $c_j=\EE[\langle T^{-\top}\hat u_j,T\hat v_j\rangle]$, Parseval's identity and Cauchy--Schwarz bound $\sum_{j\ge 0}|c_j|$ by the product of the two $L^2$ norms:
+\[
+ \sum_{j\ge 0}|c_j|\le\sum_{j\ge 0}\bigl(\EE\|T^{-\top}\hat u_j\|_2^2\bigr)^{1/2}\bigl(\EE\|T\hat v_j\|_2^2\bigr)^{1/2}
+ \le\bigl(\EE\|T^{-\top}u(G)\|_2^2\bigr)^{1/2}\bigl(\EE\|Tv(G)\|_2^2\bigr)^{1/2}\le 1\cdot\Delta=\Delta,
+\]
+since $T^{-\top}u(G)\in C^\circ\subset B_2^k$ and $Tv(G)\in C\subset\Delta B_2^k$. By $\EE[u(G)G^\top]=\tfrac{w(A^\circ)}{k}I_k$, the degree-$1$ Hermite projection of $u$ is $\tfrac{w(A^\circ)}{k}x$, so the linear coefficient is $c_1=\tfrac{w(A^\circ)}{k}\EE[\langle G,v(G)\rangle]=\tfrac{w(A^\circ)w(A)}{k}$. Truncating the series at the first positive odd integer $M\ge\log_2\Delta$ yields a polynomial $p(t)$ of degree at most $M$ satisfying $|p(t)|\le 1+\Delta 2^{-M}\le 2$ on $[-1/2,1/2]$. On $[-1,1]$, any polynomial $q$ of odd degree at most $M$ satisfies $|q'(0)|\le M\max_{[-1,1]}|q|$: Lagrange interpolation at the Chebyshev extrema $x_j=\cos(j\pi/M)$ ($0\le j\le M$) has even node product $P(x)=\prod(x-x_j)$, so the derivative weights at $0$ are $-P(0)/(x_j^2 P'(x_j))$ with strictly alternating signs, attained by $T_M(x)=\cos(M\arccos x)$ with $|T_M'(0)|=M$. Rescaling $[-1/2,1/2]$ to $[-1,1]$ gives $c_1=|p'(0)|\le 4M$, proving~\eqref{eq:MMstar}.
 
 \lead{Step 2: Gaussian covering and Brunn--Minkowski}
 We use two elementary facts. First (Sudakov's minoration): any maximal $R$-separated subset $\{x_1,\dots,x_b\}\subset A$ ($b\ge 2$) satisfies $\log b\le C_2 w(A)^2/R^2$. Indeed, compare the Gaussian vector $X_i=\langle x_i,G\rangle$ with $Y_i=\tfrac{R}{\sqrt{2}}g_i$ ($g_i$ i.i.d.\ $\mathcal{N}(0,1)$), which satisfy $\EE(X_i-X_j)^2\ge R^2=\EE(Y_i-Y_j)^2$. Interpolating $Z(t)=\sqrt{t}X+\sqrt{1-t}Y$ and differentiating $\psi_\beta(t)=\beta^{-1}\EE\log\sum_i e^{\beta Z_i(t)}$ via Gaussian integration by parts gives
@@ -1071,7 +1098,7 @@ on any known compact convex body $K\subset\RR^d$ (supplying the $\sqrt{d}$ ceili
 
 \subsection{A Global Value Experiment}\label{sec:global-val}
 
-Restrict to the localized slab $K_0\subset K$ from~\eqref{eq:K0}. Because the slab has positive width $B^2/2$ and contains a relative neighborhood of the linear minimizer $z$ in $K$, $K_0$ has nonempty relative interior in $\aff K$. With unit ball $K_0-K_0$, the objective $f$ is $O(1)$-Lipschitz on $K_0$ (the linear term has oscillation at most $B^2/2$ and the residual gradient has norm at most $B$); rescale $f$ by an absolute constant so that it is $1$-Lipschitz in $\|\cdot\|_{K_0-K_0}$ on $K_0$.
+Restrict to the localized slab $K_0\subset K$ from~\eqref{eq:K0} (or, in the value-only variant, the widened forward-difference slab $\widehat K_0$ constructed in Section~\ref{sec:conv} from $d+1$ interior value queries). Because the slab has positive width and contains a relative neighborhood of the linear minimizer in $K$, $K_0$ has nonempty relative interior in $\aff K$. With unit ball $K_0-K_0$, the objective $f$ is $O(1)$-Lipschitz on $K_0$; rescale $f$ by an absolute constant so that it is $1$-Lipschitz in $\|\cdot\|_{K_0-K_0}$ on $K_0$.
 
 Place $K_0$ in affine coordinates satisfying $B_2^d/H_0'\subset K_0\subset B_2^d$ with $H_0'=4d^2(d+1)$. Specifically, map a maximal-volume inscribed simplex of $K_0$ to $\{0,e_1,\dots,e_d\}$: vertex-replacement optimality bounds every barycentric coordinate of $K_0$ by $1$ in modulus; subtracting the centroid $c_{\rm simp}$ and dividing by $4d$ puts $K_0\subset B_2^d$, while before division any perturbation of $c_{\rm simp}$ of Euclidean norm at most $1/[d(d+1)]$ preserves all barycentric inequalities, yielding $B_2^d/H_0'\subset K_0$. In these coordinates, write $f$ for the normalized objective, $r(y)=\max(1,\inf\{b>0:y\in bK_0\})$, and $\pi y=y/r(y)\in K_0$, and define
 \begin{equation}\label{eq:sec8-e}
@@ -1079,12 +1106,15 @@ Place $K_0$ in affine coordinates satisfying $B_2^d/H_0'\subset K_0\subset B_2^d
 \end{equation}
 For variable $b\ge r(y)$, the perspective $b(2+f(y/b)-f(0))$ is jointly convex in $(b,y)$ and nondecreasing in $b$ (since $2+f(y/b)-f(0)\ge 1$ and $b\|y/b-y/b'\|_{K_0-K_0}\le b'-b$ for $b'\ge b$); hence $e(y)$ is convex as the minimum over $b\ge r(y)$. For $r(y)\le r(z)$, $r(y)\|\pi y-\pi z\|_{K_0-K_0}\le\|y-z\|_{K_0-K_0}+r(z)-r(y)$, and subadditivity of the gauge bounds $|r(z)-r(y)|\le H_0'\|z-y\|_2$. Thus $e$ is globally convex, Euclidean $1$-Lipschitz, satisfies $0\le e(y)\le 1+\|y\|_2$ and $e(\pi y)\le e(y)$, and minimizing $e$ to accuracy $c\eta/H_0'$ suffices. One parallel batch evaluates $e$ at polynomially many points of polynomial norm to any inverse-polynomial accuracy using interior gradient quadrature (Section~\ref{sec:conv}) or exact value queries.
 
-Let $n$ be the first power of two exceeding $e^{65536}(2d/\min(\eta,1))^{64}$, and set $\ell=\log n$. Throughout Section~\ref{sec:high-acc}, $W,Z\sim\mathcal{N}(0,I_d)$ denote standard Gaussian vectors, and all matrix norms are operator norms unless subscripted by $F$ (Frobenius). Define
+Let $n$ be the first power of two exceeding $e^{65536}(2d/\min(\eta,1))^{64}$, and set $\ell=\log n$. Throughout Section~\ref{sec:high-acc}, $W,Z\sim\mathcal{N}(0,I_d)$ denote standard Gaussian vectors, and all matrix norms are operator norms unless subscripted by $F$ (Frobenius). Define $\tilde e(y)=\EE[e(y+Z/n)]$ and
 \[
- h(y)=\EE\bigl[e(y+Z/n)\bigr]+\frac{\|y\|_2^2}{2n},\qquad
+ h(y)=\tilde e(y)+\frac{\|y\|_2^2}{2n},\qquad
  \Phi_A(x,R)=A\,\EE\bigl[h(x+RW)\bigr]-\log|\det R|.
 \]
-By Jensen's inequality and $1$-Lipschitzness, $0\le\EE e(y+Z/n)-e(y)\le\sqrt{d}/n$. Keeping one bounded directional difference quotient on $e$ and integrating by parts once or twice against the Gaussian density (using the normal second and fourth moments) shows that $h$ is $C^\infty$ with global Hessian and third directional derivative norms bounded by $2n$ and $4n^2$, respectively.
+By Jensen's inequality and $1$-Lipschitzness, $0\le\tilde e(y)-e(y)\le\sqrt{d}/n$. Keeping one bounded directional difference quotient on $e$ and integrating by parts once or twice against the Gaussian density (using the normal second and fourth moments) shows that $h$ is $C^\infty$ with global Hessian and third directional derivative norms bounded by $2n$ and $4n^2$, respectively. Moreover, Gaussian integration by parts gives exact unbiased observations for the mollified part $(\tilde e,\nabla\tilde e,\nabla^2\tilde e)$ at $y\in\RR^d$, and adding the deterministic quadratic derivatives yields the exact unbiased observation triple for $(h(y),\nabla h(y),\nabla^2 h(y))$:
+\begin{equation}\label{eq:unbiased-h}
+ \Bigl(e(y+Z/n)+\frac{\|y\|_2^2}{2n},\;\; n\,e(y+Z/n)Z+\frac{y}{n},\;\; n^2\,e(y+Z/n)(ZZ^\top-I)+\frac{I}{n}\Bigr).
+\end{equation}
 
 In any invertible Gaussian frame $(x,R)$, define the local objective and Gaussian potential
 \[
@@ -1118,7 +1148,7 @@ At entry to a doubling, let $\Pi$ be the orthogonal projector onto the eigenspac
 \begin{equation}\label{eq:frame-inv}
  g_A\le d,\qquad \|R^{-1}\|\le n^2,\qquad \|g\|\le\frac{10}{n},\qquad M_0+\Pi\succeq(1-n^{-5})I,\qquad \tr M_0\le 2.2d.
 \end{equation}
-At the first doubling ($A=2n^{-3}$, frame $(0,n^2I)$),~\eqref{eq:frame-inv} holds by Lemma~\ref{lem:doubling}, the quadratic contribution $2I$, and integration by parts for the mollified $e$ term (trace $\le 2\sqrt{d}/n$). On any frame satisfying~\eqref{eq:frame-inv}, the size bound $\|x\|+\|R\|_F\le n^3$ yields global bounds $\|H_F\|_F\le n^9$ and $\|\nabla^3 F\|\le n^{13}$ (also after adding $\tfrac{1}{2}y^\top\Pi y$), value/gradient bounds $n^8(1+\|y\|^2)$ and $n^8(1+\|y\|)$, and derivative bounds $\le n^{30}$ for $J$ on $\mathcal{D}$ in the Euclidean product norm.
+At the first doubling ($A=2n^{-3}$, frame $(0,n^2I)$, $\Pi=0$), the deterministic quadratic term in $\nabla^2 F(y)=A R^\top\nabla^2 h(x+Ry)R$ equals $A R^\top(I/n)R=2I$, while the mollified part $A R^\top\nabla^2\tilde e(Ry)R$ has local gradient norm at most $A\|R\|=2/n$ and therefore (by Gaussian integration by parts against $W$) mean Hessian operator norm at most $2/n$ and trace at most $2\sqrt{d}/n$; thus $M_0\succeq(2-2/n)I$ and $\tr M_0\le 2d+2\sqrt{d}/n\le 2.2d$, verifying~\eqref{eq:frame-inv} together with Lemma~\ref{lem:doubling}. On any frame satisfying~\eqref{eq:frame-inv}, the size bound $\|x\|+\|R\|_F\le n^3$ yields global bounds $\|H_F\|_F\le n^9$ and $\|\nabla^3 F\|\le n^{13}$ (also after adding $\tfrac{1}{2}y^\top\Pi y$), value/gradient bounds $n^8(1+\|y\|^2)$ and $n^8(1+\|y\|)$, and derivative bounds $\le n^{30}$ for $J$ on $\mathcal{D}$ in the Euclidean product norm.
 
 \begin{lemma}[Frame box, spectral gap, and invariant transfer]\label{lem:frame-ind}
 Assume~\eqref{eq:frame-inv} holds at entry to a doubling.
@@ -1163,7 +1193,7 @@ For~(3), $H_0=M_0+\Pi\succeq(1-n^{-5})I\succeq I/2$ and $\tr H_0\le 2.2d+\tr\Pi$
 
 For a fixed doubling, set $H=\sqrt{d\ell}$, $H_x=\sqrt{\ell}H$, $r=1/1024$, and $\theta=r/(4H)$. Rescale prediction coordinates $z=(X,Y)$ via $\mathcal{B}z=(H_x X,HY)$, letting $\mathcal{K}=\mathcal{B}^{-1}\mathcal{D}$ and $z_*=(X_*,Y_*)=\mathcal{B}^{-1}(q,P_*)$. Under the local norm $\|(u,P)\|_\loc^2=\|u\|^2/\ell+\|P\|_F^2$, we have $\|\mathcal{B}z\|_\loc=H\|z\|$. In parallel, run independent copies over all upper endpoints $b$ of a uniform grid of spacing $n^{-500}$ on $[-n^{40},n^{40}]$; at least one guess satisfies $J_*\le b\le J_*+n^{-500}$, and we analyze this good bin. Every copy caps its total trials at $T=\lceil 2^{80}H\ell\rceil<n^4$ and aborts upon empty constraint sets or guard failures.
 
-Initialize the iterate $y_c=(0,I)$. Given a prediction $m\in\mathcal{K}$, form the center $y=(1-\theta)y_c+\theta\mathcal{B}m$. One ordinary parallel batch (justified in Section~\ref{sec:price-stop}) yields uniform estimates $\widehat{J}$ and $\widehat{g}$ of $J$ and $\nabla J$ on the compact local ball $\mathcal{L}_{\rm loc}=\mathcal{D}\cap\{\|y'-y\|_\loc\le r\}$ (plus $\widehat{J}(y_c)$) to error at most $n^{-2000}$. Pick $y'\in\mathcal{L}_{\rm loc}$ (e.g.\ on an $n^{-1200}$-net) satisfying
+Initialize the iterate $y_c=(0,I)$. Given a prediction $m\in\mathcal{K}$, form the center $y=(1-\theta)y_c+\theta\mathcal{B}m$. One ordinary parallel batch (justified in Section~\ref{sec:price-stop}, including a separate independent sample group centered at $y_c$ whenever $y_c\notin\mathcal{L}_{\rm loc}$) yields uniform estimates $\widehat{J}$ and $\widehat{g}$ of $J$ and $\nabla J$ on the compact local ball $\mathcal{L}_{\rm loc}=\mathcal{D}\cap\{\|y'-y\|_\loc\le r\}$, together with $\widehat{J}(y_c)$, to error at most $n^{-2000}$. Pick $y'\in\mathcal{L}_{\rm loc}$ (e.g.\ on an $n^{-1200}$-net) satisfying
 \[
  \langle\widehat{g}(y'),y''-y'\rangle\ge -n^{-800}\qquad\text{for all }y''\in\mathcal{L}_{\rm loc}.
 \]
@@ -1232,9 +1262,9 @@ Then $\sum_{i=1}^N l_i p(t_i)=p(0)$ for every polynomial $p$ of degree $<N$, $b_
 \[
  G=\sum_{i=1}^N b_i\mathcal{A}_{t_i}H_f,\qquad
  \psi(v)=\Bigl\|H_0-\sum_{i=1}^N l_i\mathcal{U}_{t_i}H_f(v)\Bigr\|_F^2,\qquad
- \mathcal{E}=\mathcal{A}_1\psi.
+ \mathcal{E}=\mathcal{A}_1\psi,
 \]
-For every unit vector $v\in\RR^d$, positivity of $H_f$ and Cauchy--Schwarz give $1/2\le v^\top H_0 v\le v^\top G v+\sqrt{\mathcal{E}}$. We measure $G$ to operator error $\le n^{-10000}$ (symmetrizing) and abort the copy if $\lambda_{\min}(\widehat{G})<1/4$ (which on accurate data forces $\mathcal{E}>1/32$); otherwise $\|G^{-1}\|,\|\widehat{G}^{-1}\|\le 8$. Initially $(M,S)=(0,0)$, where the Hermite expansion of $H_f$ (killed through degree $N-1$ by $\sum l_i\mathcal{U}_{t_i}$, with remaining multipliers bounded by $2N\rho^N$) and $\|H_f\|_F\le n^9$ imply $\mathcal{E}<n^{-900}$.
+recalling that $g_f(y)=A R^\top\nabla h(x+Ry)+\Pi y$ and $H_f(y)=A R^\top\nabla^2 h(x+Ry)R+\Pi$ incorporate both the frame-transformed quadratic term $(A/n)R^\top R$ from~\eqref{eq:unbiased-h} and the known projector $\Pi$. For every unit vector $v\in\RR^d$, positivity of $H_f$ and Cauchy--Schwarz give $1/2\le v^\top H_0 v\le v^\top G v+\sqrt{\mathcal{E}}$ (at the first doubling $A=2n^{-3},R=n^2I,\Pi=0$ and root $(M,S)=(0,0)$, every $\mathcal{A}_{t_i}H_f=H_0\succeq(2-2/n)I$ and $\sum b_i\ge b_1=2N/(N+1)\ge 1$, so $G\succeq(2-2/n)I$ passes the curvature test with wide margin). We measure $G$ to operator error $\le n^{-10000}$ (symmetrizing) and abort the copy if $\lambda_{\min}(\widehat{G})<1/4$ (which on accurate data forces $\mathcal{E}>1/32$); otherwise $\|G^{-1}\|,\|\widehat{G}^{-1}\|\le 8$. Initially $(M,S)=(0,0)$, where the Hermite expansion of $H_f$ (killed through degree $N-1$ by $\sum l_i\mathcal{U}_{t_i}$, with remaining multipliers bounded by $2N\rho^N$) and $\|H_f\|_F\le n^9$ imply $\mathcal{E}<n^{-900}$.
 
 Define $d_f(y)=g_f(y)^\top y-F_+(y)$ and the nonnegative analysis Lyapunov potential
 \[
@@ -1324,12 +1354,12 @@ where $[(\nabla_M G)^* Q_e]_k=\langle\partial_{M_k}G,Q_e\rangle$ holding $Q_e$ f
 All required expectations and derivatives can be estimated in polynomial width:
 \begin{itemize}
 \setlength{\itemsep}{2pt}
-\item \emph{Auxiliary batch:} Across at most $n^4$ cuts, $\|M\|\le n^6$ (each increment has length $\le(2+T_0/2)9/B$). Combined with Section~\ref{sec:frame-ind}'s derivative bounds, $\|\psi\|_\infty\le n^{22}$, $\|C_t^{-1/2}\|\le 2$, and $\|Q_e\|\le n^{260}$, every auxiliary integrand satisfies the $L^2$ bound $n^{800}$ of Lemma~\ref{lem:rand-time}. To estimate $G,b_0,\mathcal{E}$ and their $M$-gradients without bias, sample the Gaussian arguments before any queries, using the inner product of two conditionally independent estimates of $H_0-\sum l_i\mathcal{U}_{t_i}H_f(v)$ at each $v$ for $\psi$, the Gaussian shift score for $M$-gradients, and unbiased mollification observations $e(y+Z/n)\cdot(1,nZ,n^2(ZZ^\top-I))$ for the value, gradient, and Hessian of $h$. Truncating elementary samples with any Gaussian coordinate exceeding $n$ in modulus (costing $<n^{-20000}$ by Cauchy--Schwarz), evaluating $e$ to $n^{-40000}$, and averaging $n^{30000}$ independent samples achieves errors $\le n^{-10000}$ and batch failure probability $\le n^{-30000}$ by Hoeffding's inequality and a union bound. Plugging measured inputs into~\eqref{eq:ideal-price} yields price error $\le n^{-3000}$ and $\|c\|\le n^{1500}$.
-\item \emph{Ordinary batch:} Sample at the center $(u_0,P_0)$ of $\mathcal{L}_{\rm loc}$. Any $(u,P)\in\mathcal{L}_{\rm loc}$ has $a=P_0^{-1}(u-u_0)$ with $\|a\|\le 16r\sqrt{\ell}$ and factor $P_0^{-1}P$ whose singular values $p_i$ satisfy $\sum(p_i-1)^2\le(16r)^2$ (distance to the orthogonal group is at most distance to $I$). Direct Gaussian integration in principal coordinates bounds the log likelihood-ratio second moment by
+\item \emph{Auxiliary batch:} Across at most $n^4$ cuts, $\|M\|\le n^6$ (each increment has length $\le(2+T_0/2)9/B$). Combined with Section~\ref{sec:frame-ind}'s derivative bounds, $\|\psi\|_\infty\le n^{22}$, $\|C_t^{-1/2}\|\le 2$, and $\|Q_e\|\le n^{260}$, every auxiliary integrand satisfies the $L^2$ bound $n^{800}$ of Lemma~\ref{lem:rand-time}. To estimate $G,b_0,\mathcal{E}$ and their $M$-gradients without bias, sample the Gaussian arguments $v$ before any queries and set $y_{\rm phys}=x+Rv$. Form exact unbiased observations of $(h,\nabla h,\nabla^2 h)$ at $y_{\rm phys}$ via~\eqref{eq:unbiased-h}---adding the known quadratic triple $(\|y_{\rm phys}\|_2^2/(2n),\,y_{\rm phys}/n,\,I/n)$ to the mollification triple $e(y_{\rm phys}+Z/n)\cdot(1,nZ,n^2(ZZ^\top-I))$ \emph{before} the frame transformation---then transform to $(F,\nabla F,\nabla^2 F)$ via $(A,\,A R^\top,\,A R^\top(\cdot)R)$ and add the known projector terms $(\tfrac{1}{2}v^\top\Pi v,\,\Pi v,\,\Pi)$ to obtain exact unbiased observations of $(F_+(v),g_f(v),H_f(v))$. Use the inner product of two conditionally independent estimates of $H_0-\sum l_i\mathcal{U}_{t_i}H_f(v)$ at each $v$ for $\psi$ and the Gaussian shift score for $M$-gradients. Truncating elementary samples with any Gaussian coordinate exceeding $n$ in modulus (costing $<n^{-20000}$ by Cauchy--Schwarz), evaluating $e$ to $n^{-40000}$, and averaging $n^{30000}$ independent samples achieves errors $\le n^{-10000}$ and batch failure probability $\le n^{-30000}$ by Hoeffding's inequality and a union bound. Plugging measured inputs into~\eqref{eq:ideal-price} yields price error $\le n^{-3000}$ and $\|c\|\le n^{1500}$.
+\item \emph{Ordinary batch:} Sample at the center $(u_0,P_0)$ of $\mathcal{L}_{\rm loc}$ to estimate $J$ and $\nabla J$ uniformly on $\mathcal{L}_{\rm loc}$, and simultaneously draw an independent sample group centered at $y_c$ whenever $y_c\notin\mathcal{L}_{\rm loc}$ to estimate $J(y_c)$ directly. For every sampled local vector $v$ with $y_{\rm phys}=x+Rv$, evaluate the unbiased observation of $F(v)=Ah(y_{\rm phys})$ by adding the known quadratic term $\|y_{\rm phys}\|_2^2/(2n)$ to $e(y_{\rm phys}+Z/n)$ before scaling by $A$ (just as in~\eqref{eq:unbiased-h}). Any $(u,P)\in\mathcal{L}_{\rm loc}$ has $a=P_0^{-1}(u-u_0)$ with $\|a\|\le 16r\sqrt{\ell}$ and factor $P_0^{-1}P$ whose singular values $p_i$ satisfy $\sum(p_i-1)^2\le(16r)^2$ (distance to the orthogonal group is at most distance to $I$). Direct Gaussian integration in principal coordinates bounds the log likelihood-ratio second moment by
 \[
  \sum_{i=1}^d\left[-\log p_i-\tfrac{1}{2}\log(2-p_i^2)+\frac{a_i^2}{2-p_i^2}\right]\le 3\sum_{i=1}^d(p_i-1)^2+2\|a\|^2\le\ell.
 \]
-Using the Gaussian shift and covariance density scores $P^{-1}b$ and $\operatorname{sym}(P^{-1}(bb^\top-I))$ ($b=P^{-1}(v-u)$), adding exact entropy terms, truncating observations at $n^{10000}$ and likelihoods at $n^{15000}$, evaluating $e$ to $n^{-40000}$, averaging $n^{70000}$ samples, and union-bounding over an $n^{-2500}$-net of $\mathcal{L}_{\rm loc}$ (log size $O(d^2\ell)$) achieves errors $\le n^{-2000}$ and failure probability $\le n^{-30000}$ uniformly on $\mathcal{L}_{\rm loc}$.
+Using the Gaussian shift and covariance density scores $P^{-1}b$ and $\operatorname{sym}(P^{-1}(bb^\top-I))$ ($b=P^{-1}(v-u)$), adding exact entropy terms $-\log\det P$, truncating observations at $n^{10000}$ and likelihoods at $n^{15000}$, evaluating $e$ to $n^{-40000}$, averaging $n^{70000}$ samples (both at $(u_0,P_0)$ and, separately, at $y_c$), and union-bounding over an $n^{-2500}$-net of $\mathcal{L}_{\rm loc}$ (log size $O(d^2\ell)$) achieves errors $\le n^{-2000}$ on $\mathcal{L}_{\rm loc}\cup\{y_c\}$ and failure probability $\le n^{-30000}$.
 \end{itemize}
 
 \lead{Stopping time and completion of~\eqref{eq:high-acc-ub}}
@@ -1402,7 +1432,7 @@ and pull back $\tfrac{\mu}{(2H)^2}B_\mu$ to $K$. Since both $B$ and every simula
 \end{equation}
 (using $\theta\ge e^{-2U}$, $2H\le e^{2U}$, and $\mu\ge e^{-4U(J-1)-2U}$ for large $d$).
 
-To handle arbitrarily large $J$ without a union bound over $J$, fix a deterministic algorithm (appending its output as an extra batch, padded by repeated outputs) and couple the $J$ levels sequentially via a \emph{skip-on-failure} simulator: given the complete preceding levels and committed transcript, simulate the next $N$ pending batches using level $j$ (evaluating levels $1,\dots,j-1$ in full and revealing one direction of level $j$ per batch). If all concentration tests of level $j$ pass, commit those $N$ batches to the transcript; if any test fails, discard the tentative replies, consume \emph{no} batches of the algorithm, freeze level $j$ into the known prefix, and retry the same $N$ pending batches with the independent level $j+1$. Because committed replies agree with the final fixed objective for every completion by later levels, induction identifies the committed transcript with actual execution (the simulator---never the algorithm---observes failed levels). Each level is discarded with conditional probability below $0.001$ given all earlier levels; hence the expected number of discarded levels is below $0.001J$, and Markov's inequality implies that with probability at least $0.998$ at least $J/2$ levels are committed, covering all $\lfloor JN/2\rfloor$ batches and the output probe. Averaging over the finite family as in Section~\ref{sec:lb} and taking $J=\lfloor\log(1/\eta)/(40U)\rfloor$ (valid whenever $\eta\le e^{-80U}$, giving $J\ge 2$) makes~\eqref{eq:nested-gap} exceed $2\eta$ while $\lfloor JN/2\rfloor=\Omega(\sqrt{d/U}\log(1/\eta))$, completing the proof of Theorem~\ref{thm:high-prec-lb}.
+To handle arbitrarily large $J$ without a union bound over $J$, consider any deterministic algorithm running for $R=\lfloor JN/2\rfloor-1$ rounds, and append its final output as batch $R+1$ (so there are at most $\lfloor JN/2\rfloor$ batches in total, including the output probe). Couple the $J$ levels sequentially via a \emph{skip-on-failure} simulator: given the complete preceding levels and committed transcript, simulate the next $N$ pending batches (padding after batch $R+1$ by repeated outputs) using level $j$ (evaluating levels $1,\dots,j-1$ in full and revealing one direction of level $j$ per batch). If all concentration tests of level $j$ pass, commit those $N$ batches to the transcript; if any test fails, discard the tentative replies, consume \emph{no} batches of the algorithm, freeze level $j$ into the known prefix, and retry the same $N$ pending batches with the independent level $j+1$. Because committed replies agree with the final fixed objective for every completion by later levels, induction identifies the committed transcript with actual execution (the simulator---never the algorithm---observes failed levels). Each level is discarded with conditional probability below $0.001$ given all earlier levels; hence the expected number of discarded levels is below $0.001J$, and Markov's inequality implies that with probability at least $0.998$ at least $\lceil J/2\rceil$ levels are committed, covering at least $\lceil J/2\rceil N\ge\lfloor JN/2\rfloor$ batches---and therefore all $R$ rounds plus the output probe. Averaging over the finite family as in Section~\ref{sec:lb} and taking $J=\lfloor\log(1/\eta)/(40U)\rfloor$ (valid whenever $\eta\le e^{-80U}$, giving $J\ge 2$ and $N\ge 2$) makes~\eqref{eq:nested-gap} exceed $2\eta$ while $R=\lfloor JN/2\rfloor-1=\Omega(\sqrt{d/U}\log(1/\eta))$, completing the proof of Theorem~\ref{thm:high-prec-lb}.
 \end{proof}
 
 % ============================================================================
@@ -1414,7 +1444,7 @@ We now prove Theorem~\ref{thm:fixed-width-ub}, eliminating all dependence of the
 
 \subsection{A Normalized Perspective Oracle Using Only Interior Gradients}\label{sec:norm-oracle}
 
-Start from the localized slab $K_0\subset K$ of~\eqref{eq:K0}, rescaling $f$ by an absolute constant so that its oscillation on $K_0$ is at most $1$; restrict to $K_0$ throughout and write $S_\delta=\{x\in K_0:f(x)-\min_{K_0} f\le\delta\}$. Let $P$ be the first power of two at least $2^{1024}d$, and set the fixed dimension-only parameters
+Start from the localized slab $K_0\subset K$ of~\eqref{eq:K0} (or $\widehat K_0$ of Section~\ref{sec:conv} in the value-only variant), rescaling $f$ by an absolute constant so that its oscillation on $K_0$ is at most $1$; restrict to $K_0$ throughout and write $S_\delta=\{x\in K_0:f(x)-\min_{K_0} f\le\delta\}$. Continuity of $f$ on the compact set $K_0$ ensures that every sublevel set $S_\delta$ is compact. Let $P$ be the first power of two at least $2^{1024}d$, and set the fixed dimension-only parameters
 \[
  D=P^{10},\qquad n=P^{128},\qquad \ell=\log n,\qquad A_{\rm last}=P^4,\qquad \lambda=\frac{1}{2d}.
 \]
@@ -1422,11 +1452,11 @@ Start from the localized slab $K_0\subset K$ of~\eqref{eq:K0}, rescaling $f$ by 
 \begin{equation}\label{eq:sandwich}
  B_2^d\subset S_\delta\subset D B_2^d.
 \end{equation}
-Initially $\delta=1$, and the inscribed-simplex chart of Section~\ref{sec:global-val} scaled by its inner radius $1/H_0'$ gives $B_2^d\subset K_0=S_1\subset H_0' B_2^d\subset D B_2^d$. In the current chart, reuse $K$ for the current feasible body and define the rescaled objective $\phi(y)=(f(y)-f(0))/\delta$. Since $0\in B_2^d\subset S_\delta\subset D B_2^d$, we have $-1\le\phi_*=\min_K\phi\le 0$, $|\phi(y)|\le 1$ for all $y\in B_2^d$, and every minimizer of $\phi$ lies in $D B_2^d$. Define globally on $\RR^d$
+Initially $\delta=1$, and the inscribed-simplex chart of Section~\ref{sec:global-val} scaled by its inner radius $1/H_0'$ gives $B_2^d\subset K_0=S_1\subset H_0' B_2^d\subset D B_2^d$. In the current chart, reuse $K$ for the current feasible body and define the rescaled objective $\phi(y)=(f(y)-f(0))/\delta$, which is continuous on the compact set $K$. Since $0\in B_2^d\subset S_\delta\subset D B_2^d$, we have $-1\le\phi_*=\min_K\phi\le 0$, $|\phi(y)|\le 1$ for all $y\in B_2^d$, and every minimizer of $\phi$ lies in $D B_2^d$. Define globally on $\RR^d$
 \begin{equation}\label{eq:sec10-e}
  e(y)=\min_{b\ge 1,\;y/b\in K}\frac{b}{4}\bigl(3+\phi(y/b)\bigr),\qquad e_*=\frac{3+\phi_*}{4}.
 \end{equation}
-Because $3+\phi(y/b)\ge 2$, the cost is at least $b/2$, so the minimum is attained at some $b_*\in[1,2M]$ where $M=\max(1,\|y\|_2)$ (testing $b=M$ gives $y/M\in B_2^d\subset K$ and $e(y)\le M$). Partial minimization of a jointly convex perspective preserves convexity; testing $b=1$ at a minimizer shows $\min_{\RR^d} e=e_*\in[1/2,3/4]$, and every $y\in S_\delta$ has $e(y)\le 1$. Moreover, $e$ is globally Euclidean $1$-Lipschitz (extrapolating any secant to infinity along its ray using $e(y)\le\max(1,\|y\|_2)$), and satisfies
+Because $3+\phi(y/b)\ge 2$, the cost is at least $b/2$; by continuity of $\phi$ on $K$, the minimum is attained at some $b_*\in[1,2M]$ where $M=\max(1,\|y\|_2)$ (testing $b=M$ gives $y/M\in B_2^d\subset K$ and $e(y)\le M$). Partial minimization of a jointly convex perspective preserves convexity; testing $b=1$ at a minimizer shows $\min_{\RR^d} e=e_*\in[1/2,3/4]$, and every $y\in S_\delta$ has $e(y)\le 1$. Moreover, $e$ is globally Euclidean $1$-Lipschitz (extrapolating any secant to infinity along its ray using $e(y)\le\max(1,\|y\|_2)$), and satisfies
 \[
  \tfrac{1}{2}\le e(y)\le\max(1,\|y\|_2)\le 1+\|y\|_2\qquad\text{for all }y\in\RR^d.
 \]
@@ -1450,13 +1480,13 @@ using $\phi(y/b_*)\le 4M/b_*-3$ (since $e(y)\le M$) and $\phi(y/b)\ge -1$. At $t
 
 \subsection{Certifying a Proposed Change of Coordinates}\label{sec:certify}
 
-Given a chart satisfying~\eqref{eq:sandwich}, run the Gaussian-frame doubling algorithm of Section~\ref{sec:high-acc} with $e$ from~\eqref{eq:sec10-e} and parameters $(n,\ell)$, stopping at \emph{entry} to the doubling with $A=A_{\rm last}=P^4$. Two structural compatibilities hold identically:
+Given a chart satisfying~\eqref{eq:sandwich}, run the Gaussian-frame doubling algorithm of Section~\ref{sec:high-acc} (using the exact unbiased quadratic-plus-projector estimators~\eqref{eq:unbiased-h} and separate $J(y_c)$ sampling of Section~\ref{sec:price-stop}) with $e$ from~\eqref{eq:sec10-e} and parameters $(n,\ell)$, stopping at \emph{entry} to the doubling with $A=A_{\rm last}=P^4$. Two structural compatibilities hold identically:
 \begin{enumerate}
 \setlength{\itemsep}{1pt}
-\item Because $P$ is a power of two and the starting inverse temperature is $A_{\rm init}=n^{-3}=P^{-384}$, the ratio $A_{\rm last}/A_{\rm init}=P^{388}$ is an exact power of two, so doubling $A\leftarrow 2A$ lands on $A=A_{\rm last}$ identically.
-\item Since $e$ is convex, Euclidean $1$-Lipschitz, and satisfies $1/2\le e(y)\le\max(1,\|y\|_2)\le 1+\|y\|_2$, it meets all global convexity, Lipschitz, and growth hypotheses of Section~\ref{sec:global-val} (evaluating $e$ via Lemma~\ref{lem:one-sided-quad} at every sampled point, whose norm is polynomially bounded under the Gaussian truncation cutoffs of Section~\ref{sec:price-stop}).
+\item Because $P$ is a power of two and the starting inverse temperature is $A_{\rm init}=n^{-3}=P^{-384}$, the ratio $A_{\rm last}/A_{\rm init}=P^{388}$ is an exact power of two, so doubling $A\leftarrow 2A$ lands on $A=A_{\rm last}$ identically in $388\log_2 P=O(\ell)$ doublings.
+\item Since $e$ is convex, Euclidean $1$-Lipschitz, and satisfies $1/2\le e(y)\le\max(1,\|y\|_2)\le 1+\|y\|_2$, it meets all global convexity, Lipschitz, and growth hypotheses of Section~\ref{sec:global-val}.
 \end{enumerate}
-Enforce all physical guards of Section~\ref{sec:high-acc}, aborting an attempt if any frame fails. Conditional on~\eqref{eq:sandwich}, except with probability below $n^{-5}$, every recorded frame $(x_j,R_j)$ satisfies the invariants~\eqref{eq:frame-inv} and size bounds. Let $(x,R)$ be the final entry (at $A=A_{\rm last}$).
+Crucially, to guarantee that the batch width stays strictly bounded by a single polynomial $Q_0(d)$ even on erroneous execution paths (since Lemma~\ref{lem:one-sided-quad}'s grid size depends on $M=\max(1,\|y\|_2)$), we enforce a \emph{deterministic frame-size cutoff} before issuing any queries in a frame $(x_j,R_j)$: abort the attempt immediately if $\|x_j\|_2+\|R_j\|_F>n^3$ or $\|R_j^{-1}\|>n^2$ (alongside all physical guards of Section~\ref{sec:high-acc}). Under this deterministic cutoff and the coordinate truncation of Sections~\ref{sec:price-stop} and~\ref{sec:minorants}, every query point $y$ submitted to Lemma~\ref{lem:one-sided-quad} satisfies $\|y\|_2\le 2n^5$ deterministically on \emph{every} execution path, while good frames satisfy $\|x_j\|_2+\|R_j\|_F\le n^3$ and $\|R_j^{-1}\|\le n^2$ automatically by Lemma~\ref{lem:doubling} and~\eqref{eq:frame-inv}. Conditional on~\eqref{eq:sandwich}, summing the per-doubling failure probability $<n^{-5}$ from Section~\ref{sec:price-stop} over all $388\log_2 P=O(\ell)$ doublings shows that, except with probability at most $O(\ell)n^{-5}$, every recorded frame $(x_j,R_j)$ passes the cutoff and satisfies the invariants~\eqref{eq:frame-inv}. Let $(x,R)$ be the final entry (at $A=A_{\rm last}$).
 
 Before accepting a coordinate update, construct finitely many affine minorants of $e$ valid everywhere on $D B_2^d$ in one parallel batch via Section~\ref{sec:minorants}, and let $L_0(y)$ be their pointwise maximum. Set
 \[
@@ -1515,7 +1545,7 @@ Now fix a point $y\in D B_2^d$ and choose a shift $z_*\in s B_2^d$ maximizing th
 
 \subsection{Why Good Frames Pass the Tests and Proof of Theorem~\ref{thm:fixed-width-ub}}\label{sec:pass-tests}
 
-Assume the frames $(x_j,R_j)$ satisfy~\eqref{eq:frame-inv} and Lemma~\ref{lem:minorants} holds (joint failure probability below $n^{-5}+n^{-10}$). For every $y\in\mathcal{P}$, write $v_j=R_j^{-1}(y-x_j)$. We prove inductively over recorded frames $j$ that
+Assume the frames $(x_j,R_j)$ satisfy~\eqref{eq:frame-inv} and Lemma~\ref{lem:minorants} holds (joint failure probability at most $O(\ell)n^{-5}+n^{-10}\le n^{-4}$). For every $y\in\mathcal{P}$, write $v_j=R_j^{-1}(y-x_j)$. We prove inductively over recorded frames $j$ that
 \begin{equation}\label{eq:sec10-ind}
  s\|v_j\|_2\le 100(d+A_j).
 \end{equation}
@@ -1552,25 +1582,399 @@ If $e(x+Ru)>e_*+\lambda/128$ held for any $\|u\|_2\le 1$, then a supporting hype
 \lead{Completing the proof of Theorem~\ref{thm:fixed-width-ub}}
 Conditional on any valid incoming chart~\eqref{eq:sandwich}, each attempt uses width $Q_0(d)=\poly(d)$ (independent of $\eta$), takes $O(\sqrt{d}\,\ell^{5/2})=O(\sqrt{d}\log^{5/2}(2d))$ rounds, and fails with probability at most $n^{-4}$. By Lemma~\ref{lem:cert-sound}, every pass is deterministically sound and shrinks $\delta\leftarrow\delta/(2d)$, while every failure leaves the chart unchanged. Choose $J=\max(1,\lceil\log(1/(c\eta))/\log(2d)\rceil)$ (with constant $c$ so that tolerance $\le c\eta$ guarantees returning the final chart origin within $\eta/2$ of $\min f$). Run at most $2J$ attempts, stopping early once $J$ passes occur, and output the origin of the last certified chart (always feasible in $K_0$). Failing to achieve $J$ passes within $2J$ attempts requires at least $J$ failures, which occurs with probability at most $\binom{2J}{J}n^{-4J}\le 2^{2J}n^{-4J}$ by conditional probabilities and a union bound over failure positions. Because $n=P^{128}\ge(2^{1024}d)^{128}$, $2^{2J}n^{-4J}$ is simultaneously below $0.01$ and far below $\eta/2$ divided by the initial unit oscillation bound on $K_0$, establishing both error criteria in $O(J\sqrt{d}\log^{5/2}(2d))=O\bigl(\sqrt{d}\log^{5/2}(2d)[1+\log_+(1/\eta)/\log(2d)]\bigr)$ rounds. \qed
 
-\begin{remark}[Assembly of Theorems~\ref{thm:lp} and~\ref{thm:bodies}]
-Every row of Table~\ref{tab:lp} in Theorem~\ref{thm:lp} and both envelopes of Theorem~\ref{thm:bodies} follow directly by combining Sections~\ref{sec:conv}--\ref{sec:high-acc}:
+\begin{corollary}[Randomized value-oracle continuous convex objectives on the cube]\label{cor:value-cube}
+Consider the nonsmooth value-oracle setting of Nemirovski~\cite{Nem}: minimizing an arbitrary continuous convex function $f:B_\infty^d\to[0,1]$ using only exact relative-interior function-value queries $f(x)$ ($x\in\operatorname{int} B_\infty^d$). With a single polynomial batch width $Q_0(d)$ independent of $\eta>0$, the fixed-width algorithm of Section~\ref{sec:fixed-width} achieves both the probability-$2/3$ and expected-error criteria at tolerance $\eta>0$ in $O\bigl(\sqrt{d}\log^{5/2}(2d)[1+\log_+(1/\eta)/\log(2d)]\bigr)$ adaptive rounds.
+\end{corollary}
+\begin{proof}
+Because $f$ already has unit oscillation on $K_0=B_\infty^d$ (with $B_2^d\subset B_\infty^d\subset\sqrt{d}\,B_2^d\subset D B_2^d$), omit the initial localization step and begin Section~\ref{sec:norm-oracle} directly at $\delta=1$ on $K_0=B_\infty^d$. In Lemma~\ref{lem:one-sided-quad}, replace the right-endpoint Riemann sum $R_{\rm right}(y/b)$ at every retained interior ray-grid point $b\in\{1,1+\tau,\dots\}$ ($y/b\in\operatorname{int} K$) by the exact value $\phi(y/b)=(f(y/b)-f(0))/\delta$ (requiring $1$ value query per grid point instead of $N_{\rm int}$ gradient queries). By convexity along the ray and $e(y)\le M$, $U_{\rm val}(y)=\min_b\tfrac{b}{4}(3+\phi(y/b))$ satisfies $e(y)\le U_{\rm val}(y)\le e(y)+\tfrac{3}{2}\tau<e(y)+\xi$ deterministically, using no smoothness whatsoever. Every subsequent argument in Sections~\ref{sec:certify}--\ref{sec:pass-tests} relies solely on convexity of $f$ and the bounds $e(y)\le U(y)\le e(y)+\xi$, establishing the claim. (As noted in Section~\ref{sec:prior}, this resolves the \emph{randomized} value-oracle problem on the cube without refuting Nemirovski's~\cite{Nem} \emph{deterministic} worst-case conjecture.)
+\end{proof}
+
+% ============================================================================
+% SECTION 11: UNIFORM CONSTANTS AS p APPROACHES ONE
+% ============================================================================
+\section{Constants Uniform as \texorpdfstring{$p$}{p} Approaches One}\label{sec:uniform-p}
+
+Theorem~\ref{thm:small-p} has polynomial dependence $\kappa^{-3}$ on $1/(p-1)$, which is harmless for $p\ge 1+1/\log(2d)$ (where $\kappa^{-1}\le\log(2d)$ gives error $O(\ell^{11}D_p^2/T^3)$ in $O(T\ell^4)$ rounds with absolute constants). To cover the remaining interval $1<p\le 1+1/\log(2d)$ with zero degradation as $p\to 1^+$, we introduce a partially randomized cone representation that replaces a fraction $r$ of the current iterate by coordinate atoms while retaining a strictly feasible deterministic core.
+
+\begin{theorem}[Uniform-in-$p$ parallel rate as $p\to 1^+$]\label{thm:uniform-p}
+For every $d\ge 2$, $1<p\le 1+1/\log(2d)$, and $T\ge 2$, in the parallel query-depth model with exact interior gradient queries inside $B_p^d$ and batch width $Q=\poly(d,T)$, there exists a randomized algorithm using $O(T\log^4(2dT))$ adaptive rounds that achieves suboptimality
+\[
+ O\!\left(\frac{\log^4(2dT)}{T^3}\right)
+\]
+under both the probability-$2/3$ and expected-error criteria, with absolute implied constants completely independent of $p$. Combined with Theorem~\ref{thm:small-p} for $p\ge 1+1/\log(2d)$, every $1<p\le 2$ admits a parallel algorithm achieving error $O(\log^{11}(2dT)\,D_p^2/T^3)$ in $O(T\log^4(2dT))$ rounds with absolute constants independent of $p$.
+\end{theorem}
+
+\subsection{A Positive Representation with a Deterministic Core}\label{sec:unif-core}
+
+Let $D=d^{1-1/p}$, $\kappa=p-1$, $h=1/T$, and $\ell=\log(2dT)$. In the range $1<p\le 1+1/\log(2d)$, writing $x=\tfrac{\kappa}{1+\kappa}\log d\in(0,1)$ gives $\tfrac{\kappa}{2}\log d\le D-1=e^x-1\le e\kappa\log d$ and $D\le e$. If $T\le 128$, returning the initial linear minimizer $z$ of Section~\ref{sec:conv} achieves bounded error $O(1)=O(T^{-3})$ by enlarging the absolute constant; assume $T>128$ throughout the remainder of Section~\ref{sec:uniform-p}.
+
+Work under an arbitrary prior on the finite table of Section~\ref{sec:finite-game}. As in Section~\ref{sec:small-p-epochs}, start each epoch with posterior mean $c=\EE[u\mid\text{entry}]\in B_p^d$ and radial slack $2s=1-\|c\|_p$, and define the \emph{capped slack threshold}
+\[
+ s_0=\min(s,\,D-1).
+\]
+If $s\le 128(D-1)h$, terminate the algorithm with $T$ localized sequential accelerated steps centered at $c_0=c$ using the regularizer at $p'=1+1/\log(2d)$ and interior gradient queries at perturbation $\xi\le T^{-4}$ (Proposition~\ref{prop:seq-acc}). Since $\|z\|_{p'}\le\|z\|_p\le e\|z\|_{p'}$, the objective is $e^2$-smooth in $\|\cdot\|_{p'}$ while $\tfrac{1}{2}\|\cdot-c\|_{p'}^2$ is $\Omega(1/\log(2d))$-strongly convex; combined with~\eqref{eq:slack-disp} and $D-1\le e\kappa\log d$,
+\[
+ \EE\bigl[\|u-c\|_p^2\bigm|\text{entry}\bigr]\le\frac{4s}{\kappa}\le 512e\,h\log d,
+\]
+so Proposition~\ref{prop:seq-acc} yields conditional expected error $O(h^3\log^2(2d))+4T^{-4}=O(h^3\log^2(2d))$.
+
+On an active epoch ($s>128(D-1)h$), because $T>128$ implies $D-1>128(D-1)h$ as well, we have $s_0>128(D-1)h$ in both cases ($s<D-1$ and $s\ge D-1$). Set
+\[
+ r=\frac{s_0}{8(s_0+D-1)},\qquad S=\min\!\left(6,\;16D\sqrt{\frac{s}{\kappa}}\right).
+\]
+We verify the four uniform parameter bounds
+\begin{equation}\label{eq:unif-params}
+ r\le\frac{1}{16},\qquad h\le r,\qquad S\ge\sqrt{h},\qquad \frac{S^2}{r}\le C\log(2d).
+\end{equation}
+Indeed, $s_0\le D-1$ gives $r\le 1/16$ and $r\ge s_0/[16(D-1)]>8h>h$; $D-1\ge(\kappa/2)\log d$ gives $s/\kappa>64h\log d$ and hence $S\ge\sqrt{h}$; and for $S^2/r$, if $s\ge D-1$ then $r=1/16$ and $S^2/r\le 576$, while if $s<D-1$ then $s_0=s$ and $S^2/r\le 8\cdot 36+8(16D)^2(D-1)/\kappa\le C\log(2d)$.
+
+Let $V\in\RR^{d\times m}$ ($m=2d+1$) have columns $v_i=\pm e_j$ ($1\le j\le d$) and one zero column. Lift the random minimizer $u\in B_p^d$ to the nonnegative mass-$D$ vector $U=(u_+,(-u)_+,D-\|u\|_1)\in\RR_{\ge 0}^m$ (ordered to match $V$, so $VU=u$). Put $q_0=\EE[U\mid\text{entry}]$ and $Z=((U-q_0)_+,(q_0-U)_+)\in\RR_{\ge 0}^{2m}$. Because $u\mapsto U$ is $2$-Lipschitz in $\ell_1$ and $\|U-q_0\|_1\le 2D<6$, comparing with the lift of $c$ and using $\|u-c\|_1\le D\|u-c\|_p$ gives $\EE[\|Z\|_1^2\mid\text{entry}]\le S^2$. Write $p_0,z$ for the current posterior means of $U,Z$ and $q,z'$ for the updated ones after a batch (here $p_0\in\RR_{\ge 0}^m$ is a vector, distinct from the norm exponent $p$). Along any finite stopping time in this epoch,
+\begin{equation}\label{eq:unif-info}
+ \EE\Bigl[\sum_{\rm trials}\bigl(d_\triangle(p_0,q)+d_\triangle(z,z')\bigr)\Bigm|\text{entry}\Bigr]\le C S\ell.
+\end{equation}
+To prove~\eqref{eq:unif-info}, apply Lemma~\ref{lem:info} to $Z$. For $U$, the tangent remainder of $x\log x$ bounds $\tfrac{1}{2}\EE\sum d_\triangle(p_0,q)\le\EE\sum_i U_i\log U_i-\sum_i q_{0i}\log q_{0i}$; extending $x\log x$ linearly by its tangent below $S/(2m)$ changes values uniformly by at most $S/(2m)$ per coordinate and has Lipschitz constant $O(\ell)$ on $[0,D]$ by~\eqref{eq:unif-params}, so $\EE\|U-q_0\|_1\le S$ completes~\eqref{eq:unif-info}.
+
+Initialize $C=q_0$ (of constant mass $D$, with iterate $x=VC$). At each trial track the coordinatewise running maximum $M_i$ of $z_i^++z_i^-$, floored at $S/m$ (where $z=(z^+,z^-)$). With $\widehat M_i$ including the final posterior, Lemma~\ref{lem:info} yields $\EE[\sum_i\widehat M_i\mid\text{entry}]\le C_1 S\log(2m)$. After observing a batch:
 \begin{itemize}
 \setlength{\itemsep}{1pt}
-\item For $B_\infty^d$ ($p=\infty$): upper bound from Proposition~\ref{prop:fw} ($O(\eta^{-1})$) and~\eqref{eq:high-acc-ub} ($\widetilde{O}(\sqrt{d})$); lower bound from Proposition~\ref{prop:disjoint-lb} ($\widetilde{\Omega}(\min\{\eta^{-1},\sqrt{d}\})$).
-\item For $B_p^d$ ($2\le p<\infty$): upper bound from Proposition~\ref{prop:seq-acc} ($O(\eta^{-p/(p+2)})$) and~\eqref{eq:high-acc-ub}; lower bound from Proposition~\ref{prop:disjoint-lb} ($\Omega(\eta^{-p/(p+2)})$ up to $\sqrt{d}$ depth, matching to constants for fixed finite $p\ge 2$ and $\alpha<(1+2/p)/2$), plus Proposition~\ref{prop:euclid-lb} for $\Omega(\sqrt{d\log d})$ on $B_2^d$ ($\alpha>1$).
-\item For $B_p^d$ ($1<p\le 2$): upper bound from Proposition~\ref{prop:seq-acc} ($O_p(\eta^{-1/2})$), Theorem~\ref{thm:small-p} ($\widetilde{O}_p((d^{2-2/p}/\eta)^{1/3})$), and~\eqref{eq:high-acc-ub}; matching lower bound from Proposition~\ref{prop:dense-lb}.
-\item For $B_1^d$ and $\Delta_{d+1}$: upper bound from Theorem~\ref{thm:simplex-ub} ($\widetilde{O}(\eta^{-1/3})$) and~\eqref{eq:high-acc-ub}; matching lower bound from Proposition~\ref{prop:dense-lb} (and Proposition~\ref{prop:universal-lb}).
-\item For arbitrary known convex bodies (Theorem~\ref{thm:bodies}): universal upper envelope from Proposition~\ref{prop:fw} and~\eqref{eq:high-acc-ub}, and universal lower envelope (with $\Omega(\sqrt{d\log d})$ for $\alpha>3/2$ and $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha=3/2$) from Proposition~\ref{prop:universal-lb}.
+\item \emph{Epoch restart:} If the updated mean $Vq$ has radial slack $1-\|Vq\|_p<s_0$, end this epoch and start a fresh epoch at $Vq$. (When the initial entering slack satisfies $s\ge D-1$, we do \emph{not} restart at halvings above $D-1$: the first restart drops the new entering slack strictly below $D-1$, and every subsequent restart at least halves the slack, so there are at most $2+\log_2 T=O(\ell)$ epochs in total regardless of how small $D-1$ is.)
+\item \emph{Rejection:} Otherwise, if $d_\triangle(p_0,q)+d_\triangle(z,z')>Sh$, reject the trial and keep $C$ unchanged (retaining the posterior update).
+\item \emph{Acceptance:} Otherwise, set $C^+=(1-h)C+hq$.
+\end{itemize}
+Stop successfully after $J=\lceil 10T\ell\rceil$ acceptances in an epoch, returning $VC$; abort the run (falling back to $z$) if any epoch exceeds $J+\lceil C_2 T\ell^3\rceil$ trials. By~\eqref{eq:unif-info} and Markov's inequality, summing abort probabilities across all $O(\ell)$ epochs is below $0.01$ for sufficiently large absolute $C_2$, and total rounds are $O(T\ell^4)$. On every active step, $x=VC$ has radial slack at least $s_0$.
+
+Write $\bar v_i=(1,v_i)\in\RR^{d+1}$. For a nonnegative vector $b$ of atom means, let $P_a(b)$ be the independent Poisson vector with coordinates $a_i\Pois(b_i/a_i)$ as in Section~\ref{sec:persp}. Define
+\[
+ B_C=(1-rD,\,(1-r)x),\qquad
+ B_{\rm tr}=(1-h)B_C+h(1-D,0),\qquad
+ a_i=\frac{Sh^3 M_i}{(1-h)rC_i+hM_i}.
+\]
+Both deterministic pairs lie strictly inside the cone $\{(t,y):\|y\|_p<t\}$ with $t>1/2$: indeed $(1-rD)-(1-r)\|x\|_p\ge s_0-r(s_0+D-1)=7s_0/8$, $(1-h)7s_0/8>h(D-1)$ (by $s_0>128(D-1)h$ and $T>128$), and $(1-h)(1-rD)+h(1-D)>0.8-2/128>1/2$. Moreover, $a_i\le Sh^2$ and $a_i$ is bounded below by an inverse polynomial in $(d,T)$ since $M_i\ge S/m$. The trial executes one parallel batch probing the normalized interior points $y/t\in\operatorname{int} B_p^d$ of the random cone pair
+\begin{equation}\label{eq:unif-Y}
+ Y_{p_0}=B_{\rm tr}+\sum_{i=1}^m\bar v_i\,P_a\bigl((1-h)rC+hp_0\bigr)_i.
+\end{equation}
+Because $\|v_i\|_p\le 1$, every realization of $Y_{p_0}$ lies strictly inside the cone with first coordinate $>1/2$. Replacing a fraction $r$ of the current point by coordinate atoms makes room for the entire incoming $\ell_1$ mass $hD$ (including its excess $h(D-1)$), keeping $1/\kappa$ completely out of the batch cost.
+
+\subsection{Moving the Mean and Charging Law Changes}\label{sec:unif-move}
+
+On an accepted trial, construct a nearby mean vector $w\in\RR_{\ge 0}^m$ as follows: apply~\eqref{eq:clip-dtri} to $z,z'\in\RR_{\ge 0}^{2m}$ to get signed clipped increments on the two halves, subtract them to form $b\in\RR^m$, and in each coordinate move $w_i-p_{0i}$ in the direction of $q_i-p_{0i}$ with magnitude $\min(|b_i|,p_{0i},|q_i-p_{0i}|)$. By Cauchy--Schwarz on the two halves and~\eqref{eq:clip-dtri} (since the shortfall from $|b_i|$ is at most $|b_i-(q_i-p_{0i})|$ and the shortfall from $p_{0i}$ is controlled by clipping $p_0\to q$),
+\[
+ \sum_{i=1}^m\frac{(w_i-p_{0i})^2}{M_i}\le 3d_\triangle(z,z'),\qquad
+ \sum_{i=1}^m\frac{(w_i-p_{0i})^2}{p_{0i}}\le 3d_\triangle(p_0,q),\qquad
+ \|q-w\|_1\le 3Sh.
+\]
+Hence the Poisson likelihood-ratio exponent~\eqref{eq:pois-chi2} from $Y_{p_0}$ in~\eqref{eq:unif-Y} to $Y_w$ satisfies
+\[
+ \sum_{i=1}^m\frac{h^2(w_i-p_{0i})^2}{a_i[(1-h)rC_i+hp_{0i}]}
+ \le\frac{1}{Sh}\sum_{i=1}^m(w_i-p_{0i})^2\left(\frac{1}{M_i}+\frac{1}{p_{0i}}\right)\le 3
+\]
+(using $0/0=0$). This is the sole role of $w$; it need not have total mass $D$.
+
+Normalize $f$ upfront by subtracting $f(o)-l\cdot o$ so that $f(v)=F(v)+l\cdot v$ on $B_p^d$. On the cone $\{(t,y):t>0,\|y\|_p\le t\}$, define the convex perspective $H(t,y)=tF(y/t)$ and $H_l(t,y)=H(t,y)+l\cdot y=tf(y/t)$, retaining the known linear part $(0,l)$ explicitly and measuring only $\nabla H$. For $t\ge 1/2$, $\nabla H(t,y)=(F(v)-\nabla F(v)^\top v,\nabla F(v))$ ($v=y/t$) is uniformly bounded and uniformly Lipschitz in the product norm $|t|+\|y\|_p$ (since $\|y/t-y'/t'\|_p\le 2(|t-t'|+\|y-y'\|_p)$). By Lemma~\ref{lem:uniform-is} and the $\chi^2$ bound $e^3$, the single batch~\eqref{eq:unif-Y} uniformly estimates $\bar g=\EE[\nabla H_l(Y_w)]$ to error and failure probability $(2dT)^{-30}$ each. Define the potential
+\[
+ \Phi_a(C)=\EE\!\left[H_l\!\left(B_C+\sum_{i=1}^m\bar v_i\,P_a(rC)_i\right)\right]\ge f(VC).
+\]
+We claim that on each accepted step,
+\begin{equation}\label{eq:unif-accept}
+ \Phi_a(C^+)\le(1-h)\Phi_{a/(1-h)}(C)+h\,\bar g^\top(1,Vq)+O\!\left(h\sum_{i=1}^m a_i q_i+S^2 h^4\right).
+\end{equation}
+Here all expectations are over fresh auxiliary samples at the indicated fixed state. Four steps prove~\eqref{eq:unif-accept}:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Keeping the Poisson means $(1-h)rC+hrq$ in $Y_q$ and replacing the remaining $(1-r)hq$ jumps by their expectations (via conditional Jensen's inequality) produces deterministic part $(1-h)B_C+h(1-D,0)+h(1-r)(D,Vq)=B_{C^+}$, proving $\Phi_a(C^+)\le\EE[H_l(Y_q)]$.
+\item Couple $Y_w$ as $(1-h)$ times the random cone pair of $\Phi_{a/(1-h)}(C)$ plus $h(1-D,0)$ and independent jumps of means $hw$. Applying the supporting slope of $H_l$ at $Y_w$ to the scaled old pair and using positive homogeneity and the Poisson shift identity~\eqref{eq:pois-stein} (each added jump changes $\nabla H$ by $O(a_i)$ uniformly for $t\ge 1/2$) gives $\EE[H_l(Y_w)]\le(1-h)\Phi_{a/(1-h)}(C)+h\bar g^\top[(1-D,0)+\sum_i w_i\bar v_i]+O(h\sum_i a_i w_i)$.
+\item Pass from means $hw$ to $hq$ along the nonnegative segment connecting them. Differentiating the Poisson series (using right derivatives at zero) shows that the partial derivative of $\EE[H_l(Y_\mu)]$ with respect to $\mu_i$ is $\EE[(H_l(Y_\mu+a_i\bar v_i)-H_l(Y_\mu))/a_i]$, which differs from $\bar g^\top\bar v_i$ at $\mu=w$ by $O(a_i)$, while each mixed second partial derivative is bounded by an absolute constant (since a rectangular difference is $O(a_i a_j)$ by integrating a Lipschitz gradient). Hence passing from $hw$ to $hq$ adds at most $O(h\sum_i a_i|q_i-w_i|+h^2\|q-w\|_1^2)$.
+\item Combining terms using $\sum_i q_i=D\le e$, $a_i\le Sh^2$, and $\|q-w\|_1\le 3Sh$ establishes~\eqref{eq:unif-accept}.
+\end{enumerate}
+Replacing $\bar g$ by its history-measurable batch estimate substitutes $(1,u)$ for $(1,Vq)$ in expectation on accepted steps just as in Section~\ref{sec:simplex-accept}, and homogeneity gives $\bar g^\top(1,u)\le f(u)$.
+
+\subsection{Total Cost and Proof of Theorem~\ref{thm:uniform-p}}\label{sec:unif-cost}
+
+Index acceptances within an epoch by $j=1,\dots,J_{\rm end}\le J$. For one coordinate $i$, put $m_*=\widehat M_i$. Because $|q_i-q_{0i}|,|C_i-q_{0i}|\le m_*$, we have $q_i\le C_i+2m_*$. By monotonicity in $M_i$,
+\[
+ h a_i q_i\le\frac{Sh^3 m_*}{r}\,\frac{hq_i}{(1-h)C_i+hm_*}.
+\]
+The second fraction lies in $[0,3]$ (since $q_i\le C_i+2m_*$ and $1-h>1/2$); using $x\le 4\log(1+x)$ on $[0,3]$ and
+\[
+ \log\!\left(1+\frac{hq_i}{(1-h)C_i+hm_*}\right)\le\log\frac{C_i^++hm_*}{C_i+hm_*}-\log(1-h)
+\]
+shows that summing over all $j\le J$ gives $O(\ell)$ (since $Jh=O(\ell)$, $C_i\le D\le e$, and $m_*\ge S/m$). Thus the first price in~\eqref{eq:unif-accept} sums across an epoch to $O(Sh^3\ell\sum_i\widehat M_i/r)$.
+
+Next, changing jump sizes from $a$ to $a'/(1-h)$ at fixed $C^+$ costs at most $C_5\sum_i r C_i^+(a'_i/(1-h)-a_i)_+$, since the derivative formula~\eqref{eq:dPhi-da} now has a deterministic mass floor $t>1/2$ (eliminating the exponential tail) and bounds $\partial\Phi_a(C^+)/\partial a_i\in[0,C_5 r C_i^+]$. From the definition of $a_i$,
+\[
+ rC_i^+\left(\frac{a'_i}{1-h}-a_i\right)_+\le C_6 S h^3(M'_i-M_i+hM_i).
+\]
+Indeed, varying $M_i$ to $M'_i$ first uses derivative $\le 1/(1-h)$ of $rC_i^+ M/[(1-h)rC_i^++hM]$, and at fixed $M_i$ the updated denominator at $C_i^+=(1-h)C_i+hq_i$ is at least $(1-h)$ times the old denominator, so the extra relative increase is at most $1/(1-h)-(1-h)=O(h)$. Initializing from zero noise at $C=q_0$ costs at most $C_7 S h^3\sum_i M_i$ by the same derivative bound.
+
+Telescoping~\eqref{eq:unif-accept} with weights $(1-h)^{J-j}$ as in Section~\ref{sec:small-p-close}, using~\eqref{eq:unif-params} and $\EE[\sum_i\widehat M_i\mid\text{entry}]\le C_1 S\ell$, bounds all expected epoch prices (including the $JS^2h^4=O(\ell h^3)$ term) by $O(h^3\ell^3)$. The initial gap carries weight $(1-h)^J\le(2dT)^{-10}$, and Jensen's inequality gives nonnegative terminal excess even on incomplete epochs. Summing $O(h^3\ell^3)$ over all $O(\ell)$ epochs, adding the small-slack termination bound $O(h^3\log^2(2d))$, applying Markov's inequality with the $0.01$ abort probability, and invoking Lemma~\ref{lem:minimax} yields error $O(h^3\ell^4)=O(\log^4(2dT)/T^3)$ and completes the proof of Theorem~\ref{thm:uniform-p}. \qed
+
+
+% ============================================================================
+% SECTION 12: ORDERED MAXIMUM AND TRANSITION LOWER BOUNDS
+% ============================================================================
+\section{An Ordered Maximum and Lower Bounds Through the Transition}\label{sec:ordered-trans}
+
+We now sharpen Proposition~\ref{prop:disjoint-lb} by eliminating its $\log N$ loss across all $2\le p\le\infty$ (including exact $c/N$ on the hypercube $B_\infty^d$), and then prove the transition lower bounds $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha=\alpha_c(p)$ and $\Omega(\sqrt{d\log d})$ for every fixed $\alpha>\alpha_c(p)$ across \emph{every} $p\in[1,\infty]$ and the probability simplex.
+
+\begin{theorem}[Sharp short-range rates for $p\ge 2$ and universal transition lower bounds]\label{thm:ordered-trans}
+\leavevmode
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \emph{Logarithm-free short-range bound for $2\le p\le\infty$:} For every $2\le p\le\infty$, $N\ge 2$, and $Q\ge 1$, whenever $d\ge CN^2\log(2N(Q+1))$ (for an absolute constant $C$), any randomized algorithm using $N-1$ rounds of at most $Q$ global joint value-and-gradient queries on $B_p^d$ can be forced to incur suboptimality at least
+\begin{equation}\label{eq:sharp-pge2}
+ c\,N^{-1-2/p}
+\end{equation}
+under either error criterion, with an absolute constant $c>0$ (and $2/p=0$ at $p=\infty$).
+\item \emph{Multi-group lower bound across all $p\in[1,\infty]$:} Fix $a>0$ and let $Q\le d^a$, $U=\log(10^8(Q+1)d^5)$, $b=\lfloor c_0\sqrt{d/U}\rfloor$, and $1\le k\le\lfloor U\rfloor$ (with sufficiently small absolute $c_0>0$). For all sufficiently large $d\ge d_0(a)$, any randomized algorithm using $kb-1$ rounds of at most $Q$ global joint value-and-gradient queries on $B_p^d$ can be forced to incur suboptimality at least
+\begin{equation}\label{eq:multigroup-lb}
+ c\,e^{-Ck}\begin{cases}
+ (b^2 b_q^2+b^3 U/D_p^2)^{-1}, & 1\le p\le 2,\quad q=p/(p-1),\\
+ b^{-1-2/p}, & 2\le p\le\infty,
+ \end{cases}
+\end{equation}
+where $D_p=d^{1-1/p}$ and $b_q=\sqrt{\min(q,\log(2d))}$ (and the $p=1$ bound transfers to $\Delta_m$ via the signed-coordinate quotient).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Transition lower bounds at and above $\alpha_c(p)$]\label{cor:trans-lb}
+For every fixed $p\in[1,\infty]$, define the critical accuracy threshold
+\[
+ \alpha_c(p)=\begin{cases}
+ \max\bigl(1,\,2/p-1/2\bigr), & 1\le p\le 2,\\
+ 1/2+1/p, & 2\le p\le\infty
+ \end{cases}
+\]
+(with $\alpha_c=3/2$ on $\Delta_m$). For any fixed polynomial batch width $Q\le d^a$ and $d\ge d_0(a)$, randomized smooth minimization at $\eta=d^{-\alpha}$ requires at least $\Omega(\sqrt{d/\log d}\,\log\log d)$ rounds at $\alpha=\alpha_c(p)$, and at least $\Omega(\sqrt{d\log d})$ rounds for every fixed $\alpha>\alpha_c(p)$, across every fixed $p\in[1,\infty]$ and the simplex $\Delta_m$.
+\end{corollary}
+
+\subsection{The Asymmetric Ordered Maximum and Sharp Short-Range Bounds}\label{sec:ord-max}
+
+Given $\gamma>0$ and a list of $b$ real scores $s_1,\dots,s_b$, start with $t=0$ and insert the scores from last ($s_b$) to first ($s_1$), replacing the current aggregate $t$ at each step by
+\begin{equation}\label{eq:Dgamma}
+ D_\gamma(s,t)=\max(s,t)+\gamma\exp\!\left(\min\!\left(0,\,\frac{s-t}{\gamma}\right)\right).
+\end{equation}
+Denote the final value by $D_\gamma(s_1,\dots,s_b;0)$.
+
+\begin{lemma}[Properties of the ordered maximum $D_\gamma$]\label{lem:Dgamma}
+For every $\gamma>0$:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $D_\gamma(s,t)$ is convex, nondecreasing in both arguments, continuously differentiable across $s=t$ with partial derivatives $\partial_s D_\gamma=a$ and $\partial_t D_\gamma=1-a$ where $a=\exp(\min(0,(s-t)/\gamma))\in(0,1]$, and commutes with common translations: $D_\gamma(s+c,t+c)=D_\gamma(s,t)+c$.
+\item Each insertion adds between $0$ and $\gamma$ to $\max(s,t)$. Moreover, if $s\ge t$ then $D_\gamma(s,t)=s+\gamma$ with $\partial_s D_\gamma=1$ and $\partial_t D_\gamma=0$ (including at exact equality $s=t$). Consequently, if a suffix starting at index $i$ consists of positive scores satisfying $s_k\ge s_{k+1}+\gamma$ for all $k\ge i$ (and $s_b\ge 0$), then the suffix aggregate is identically $s_i+\gamma$ with identical derivatives as if no score after $i$ had been inserted.
+\item Along any line where every scalar score $s_k$ has $|s'_k|\le D_0$ and Lipschitz first derivative with constant at most $B_0$, the composite function $D_\gamma(s_1,\dots,s_b;0)$ has directional derivative magnitude at most $D_0$ and derivative Lipschitz constant at most $B_0+4D_0^2/\gamma$. Adding a common convex correction $H$ after aggregation preserves convexity whenever $H$ and every $H+s_k$ are convex.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Properties~(1) and~(2) follow directly by differentiating~\eqref{eq:Dgamma} on $s<t$ (where $D_\gamma=t+\gamma e^{(s-t)/\gamma}$) and $s\ge t$ (where $D_\gamma=s+\gamma$): both one-sided partials equal $(1,0)$ at $s=t$, and the second derivative in $(s-t)$ is nonnegative everywhere. For~(3), each directional derivative is locally absolutely continuous by composition. At almost every point of the line, $(D_\gamma(s,t))''=a s''+(1-a)t''+\ind_{s<t}\,a(s'-t')^2/\gamma$ (on the zero set $\{s=t\}$, $s'-t'=0$ almost everywhere so the formula remains valid a.e.). By induction with the bound $|t''|\le B_0+4D_0^2/\gamma$, noting $(s'-t')^2\le 4D_0^2$, the new second derivative is bounded in modulus by $a B_0+(1-a)(B_0+4D_0^2/\gamma)+a(4D_0^2/\gamma)=B_0+4D_0^2/\gamma$, staying invariant across any number of insertions. Translation equivariance assigns the common convex correction $H$ to the initial zero score as well, preserving convexity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordered-trans}(1)]
+In Section~\ref{sec:disjoint-lb}, replace $B(y)=M_{\lambda,q}(s(y))$ by the ordered maximum $B(y)=D_{1/(16N)}(s_1(y),\dots,s_N(y);0)$, keeping all blocks, clipping $c$, correction $H$, barrier $W$, and slab threshold $\gamma=1/64$ unchanged. When $W_0(y)<4$, the simultaneous signed tests~\eqref{eq:wor-conc} ensure that all suffix scores $s_i,\dots,s_N$ are positive and strictly decrease by more than $1/(16N)$ consecutively, so Lemma~\ref{lem:Dgamma}(2) gives exact value and gradient exclusion of all scores $j>i$. When $W_0(y)\ge 4$, $B(y)\le 5/2+1/16<4$ still yields exact dominance by $W_0(y)$. At the comparison point $u$, all scores $s_i(u)=-i/(4N)\le 0$, so each insertion into $t\ge 0$ adds at most $\gamma=1/(16N)$, giving $B(u)\le N\gamma=1/16$ and leaving terminal gap at least $1/2$. Each individual score has directional derivative magnitude at most $D_0=(2N)^{1/p}$ (on its single block of size $m$, by H\"older) and curvature at most $B_0=2N$; Lemma~\ref{lem:Dgamma}(3) bounds the curvature of $B$ by $2N+64N\cdot(2N)^{2/p}=O(N^{1+2/p})$, with binary competition $J_{1/8}$ still contributing $O(N)$. Dividing the constant gap by this $O(N^{1+2/p})$ curvature proves~\eqref{eq:sharp-pge2} with absolute constants for all $2\le p\le\infty$.
+\end{proof}
+
+\subsection{Multi-Group Framework and the Dense Case (\texorpdfstring{$1\le p\le 2$}{1 <= p <= 2})}\label{sec:multigroup-dense}
+
+To prove~\eqref{eq:multigroup-lb}, use $k$ groups ($r=1,\dots,k$) with geometric scales $a_r=\eps_0^{r-1}$, $\eps_0=2^{-20}$, and $b$ hidden directions per group. Write $P_r$ for the Euclidean orthogonal projector onto the span of all completed groups $1,\dots,r-1$, and $E_r=I-P_r$. After an initial linear map $x\mapsto y$, set the group argument $z_r=E_r y/a_r$, construct a convex group function $T_r(z_r)$ for each $r$, and define the full objective
+\begin{equation}\label{eq:multigroup-F}
+ F(y)=M_{a_k^2/256,\,2}\Bigl(\bigl(a_r^2 T_r(z_r)\bigr)_{r=1}^k\Bigr).
+\end{equation}
+In batch $i$ of group $r$, simulate by keeping groups $1,\dots,r$, scores $1,\dots,i$ inside group $r$, and only barrier slabs strictly before $(r,i)$ in lexicographic order across all retained groups. At the comparison point, every group score $T_r$ will be negative; at every simulated probe in group $r$, letting $W$ denote the relaxed barrier of group $r$, we establish
+\begin{equation}\label{eq:multigroup-dom}
+ T_r(z_r)\ge\frac{W+1}{8},\qquad a_l^2 T_l(z_l)\le a_r^2\frac{W+1}{64}\quad(l>r),
+\end{equation}
+with all retained barriers matching their unrelaxed values and gradients. Because $a_r^2(W+1)/8-a_r^2(W+1)/64>a_k^2/256$, Lemma~\ref{lem:Mlq}(1) ensures exact exclusion of all omitted groups $l>r$ and a terminal gap at least $a_k^2/10$.
+
+\lead{Proof of~\eqref{eq:multigroup-lb} for $1\le p\le 2$ (dense frame)}
+Draw a single finite rounded orthonormal frame of length $kb\le d/2$ as in Section~\ref{sec:dense-lb}, grouped consecutively as $h_{ri}$ ($1\le r\le k$, $1\le i\le b$). Set $y=2\sqrt{b}\,d^{1/p-1/2}x$, $\gamma=1/128$,
+\[
+ W_r(z)=\max_{\|v\|_2\le 1,\;|h_{lj}^\top v|\le\gamma/b\;(l\ge r)}\bigl(v^\top z-\tfrac{1}{2}\|v\|_2^2\bigr),
+\]
+$s_{ri}(z)=\tfrac{1}{2}-i/(8b)-h_{ri}^\top z$, $B_r(z)=M_{1/(64b),2}(s_r(z))$, and $T_r(z)=J_{1/32}(B_r(z)-1/16,\,W_r(z)-1/16)$. At $y_*=\sum_{r=1}^k a_r\sum_{i=1}^b h_{ri}$, $\|y_*\|_2\le 2\sqrt{b}$ so the preimage lies in $B_p^d$, every linear score is negative, and $W_r(z_r)\le\gamma/(1-\eps_0)<1/16$ (since $E_r$ annihilates earlier groups), making every $T_r<0$.
+
+Enforce the spherical cap test~\eqref{eq:cap-test} simultaneously for the entire frame at threshold $t=8\sqrt{U/d}\le\gamma/(128b)$ (using small $c_0$). At a probe in group $r$ batch $i$, any relaxed retained barrier optimizer has unknown component proportional to the residual projection of $y$ off all known columns, so its unknown pairings are at most $t<\gamma/b$ and every omitted slab passes. Let $R$ be the norm of the remaining projection of $z_r$ off known directions. Then $W\ge R-1/2$ and unknown score pairings are at most $tR$. If $W<8$, then $tR\le\gamma/b$, so the current score exceeds omitted scores by more than $1/(64b)$ and $T_r\ge 3/8-\gamma/b-1/(128b)-1/16-1/64>(W+1)/8$; if $W\ge 8$, all omitted scores are at most $1/2+t(W+1/2)<W-1$, so either a retained score exceeds $W-1/2$ (excluding omitted scores) or $W$ alone determines $T_r\ge W-1/16$. In all cases the first part of~\eqref{eq:multigroup-dom} holds. For $l>r$, $\|z_l\|_2\le(a_r/a_l)R$ (as $\operatorname{im}E_l\subset\operatorname{im}E_r$), so $a_l^2 T_l(z_l)\le a_l^2(1/2+(a_r/a_l)(W+1/2))\le a_r^2(W+1)/64$, giving~\eqref{eq:multigroup-dom}.
+
+For smoothness, set $D_*^2=bd^{2/p-1}=O(b^3 U/D_p^2)$. A unit $\ell_p$ step moves $z_r$ by at most $2D_*/a_r$ in $\ell_2$, so $a_r^2 T_r$ has directional slopes $\le 2a_r D_*$, and the barrier and binary competition contribute $O(D_*^2)$ curvature. By~\eqref{eq:V-op} applied to the full frame (as $E_r h_{ri}=h_{ri}$), the Euclidean norm of the score derivative vector is at most $C\sqrt{b}(b_q+\sqrt{kb}/D_p)/a_r$, so $B_r$ contributes $O(b^2 b_q^2+kb^3/D_p^2)$ after scaling by $a_r^2$. The outer maximum~\eqref{eq:multigroup-F} adds $O(D_*^2/a_k^2)$ via $\sum a_r^2\le 2$. Dividing $a_k^2/10$ by this total curvature (replacing failed frame draws by $0$) proves~\eqref{eq:multigroup-lb} for $1\le p\le 2$ (and $\Delta_m$ via Section~\ref{sec:dense-lb}).
+
+\subsection{Reusing Sparse Blocks (\texorpdfstring{$2\le p\le\infty$}{2 <= p <= inf}) and Proof of Corollary~\ref{cor:trans-lb}}\label{sec:multigroup-sparse}
+
+For $2\le p\le\infty$, set $m=\lfloor d/(2b)\rfloor$, $n=2bm$, and $y=2n^{1/p}x_{[n]}$, so $m\ge C_0 bU$ for arbitrarily large fixed $C_0$ by choosing $c_0$ small. Draw $k$ independent groups, each consisting of $b$ uniformly random disjoint signed blocks of size $m$ in $\{1,\dots,n\}$, with signed indicators $h_{ri}$, averages $g_{ri}(v)=h_{ri}^\top v/m$, column matrix $H_r$ (columns $h_{ri}/\sqrt{m}$), and $u_r=\sum_{i=1}^b h_{ri}$. Let $P_r$ project onto the span of $H_1,\dots,H_{r-1}$ and $E_r=I-P_r$.
+
+\begin{lemma}[Geometry and exponential-moment tail for reused blocks]\label{lem:reused-geom}
+For sufficiently large $d\ge d_0(a)$, with probability at least $0.999$ all of the following hold simultaneously:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Every pair of blocks in distinct groups overlaps in at most $4m/b$ coordinates, and $\|H_l^\top H_r\|\le C_1/\sqrt{m}$ for all $l\ne r$.
+\item Every concatenation $G$ of group matrices satisfies $\tfrac{1}{2}I\preceq G^\top G\preceq 2I$, and $\|P_r u_l\|_\infty\le 1/16$ for all $l\ge r$.
+\item For all $1\le r<l\le k$,
+\begin{equation}\label{eq:proj-bounds}
+ \|P_r H_r\|\le 2C_1\sqrt{\frac{k}{m}},\qquad
+ \|E_r\|_{\infty\to\infty}\le C_2 k,\qquad
+ \|P_l-P_r\|_{2\to\infty}\le 4\sqrt{\frac{l-r}{m}}.
+\end{equation}
+\end{enumerate}
+Moreover, under~(1)--(3), every vector $v$ with $\|v\|_\infty\le 1$ and $\|v\|_2\le\sqrt{m}$ satisfies
+\begin{equation}\label{eq:exp-moment}
+ \sum_{j=1}^n (E_r v)_j^2 e^{|(E_r v)_j|}\le Cm.
+\end{equation}
+Consequently, for any vector $z$ known before revealing a signed block $g$ from a pool of size at least $bm$ and satisfying $\sum z_j^2 e^{|z_j|}\le Cm$,
+\begin{equation}\label{eq:exp-tail}
+ \PP\bigl(|g(z)|>\gamma/b\bigr)\le 2e^{-cm/b}\qquad(\gamma=1/128).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Conditional on one block support, the product estimate of Section~\ref{sec:disjoint-lb} bounds the overlap MGF at parameter $1$ by $(1+(e-1)/(2b))^m$, giving failure $\le e^{-3m/b}$ per pair. Given supports and one group's signs, pairing $H_l^\top H_r$ with fixed unit vectors produces a signed sum with sum of squared coefficients $\le 4/(bm)$ by the overlap bound and within-group disjointness; $\cosh x\le e^{x^2/2}$ gives two-sided tail $\le 2e^{-bmt^2/8}$, and $1/4$-nets of size $\le 9^b$ per sphere with $t=C_1/(2\sqrt{m})$ yield~(1) across all $k^2\le U^2$ pairs.
+
+For any concatenation $G$, Cauchy--Schwarz over off-diagonal blocks gives $\|G^\top G-I\|\le C_1 k/\sqrt{m}=o(1)$. Writing $P_r=G(G^\top G)^{-1}G^\top$ (each row of $G$ has norm $\le\sqrt{k/m}$), rows of $P_r$ have squared norm $\le 2k/m$ and $\|P_r H_r\|\le 2C_1\sqrt{k/m}$. Conditionally on a good earlier Gram matrix, each coordinate of $P_r u_l$ ($l\ge r$) has tail $\le 2e^{-m/(1024k)}$ at $1/16$, establishing~(2). For $\|E_r\|_{\infty\to\infty}$, $\|GG^\top\|_{\infty\to\infty}\le k$ and replacing $(G^\top G)^{-1}$ by $I$ contributes at most $\sqrt{k/m}\,(2C_1 k/\sqrt{m})\sqrt{2n}\le Ck$ since $kb/m$ is bounded. For the last bound in~\eqref{eq:proj-bounds}, letting $J$ stack groups $r,\dots,l-1$, $P_l-P_r$ projects onto $\operatorname{im}(E_r J)$, whose smallest singular value is $\ge 1/\sqrt{2}$ by the joint Gram bound, while each row of $P_r J$ has norm $\le\sqrt{k/m}\cdot 2C_1\sqrt{k(l-r)/m}=o(\sqrt{(l-r)/m})$, yielding~\eqref{eq:proj-bounds}.
+
+For~\eqref{eq:exp-moment}, write $P_r v=\sum_{l<r,i} c_{li} h_{li}$ with $\sum c_{li}^2\le 2$ (by the Gram bound) and let $z_j=\sum_{l<r,i:j\in B_{li}}|c_{li}|\le 2\sqrt{k}$. Wherever $z_j\ge 4$, the sum of unordered distinct products of these $|c_{li}|$ is at least $z_j^2/4$; squaring and using the $4m/b$ overlap bound across $\le k^2$ pairs yields $\sum_{j:z_j\ge 4} z_j^4\le Ck^2 m/b$. Multiplying this exceptional set by $O(e^{1+2\sqrt{k}})$ gives $o(m)$ since $k^2 e^{2\sqrt{k}}=o(b)$ for fixed $Q\le d^a$ and $d\ge d_0(a)$; elsewhere $|(E_r v)_j|\le 5$ and $\|E_r v\|_2^2\le m$, proving~\eqref{eq:exp-moment}. Finally,~\eqref{eq:exp-tail} follows from the product bound of Section~\ref{sec:disjoint-lb} using $\cosh(\theta z_j)\le 1+\theta^2 z_j^2 e^{|z_j|}$ ($0\le\theta\le 1$) and a small absolute $\theta>0$.
+\end{proof}
+
+\lead{Proof of~\eqref{eq:multigroup-lb} for $2\le p\le\infty$ (capped correction and sparse comparison)}
+Define the odd $C^1$ clipping $c(t)=t$ on $[0,2]$, $c(t)=\tfrac{5}{2}-\tfrac{1}{2}(3-t)^2$ on $(2,3)$, and $c(t)=\tfrac{5}{2}$ for $t\ge 3$. Set
+\begin{equation}\label{eq:sparse-Tr}
+ \begin{split}
+ H(z)&=\frac{1}{m}\max_{\|v\|_\infty\le 1,\;\|v\|_2\le 4\sqrt{m}}\bigl(v^\top z-2\|v\|_1-\tfrac{1}{2}\|v\|_2^2\bigr),\\
+ W_r(z)&=\frac{1}{m}\max_{\substack{\|v\|_\infty\le 1,\;\|v\|_2\le\sqrt{m}\\|g_{lj}(E_r v)|\le\gamma/b\;(l\ge r)}}\bigl(v^\top z-\tfrac{1}{2}\|v\|_2^2\bigr),\\
+ s_{ri}(z)&=\tfrac{1}{2}-\frac{i}{8b}-g_{ri}(c(z)),\qquad
+ B_r(z)=D_{1/(64b)}(s_{r1}(z),\dots,s_{rb}(z);0),\\
+ T_r(z)&=J_{1/32}\Bigl(J_{1/32}\bigl(H(z)+B_r(z)-\tfrac{1}{16},\,2H(z)-1\bigr),\;W_r(z)-\tfrac{1}{16}\Bigr).
+ \end{split}
+\end{equation}
+Note $B_r\le 3+1/64$. Without the Euclidean cap $\|v\|_2\le 4\sqrt{m}$ in $H$, the maximizer has coordinates $\operatorname{sgn}(z_j)\min(1,(|z_j|-2)_+)$ and value $m^{-1}\sum_j(|z_j|-|c(z_j)|)$; whenever this unconstrained maximizer has norm $>4\sqrt{m}$, scaling it to norm $4\sqrt{m}$ yields value $\ge 8$ (since each coordinate's linear coefficient dominates its magnitude). Thus for $H<8$, $H$ equals the uncapped correction and every $H+s_{ri}$ is convex; for $H>4$, $2H-1$ strictly dominates $H+B_r-1/16$ inside the inner $J_{1/32}$ so $B_r$ drops out completely. This proves convexity locally everywhere and hence globally, while keeping correcting slopes in $4\sqrt{m}\,B_2^n$.
+
+At $y_*=\sum_{l=1}^k a_l u_l$, $\|y_*\|_\infty\le 1/(1-\eps_0)<2$ (so feasible). By Lemma~\ref{lem:reused-geom}, $\|z_r-u_r\|_\infty<1/8$, giving $H(z_r)=0$, every $s_{ri}<0$ (so $B_r\le 1/64$), and $W_r(z_r)\le\gamma/(1-\eps_0)<1/16$, hence $T_r<0$ for every $r$.
+
+At a simulated probe in group $r$ before block $i$, every relaxed barrier optimizer $v$ of a retained group $j\le r$ is fixed by the known prefix; conditionally on the already-completed groups before $j$ satisfying Lemma~\ref{lem:reused-geom},~\eqref{eq:exp-moment}--\eqref{eq:exp-tail} test $E_j v$ against every omitted block without revealing future blocks, giving exact agreement of all relaxed barriers. Put $z=z_r$ and let $W$ be its relaxed barrier. If $H\ge 4$ the scores drop out; if $H<4$ and $W\ge 16$ the outer barrier dominates both inner branches. Otherwise ($H<4$ and $W<16$), let $J$ be the first $i-1$ columns of $H_r$, let $w=c(z)$ off their supports and $0$ on them, set $R=\|w\|_2/\sqrt{m}$, and put $v_0=w/\max(3,R)$, $u=-J(J^\top E_r J)^{-1}J^\top E_r v_0$ ($u=0$ if $i=1$), and $v=(v_0+u)/2$. By the joint Gram bound and~\eqref{eq:proj-bounds}, $\|u\|_2\le 4C_1\sqrt{k}$ and $\|u\|_\infty\le 4C_1\sqrt{k/m}$, so $v$ is feasible for the relaxed barrier $W$ ($J^\top E_r v=0$). Because $H<4$ implies $\sum_{|z_j|>4}|z_j|\le 12m$, disjointness gives $\|J^\top z\|_2\le 4\sqrt{n}+12\sqrt{m}$, hence $|u^\top z|\le m$ for sufficiently large $C_0$ (as $kb/m\le 1/C_0$), and $\langle w,z\rangle\ge\|w\|_2^2$ yields $W\ge R^2/[2\max(3,R)]-1$, forcing $R\le 35$. Now~\eqref{eq:exp-tail} applies to $w$ across the unknown suffix of group $r$, making all suffix scores positive and decreasing by at least $(1/8-2\gamma)/b>1/(64b)$, so Lemma~\ref{lem:Dgamma}(2) guarantees exact simulation. Across fewer than $10(Q+1)d^5$ tests,~\eqref{eq:exp-tail} keeps total test failure below $0.001$.
+
+In every branch $T_r\ge(W+1)/8$ (checking $W\ge 16$, $H\ge 4$, and $H<4,W<16$ separately). For $l>r$, any slope variable $v$ of $H$ or $W_l$ satisfies $\|v\|_\infty\le 1$, $\|v\|_2\le 4\sqrt{m}$. Setting $w=v-(P_l-P_r)v$ gives $E_r w=E_l v$ (annihilating group $r$), $\|w\|_2\le 4\sqrt{m}$, and $\|w\|_\infty\le 1+16\sqrt{l-r}$ by~\eqref{eq:proj-bounds}. Thus $w/[64(1+\sqrt{l-r})]$ is feasible for the relaxed barrier $W$, yielding $\langle v,z_l\rangle/m\le 64(1+\sqrt{l-r})(a_r/a_l)(W+1/2)$ for both $H$ and $W_l$. Using $T_l\le 3+2H+W_l$ and $j=l-r\ge 1$ gives
+\[
+ \frac{a_l^2 T_l}{a_r^2}\le 3\eps_0^{2j}+192(1+\sqrt{j})\eps_0^j(W+\tfrac{1}{2})\le\frac{W+1}{64},
+\]
+verifying~\eqref{eq:multigroup-dom}.
+
+For smoothness along a unit $\ell_p$ direction ($p\ge 2$), the Euclidean speed in $z_r$ is at most $2\sqrt{n}/a_r$. Both support functions have $1$-Lipschitz maximizers in $z$, yielding derivative magnitudes $O(\sqrt{b}/a_r)$ and curvature $O(b/a_r^2)$. For each clipped score $s_{ri}$, block H\"older and $\|E_r\|_{p\to p}\le C_2 k$ (from~\eqref{eq:proj-bounds}, symmetry of $E_r$, and Jensen's inequality) improve the derivative bound to $Ck b^{1/p}/a_r$, so Lemma~\ref{lem:Dgamma}(3) gives curvature $O((b+k^2 b^{1+2/p})/a_r^2)$ for $B_r$. Both binary competitions $J_{1/32}$ use the $O(\sqrt{b}/a_r)$ slope bound and add $O(b/a_r^2)$, while~\eqref{eq:multigroup-F} adds $O(b/a_k^2)$. Dividing $a_k^2/10$ by this curvature (substituting $0$ on failed geometric draws) proves~\eqref{eq:multigroup-lb} for $2\le p\le\infty$. \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:trans-lb}]
+At $\eta=d^{-\alpha_c(p)}$ for fixed $p\in[1,\infty]$, the $k=1$ value of~\eqref{eq:multigroup-lb} is at least $c_p\sqrt{\log d}\,\eta$ (for fixed $1<p\le 2$, $b^2 b_q^2=O_p(d/U)$; at $p=1$, $b^2\log(2d)\le b^3 U$; and for $2\le p\le\infty$ there is no $\log b$ loss). Hence $k=\lfloor c'_p\log\log d\rfloor$ keeps~\eqref{eq:multigroup-lb} above $2\eta$ in $kb-1=\Omega(\sqrt{d/\log d}\,\log\log d)$ rounds. For any fixed $\alpha>\alpha_c(p)$, taking $k=\lfloor c_{p,\alpha}\log d\rfloor\le\lfloor U\rfloor$ keeps~\eqref{eq:multigroup-lb} above $2\eta$ in $kb-1=\Omega(\sqrt{d\log d})$ rounds. The simplex case follows immediately from $p=1$ by the signed-coordinate quotient of Section~\ref{sec:dense-lb}.
+\end{proof}
+
+
+% ============================================================================
+% SECTION 13: SHARP CUBIC LOWER BOUND ON B_1^d AND THE SIMPLEX
+% ============================================================================
+\section{Sharp Cubic Lower Bound on \texorpdfstring{$B_1^d$}{B1d} and the Probability Simplex}\label{sec:simplex-lb}
+
+A Euclidean frame uses the same random columns as optimizer displacements and as slopes. On $B_1^d$ and $\Delta_m$, separating these roles removes the logarithmic loss in Proposition~\ref{prop:dense-lb}. Adapting the predictable multiplicative weights of Peng and Wu~\cite[\S 6.2]{PWLp} to the smooth setting---with an explicit global mass-freeze guard, projected sign slopes, an unweighted Euclidean barrier, and the ordered maximum $D_{1/(64N)}$ of Section~\ref{sec:ord-max}---proves a matching logarithm-free $\Omega(1/N^3)$ lower bound.
+
+\begin{theorem}[Sharp cubic lower bound on $B_1^d$, $\Delta_m$, and $1\le p\le 2$]\label{thm:simplex-lb}
+Let $1\le p\le 2$, $D=d^{1-1/p}$, $U=\log(10^8(Q+1)d^5)$, $N\ge 2$, and
+\[
+ m=\lceil C_0 N^2 U\rceil\le d,\qquad H=1+\min\!\left\{\frac{1}{p-1},\,\log\!\left(\frac{d}{m}\right)\right\}
+\]
+(with $1/(p-1)=\infty$ at $p=1$ and sufficiently large absolute $C_0>0$). Any randomized algorithm using $N-1$ rounds of at most $Q$ global joint value-and-gradient queries on $B_p^d$ can be forced to incur suboptimality at least
+\begin{equation}\label{eq:simplex-sharp-lb}
+ c\,\frac{\min(N,H)}{N^2+N^3 U/D^2}
+\end{equation}
+under either error criterion, where $c>0$ is an absolute constant. In particular, at $p=1$ (and on $\Delta_m$ via the signed-coordinate quotient) for fixed polynomial width $Q\le d^a$ and $N=d^\theta$ with any fixed $0<\theta<1/2$, we have $H=\Theta_{\theta,a}(U)$ and~\eqref{eq:simplex-sharp-lb} yields the logarithm-free lower bound $\Omega(N^{-3})$.
+\end{theorem}
+
+\begin{proof}
+Set $\lambda=2^{-10}\min(1,\sqrt{H/N})$, $B=2^{20}d/m$, and $w_1=\mathbf{1}\in\RR^d$. Drawing independent uniform sign vectors $\sigma_1,\dots,\sigma_N\in\{\pm 1\}^d$, define coordinatewise a \emph{predictably guarded} multiplicative-weight process: freeze all coordinates permanently from the first index $i$ where $d^{-1}\sum_{j=1}^d w_{ij}>2$ (taking $\bar w_i=0$ thereafter); prior to that time, set
+\[
+ \bar w_i=w_i\ind_{\{w_i<B\}},\qquad
+ z_i=\frac{\sqrt{m}}{d}\bar w_i\odot\sigma_i,\qquad
+ w_{i+1}=w_i+\lambda\bar w_i\odot\sigma_i,
+\]
+and put $u=\sum_{i=1}^N z_i=\frac{\sqrt{m}}{d\lambda}(w_{N+1}-\mathbf{1})$. Each coordinate freezes individually upon crossing $B$, and all coordinates freeze if the average weight exceeds $2$. Consequently, on every realization, $\|z_i\|_\infty\le\sqrt{m}B/d=2^{20}/\sqrt{m}$ and
+\[
+ \|z_i\|_2^2\le\frac{m}{d^2}B\sum_{j=1}^d w_{ij}\le 2^{21},
+\]
+whence $\|z_i\|_2\le 2^{10.5}<2^{20}$ deterministically.
+
+\lead{Feasibility and active-mass event}
+Treat triggering the global freeze guard as a failure event, analyzing the unguarded process up to that stopping time. Its independent coordinate martingales satisfy $\EE[w_{N+1,j}^2]\le(1+\lambda^2)^N\le 2(d/m)^{1/2}$ (since $\lambda^2 N\le 2^{-20}H\le 2^{-20}(1+\log(d/m))$), so the terminal average $d^{-1}\sum_j w_{N+1,j}$ has mean $1$ and variance at most $2/\sqrt{dm}$. Stopping the centered average at its first exit from $[0.99,1.01]$ and applying conditional Jensen to its square bounds the exit probability by $2\cdot 10^4/\sqrt{dm}$, which is below $0.0005$ for sufficiently large absolute $C_0$ (as $d\ge m\ge C_0 N^2 U$). Meanwhile, the expected frozen mass per coordinate at termination is at most $\EE[w_{N+1,j}^2]/B\le 2(d/m)^{1/2}/(2^{20}d/m)\le 2^{-19}$; since frozen mass is nondecreasing, Markov's inequality ensures that except with failure probability below $0.001$ (for sufficiently large $C_0$), the global guard never triggers and every active average $d^{-1}\sum_j\bar w_{ij}$ exceeds $0.97$. Furthermore, by Taylor's formula on $[1/2,3/2]$ (linear terms cancel by sign symmetry) and $(p-1)H\le 2$,
+\[
+ \EE[w_{N+1,j}^p]\le\bigl(1+p(p-1)\lambda^2\bigr)^N\le 2,
+\]
+so except with failure probability below $0.001$, $\sum_{j=1}^d w_{N+1,j}^p\le 2^{14}d$. On the intersection of these events,
+\[
+ \|u\|_p\le A,\qquad A=\frac{2^{15}\sqrt{m}}{\lambda D}.
+\]
+
+\lead{Objective, tests, and exact simulation}
+Let $P_i$ denote the Euclidean orthogonal projector onto $\operatorname{span}(z_1,\dots,z_{i-1})$ (defined identically even if a column vanishes). Set $y=Ax$ and define the projected sign slopes, scores, unweighted Euclidean barrier, and objective
+\begin{equation}\label{eq:simplex-lb-F}
+ \begin{split}
+ r_i&=\frac{(I-P_i)\sigma_i}{\sqrt{m}},\qquad
+ s_i(y)=\frac{1}{2}-\frac{i}{8N}-r_i^\top y,\\
+ W(y)&=\max_{\|v\|_2\le 1,\;|v^\top z_j|\le 1/(128N)}\bigl(v^\top y-\tfrac{1}{2}\|v\|_2^2\bigr),\\
+ F(y)&=J_{1/32}\Bigl(D_{1/(64N)}\bigl(s_1(y),\dots,s_N(y);0\bigr),\,W(y)\Bigr).
+ \end{split}
+\end{equation}
+In batch $i$, simulate with scores $s_1,\dots,s_i$ and slabs $|v^\top z_j|\le 1/(128N)$ strictly before $i$.
+
+For any deterministic vector $v$ given the past, a signed pairing with coefficients having sum of squares $V$ exceeds $t$ in modulus with probability at most $2\exp(-t^2/(2V))$ (since $\cosh x\le e^{x^2/2}$). Applying this conditionally through the draw of each new column (and increasing $C_0$ absolutely) establishes three simultaneous concentration bounds across at most $5(Q+1)d^3$ tests (union failure below $0.001$):
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item For every simulated probe $y$ in batch $i$ and every $j\ge i$, $|r_j^\top y|\le\|(I-P_i)y\|_2/(1024N)$ (with failure $\le 2e^{-2U}$ per test, by monotonicity of residual length and $1/\sqrt{m}$). Likewise, every relaxed barrier optimizer $v_0$ (fixed at the start of batch $i$, $\|v_0\|_2\le 1$) satisfies $|v_0^\top z_j|\le 1/(128N)$ for all $j\ge i$ (using $\|z_j\|_\infty\le 2^{20}/\sqrt{m}$), ensuring $W=W_0$ and $\nabla W=\nabla W_0$.
+\item By a $1/2$-net of size $\le 5^N$ on $\operatorname{im}P_i$, $\|P_i\sigma_i/\sqrt{m}\|_2\le C_1\sqrt{(N+U)/m}<2^{-28}$ (failure $\le 2e^{-2U}$ per column). Together with $\|z_i\|_2\le 2^{10.5}<2^{20}$ and the active-mass event, this yields $r_i^\top z_i=d^{-1}\sum_j\bar w_{ij}-(P_i\sigma_i/\sqrt{m})^\top z_i\ge 0.97-2^{-8}$, while $r_i^\top z_k=0$ for all $k<i$.
+\item For all $l>i$, $|r_i^\top z_l|\le 1/(128N)$ (failure $\le 4e^{-2U}$ per pair on a passing projection test): the unprojected slope $\sigma_i/\sqrt{m}$ has entry magnitude $1/\sqrt{m}$ (giving conditional variance $\le\|z_l\|_2^2/m\le 2^{21}/m<2^{40}/m$), and the subtracted slope $P_i\sigma_i/\sqrt{m}$ has norm $\le 1$ (giving conditional variance $\le\|z_l\|_\infty^2\le 2^{40}/m$); applying the sign bound at half-threshold to both proves the claim.
+\end{itemize}
+
+At the feasible comparison point $x_*=u/A$ ($y_*=u$), every score satisfies $s_i(u)\le\tfrac{1}{2}-(0.97-2^{-8})+N/(128N)<0$ and $W(u)\le N/(128N)=1/128$, so $F(u)\le 1/64$ by Lemma~\ref{lem:Dgamma}(2). At any simulated probe $y$ in batch $i$, set $R=\|(I-P_i)y\|_2$, so $W\ge R-1/2$.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \emph{Case 1 ($W<8$):} Then $R<8.5$, so every unknown score $j\ge i$ has $|r_j^\top y|\le 8.5/(1024N)$; hence $s_i,\dots,s_N$ are positive and decrease successively by more than $1/(64N)$. By Lemma~\ref{lem:Dgamma}(2), the full and truncated ordered maxima agree identically in value and gradient and give a positive constant gap over $F(u)\le 1/64$.
+\item \emph{Case 2 ($W\ge 8$):} Every omitted score $j>i$ satisfies $s_j\le\tfrac{1}{2}+(W+\tfrac{1}{2})/(1024N)$. Let $t_k^{\rm full}$ and $t_k^{\rm trunc}$ denote the ordered-maximum suffix aggregates immediately after inserting score $k$ in the full ($1,\dots,N$) and truncated ($1,\dots,i$) recursions, with $t_{i+1}^{\rm trunc}=0\le t_{i+1}^{\rm full}\le\tfrac{1}{2}+(W+\tfrac{1}{2})/(1024N)+(N-i)/(64N)$. We distinguish two mutually exclusive subcases:
+  \begin{enumerate}
+  \setlength{\itemsep}{1pt}
+  \item[(a)] \emph{Some retained index $k\le i$ satisfies $s_k\ge t_{k+1}^{\rm full}$.} Take the largest such $k\le i$. Since $t_{k+1}^{\rm trunc}\le t_{k+1}^{\rm full}\le s_k$ (by monotonicity of $D_\gamma$), Lemma~\ref{lem:Dgamma}(2) gives $t_k^{\rm trunc}=t_k^{\rm full}=s_k+1/(64N)$ with identical gradient $\nabla s_k$ (even at exact equality $s_k=t_{k+1}^{\rm full}$), so all earlier insertions $k-1,\dots,1$ produce identical values and gradients in both versions.
+  \item[(b)] \emph{Every retained index $k\le i$ satisfies $s_k<t_{k+1}^{\rm full}$.} Then each insertion raises the full aggregate by at most $1/(64N)$, so
+  \[
+   t_1^{\rm trunc}\le t_1^{\rm full}\le\frac{1}{2}+\frac{W+1/2}{1024N}+\frac{1}{64}<W.
+  \]
+  Hence $J_{1/32}(\cdot,W)=W$ with identical gradient $\nabla W$ in both versions.
+  \end{enumerate}
+\end{itemize}
+In all cases simulated and true replies coincide identically, and at the final probe $F(y_{\rm out})-F(u)$ is bounded below by an absolute positive constant.
+
+\lead{Curvature and conclusion}
+On the projection event, because $q=p/(p-1)\ge 2$, we have $\|r_i\|_q\le(\|\sigma_i\|_q+\|P_i\sigma_i\|_2)/\sqrt{m}\le(D+C_1\sqrt{N+U})/\sqrt{m}$. By Lemma~\ref{lem:Dgamma}(3), $D_{1/(64N)}(s(Ax);0)$ has curvature at most $CNA^2(D^2+N+U)/m$ in $\|\cdot\|_p$, while $W(Ax)$ has slope at most $A$ and curvature at most $A^2$. Including $J_{1/32}$, the total smoothness constant in $\|\cdot\|_p$ is at most
+\[
+ CA^2\!\left(1+\frac{N(D^2+N+U)}{m}\right)\le\frac{C'}{\lambda^2}\!\left(N+\frac{N^2 U}{D^2}\right)
+\]
+(using $m=\lceil C_0 N^2 U\rceil$). Substituting $0$ on failed geometric draws, dividing by this uniform smoothness bound, and plugging in $\lambda^2=2^{-20}\min(N,H)/N$ proves~\eqref{eq:simplex-sharp-lb}.
+\end{proof}
+
+
+\begin{remark}[Assembly of Theorems~\ref{thm:lp} and~\ref{thm:bodies}]
+Every row of Table~\ref{tab:lp} in Theorem~\ref{thm:lp} and both envelopes of Theorem~\ref{thm:bodies} follow directly by combining Sections~\ref{sec:conv}--\ref{sec:simplex-lb}:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item For $B_\infty^d$ ($p=\infty$): upper bound from Proposition~\ref{prop:fw} ($O(\eta^{-1})$) and~\eqref{eq:high-acc-ub} ($\widetilde{O}(\sqrt{d})$); sharp short-range lower bound $\Omega(\eta^{-1})$ from Theorem~\ref{thm:ordered-trans}(1) and transition lower bounds $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha=1/2$ and $\Omega(\sqrt{d\log d})$ for $\alpha>1/2$ from Corollary~\ref{cor:trans-lb}.
+\item For $B_p^d$ ($2\le p<\infty$): upper bound from Proposition~\ref{prop:seq-acc} ($O(\eta^{-p/(p+2)})$) and~\eqref{eq:high-acc-ub}; logarithm-free short-range lower bound $\Omega(\eta^{-p/(p+2)})$ from Theorem~\ref{thm:ordered-trans}(1) (matching Proposition~\ref{prop:seq-acc} up to absolute constants for fixed $2\le p<\infty$ and $\alpha<\alpha_c(p)$), plus transition lower bounds $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha_c(p)=1/2+1/p$ and $\Omega(\sqrt{d\log d})$ for $\alpha>\alpha_c(p)$ from Corollary~\ref{cor:trans-lb} (and Proposition~\ref{prop:euclid-lb} on $B_2^d$).
+\item For $B_p^d$ ($1<p\le 2$): upper bound from Proposition~\ref{prop:seq-acc} ($O_p(\eta^{-1/2})$), Theorem~\ref{thm:small-p} and Theorem~\ref{thm:uniform-p} (uniform-in-$p$ $O(\log^{11}(2dT)D_p^2/T^3)$ across all $1<p\le 2$, sharpening to $O(\log^4(2dT)/T^3)$ as $p\to 1^+$), and~\eqref{eq:high-acc-ub}; matching lower bounds from Proposition~\ref{prop:dense-lb}, Theorem~\ref{thm:simplex-lb}, and Corollary~\ref{cor:trans-lb}.
+\item For $B_1^d$ and $\Delta_{d+1}$: upper bound from Theorem~\ref{thm:simplex-ub} ($\widetilde{O}(\eta^{-1/3})$) and~\eqref{eq:high-acc-ub}; logarithm-free short-range lower bound $\Omega(N^{-3})$ ($N=d^\theta$, $0<\theta<1/2$) from Theorem~\ref{thm:simplex-lb}, together with $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha=3/2$ and $\Omega(\sqrt{d\log d})$ for $\alpha>3/2$ from Corollary~\ref{cor:trans-lb} and Proposition~\ref{prop:universal-lb}.
+\item For arbitrary known convex bodies (Theorem~\ref{thm:bodies}): universal upper envelope from Proposition~\ref{prop:fw} and~\eqref{eq:high-acc-ub}, and universal lower envelope (with $\Omega(\sqrt{d\log d})$ for $\alpha>3/2$ and $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha=3/2$) from Proposition~\ref{prop:universal-lb}, with sharpness attained on $\Delta_{d+1}$ and $B_\infty^d$.
 \end{itemize}
 \end{remark}
 
+\begin{remark}[Scope of accompanying Python verification]\label{rem:verify-scope}
+The accompanying standalone Python~3 script \texttt{verify.py} (zero external dependencies) runs deterministic numerical and exact rational checks on selected analytical identities, algebraic inequalities, edge cases, and finite-dimensional instances across Sections~\ref{sec:conv}--\ref{sec:simplex-lb} (including exact KKT exclusion, Poisson perspective derivatives, Gaussian-frame curvature estimators with quadratic terms, noncommuting trace-exponential inequalities, one-sided perspective quadrature against cliff walls, uniform $p\to 1^+$ cone-slack bounds, ordered-maximum suffix omission, correlated reused-block projections, and the Section~\ref{sec:simplex-lb} guarded-weight and $W\ge 8$ exact-tie identities). These scripts serve as sanity and falsification checks on finite instances; they do not constitute a mechanical proof of the asymptotic concentration bounds, minimax quantifiers, continuous geometric lemmas, or full algorithms, which are established analytically above. No formal proof-assistant verification is claimed.
+\end{remark}
+
 \section*{Contributions and AI Disclosure}
-Qian Peng and Peiwei Wu conceived the research program, formulated the cross-domain mathematical transfers and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
 
 \begin{thebibliography}{99}
 \addcontentsline{toc}{section}{References}
 \setlength{\itemsep}{0.2em}
 \small
+
+\bibitem{AO26}
+J.~M.~Aguirre and D.~M.~Ostrovskii.
+\href{https://arxiv.org/abs/2607.27476}{Entropy-smooth convex optimization cannot be accelerated}.
+Preprint, arXiv:2607.27476, 2026.
 
 \bibitem{BS}
 E.~Balkanski and Y.~Singer.
@@ -1598,6 +2002,11 @@ J.~P.~Contreras, C.~Guzm\'an, and D.~Mart\'inez-Rubio.
 \emph{Proceedings of the 38th Conference on Learning Theory}, PMLR 291:1330, 2025.
 Full text: \href{https://arxiv.org/abs/2411.08987}{arXiv:2411.08987v2}.
 
+\bibitem{DG19}
+J.~Diakonikolas and C.~Guzm\'an.
+\href{https://proceedings.mlr.press/v99/diakonikolas19c.html}{Lower bounds for parallel and randomized convex optimization}.
+\emph{Proceedings of the 32nd Conference on Learning Theory}, PMLR 99:1132--1157, 2019.
+
 \bibitem{DG}
 J.~Diakonikolas and C.~Guzm\'an.
 \href{https://jmlr.org/papers/v21/19-771.html}{Lower bounds for parallel and randomized convex optimization}.
@@ -1613,6 +2022,12 @@ J.~C.~Duchi, P.~L.~Bartlett, and M.~J.~Wainwright.
 A.~Garg, R.~Kothari, P.~Netrapalli, and S.~Sherif.
 \href{https://proceedings.neurips.cc/paper_files/paper/2021/file/fa6c94460e902005a0b660266190c8ba-Paper.pdf}{Near-optimal lower bounds for convex optimization for all orders of smoothness}.
 \emph{Advances in Neural Information Processing Systems}, 34:29874--29884, 2021.
+
+\bibitem{GN15}
+C.~Guzm\'an and A.~Nemirovski.
+\href{https://doi.org/10.1016/j.jco.2014.08.003}{On lower complexity bounds for large-scale smooth convex optimization}.
+\emph{Journal of Complexity}, 31(1):1--14, 2015.
+Preprint: \href{https://arxiv.org/abs/1307.5001}{arXiv:1307.5001}.
 
 \bibitem{Jag}
 M.~Jaggi.
@@ -1638,6 +2053,11 @@ A.~Nemirovski.
 Y.~Nesterov.
 \href{https://doi.org/10.1007/s10107-004-0552-5}{Smooth minimization of non-smooth functions}.
 \emph{Mathematical Programming}, 103(1):127--152, 2005.
+
+\bibitem{NSB26}
+Z.~Nie, A.~Shyam, and B.~Bullins.
+\href{https://arxiv.org/abs/2611.21844}{Bias-reduced and parallel heavy-tailed stochastic convex optimization in $\ell_p$ geometries}.
+Preprint, arXiv:2611.21844, 2026.
 
 \bibitem{PWEuc}
 Q.~Peng and P.~Wu.

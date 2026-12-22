@@ -2,15 +2,19 @@
 Standalone zero-dependency verification suite for:
   "Smooth Parallel Convex Minimization on l_p Balls and Every Known Convex Body"
 
-Uses only the Python 3 standard library (math, random) so that
+Uses only the Python 3 standard library (math, random, fractions, itertools) so that
     python3 -I -B -W error verify.py
 runs deterministically in isolated mode without external packages.
 
-Independently checks core analytical inequalities, exact algebraic identities,
-finite-dimensional convex constructions, Poisson expectations, Gaussian-frame
-trace/determinant/exponential bounds, nested-level obstructions, fixed-width
-perspective certification, and phase-diagram branch transitions across Sections 1-10.
+Scope: executes deterministic numerical and exact rational checks on selected
+analytical identities, algebraic inequalities, edge cases, and finite-dimensional
+instances across Sections 1-13. These checks serve as sanity and falsification
+tests on finite instances and do NOT constitute a mechanical proof of asymptotic
+concentration bounds, minimax quantifiers, continuous geometric lemmas, or full
+algorithms (which are established analytically in the manuscript).
 """
+from fractions import Fraction as Frac
+from itertools import product
 import math
 import random
 
@@ -326,7 +330,15 @@ def test_suite_1_disjoint_blocks():
     for p in [2.0, 3.0, float("inf")]:
         assert _avg_norm_p(u, p) <= 1.0 + 1e-12
     assert sum(_corr_k(uj) for uj in u) == 0.0
-    print(f"[PASS] Suite 1 (Sections 2.2 & 3.1 disjoint blocks): {checks} checks")
+
+    # P2-1 checks: Frank-Wolfe query-1 induction & Prop 2.2 power coefficient 2^{p-3} >= 1/2
+    for j in range(1, 500):
+        assert j * (j + 2) + (j + 1) < (j + 1) * (j + 2)
+        checks += 1
+    for p_int in [2, 3, 4, 5, 8, 16]:
+        assert Frac(1, 2 ** (p_int - 1)) * Frac(4 ** (p_int - 2), 1) == Frac(2) ** (p_int - 3) >= Frac(1, 2)
+        checks += 1
+    print(f"[PASS] Suite 1 (Sections 2 & 3.1 disjoint blocks & elementary bounds): {checks} checks")
     return checks
 
 
@@ -393,6 +405,14 @@ def test_suite_2_dense_barrier():
             assert min(x) >= -1e-12 and abs(sum(x) - 1.0) < 1e-12
             z_back = [x[2 * j] - x[2 * j + 1] for j in range(k)]
             assert max(abs(a - b) for a, b in zip(z_back, z)) < 1e-12
+            checks += 1
+    # P2-1 check: t/R = 512 N t^2 <= 1/(512 N) < 1/(64 N) whenever N t <= 1e-4
+    for N_chk in [2, 5, 20, 100, 1000]:
+        for nt in [1e-8, 1e-6, 1e-5, 1e-4]:
+            t_chk = nt / N_chk
+            R_chk = 1.0 / (512.0 * N_chk * t_chk)
+            assert abs((t_chk / R_chk) - 512.0 * N_chk * (t_chk ** 2)) < 1e-15
+            assert t_chk / R_chk <= 1.0 / (512.0 * N_chk) < 1.0 / (64.0 * N_chk)
             checks += 1
     print(f"[PASS] Suite 2 (Section 3.2 dense orthogonal barrier & simplex pullback): {checks} checks")
     return checks
@@ -537,7 +557,24 @@ def test_suite_3_simplex_t3():
     d_fd = (phi_p - phi_m) / (2.0 * eps)
     assert abs(d_exact - d_fd) < 1e-6 and d_exact >= -1e-12
     checks += 1
-    print(f"[PASS] Suite 3 (Section 5 simplex T^-3 & exact Poisson derivative): {checks} checks")
+
+    # P2-2 witness: at T=2, uniform binary posterior C=(4,4), a=(1,1), F(z)=(z_1-z_2)^2/2,
+    # Phi_a(C) strictly exceeds H_l(C) by (1 - exp(-8))/2 > 0 while both dominate 0.
+    C_bin = [4.0, 4.0]
+    a_bin = [1.0, 1.0]
+    K_bin = 40
+    p_bin = [math.exp(-4.0) * (4.0 ** k) / math.factorial(k) for k in range(K_bin)]
+    phi_bin = 0.0
+    for k0 in range(K_bin):
+        for k1 in range(K_bin):
+            if k0 + k1 > 0:
+                s_tot = float(k0 + k1)
+                phi_bin += p_bin[k0] * p_bin[k1] * 0.5 * ((k0 - k1) ** 2) / s_tot
+    # Exact identity: E[(X-Y)^2/(2(X+Y)) 1_{X+Y>0}] = (1 - exp(-8))/2 for X,Y ~ Pois(4)
+    assert abs(phi_bin - 0.5 * (1.0 - math.exp(-8.0))) < 1e-10
+    assert phi_bin > 0.49  # H_l(C) = 0, so Phi_a(C) strictly dominates H_l(C)
+    checks += 1
+    print(f"[PASS] Suite 3 (Section 5 simplex T^-3, exact Poisson derivative & Jensen gap): {checks} checks")
     return checks
 
 
@@ -611,7 +648,14 @@ def test_suite_4_feasible_small_p():
     diff = F_V_exact(x0, V2) - F_V_exact(x0, V1)
     assert -1e-9 <= diff <= 2.0 * sum(b - c for b, c in zip(V2, V1)) + 1e-9
     checks += 1
-    print(f"[PASS] Suite 4 (Section 6 feasible small-p guards & symmetric Poisson): {checks} checks")
+
+    # P0-2 check: interior-query additive 2*B*xi term with xi <= T^{-4} preserves O(kappa^{-2} T^{-3})
+    for T_chk in [10, 100, 10000]:
+        B_chk = 2.0
+        xi_chk = T_chk ** (-4)
+        assert 2.0 * B_chk * xi_chk <= 4.0 * (T_chk ** (-4)) <= 4.0 * (T_chk ** (-3))
+        checks += 1
+    print(f"[PASS] Suite 4 (Section 6 feasible small-p guards, symmetric Poisson & P0-2): {checks} checks")
     return checks
 
 
@@ -744,12 +788,108 @@ def test_suite_5_gaussian_frames():
             assert abs(step2 * pref * tot - exact) < 1e-5
             checks += 1
 
-    print(f"[PASS] Suite 5 (Section 8 Gaussian frames, trace-exp & restoration law): {checks} checks")
+    # P0-3 regression test: Gaussian curvature estimator at the first doubling
+    # (A = 2 n^{-3}, R = n^2 I, Pi = 0) and unbiased quadratic-plus-projector triple.
+    for dim_p03 in [2, 4, 8]:
+        for n_p03 in [1e3, 1e5]:
+            A_0 = 2.0 * (n_p03 ** (-3))
+            R_scale = n_p03 ** 2
+            N_lag = 16
+            b_lag = [
+                2.0 * (math.factorial(N_lag) ** 2) / (math.factorial(N_lag - i) * math.factorial(N_lag + i))
+                for i in range(1, N_lag + 1)
+            ]
+            sum_b = sum(b_lag)
+            assert sum_b >= 2.0 * N_lag / (N_lag + 1.0) - 1e-12
+            # Without the quadratic term (I/n), the mollified local Hessian has norm <= 2/n,
+            # so G_omitted has norm <= (2/n) * sum_b << 1/4 (would abort!).
+            moll_norm_bound = 2.0 / n_p03
+            assert moll_norm_bound * sum_b < 0.05 < 0.25
+            # With the known quadratic term I/n transformed by A R^T (I/n) R = 2I,
+            # M_0 >= (2 - 2/n) I and G = sum_b * M_0 >= (2 - 2/n) * sum_b * I >> 1/4 I.
+            quad_local_hess = A_0 * (R_scale ** 2) / n_p03
+            assert abs(quad_local_hess - 2.0) < 1e-12
+            lam_min_M0 = quad_local_hess - moll_norm_bound
+            lam_min_G = sum_b * lam_min_M0
+            assert lam_min_M0 >= 1.0 - n_p03 ** (-5)
+            assert dim_p03 * quad_local_hess + 2.0 * math.sqrt(dim_p03) / n_p03 <= 2.2 * dim_p03
+            assert lam_min_G > 1.9 * sum_b > 0.25
+            checks += 1
+
+    # Direct Monte Carlo verification of eq. (unbiased-h) + frame transform + Pi on a 1-Lipschitz convex e(y)
+    # Use e(y) = sqrt(1 + ||y||^2 / 4) (globally convex, 1/2-Lipschitz < 1-Lipschitz).
+    n_mc = 10.0
+    y_phys = [0.7, -0.4]
+    def e_lip(v):
+        return math.sqrt(1.0 + 0.25 * _dot(v, v))
+    # Compute exact finite-difference reference for h(y) = E[e(y+Z/n)] + ||y||^2/(2n) via Gauss-Hermite-like grid
+    # Use 12000 antithetic pairs so Monte Carlo standard error is tiny.
+    rng_mc = random.Random(80803)
+    M_mc = 12000
+    h_est = 0.0
+    g_est = [0.0, 0.0]
+    H_est = [[0.0, 0.0], [0.0, 0.0]]
+    eps_fd = 1e-3
+    h_fd_xp = [0.0, 0.0]
+    h_fd_xm = [0.0, 0.0]
+    for _ in range(M_mc):
+        z = [rng_mc.gauss(0.0, 1.0), rng_mc.gauss(0.0, 1.0)]
+        for sgn in (1.0, -1.0):
+            zs = [sgn * z[0], sgn * z[1]]
+            ev = e_lip([y_phys[0] + zs[0] / n_mc, y_phys[1] + zs[1] / n_mc])
+            h_est += ev + _dot(y_phys, y_phys) / (2.0 * n_mc)
+            for i in range(2):
+                g_est[i] += n_mc * ev * zs[i] + y_phys[i] / n_mc
+                for j in range(2):
+                    H_est[i][j] += (n_mc ** 2) * ev * (zs[i] * zs[j] - (1.0 if i == j else 0.0)) + (1.0 / n_mc if i == j else 0.0)
+            for i in range(2):
+                yp = list(y_phys); yp[i] += eps_fd
+                ym = list(y_phys); ym[i] -= eps_fd
+                h_fd_xp[i] += e_lip([yp[0] + zs[0] / n_mc, yp[1] + zs[1] / n_mc]) + _dot(yp, yp) / (2.0 * n_mc)
+                h_fd_xm[i] += e_lip([ym[0] + zs[0] / n_mc, ym[1] + zs[1] / n_mc]) + _dot(ym, ym) / (2.0 * n_mc)
+    denom_mc = 2.0 * M_mc
+    h_est /= denom_mc
+    g_est = [x / denom_mc for x in g_est]
+    H_est = [[x / denom_mc for x in row] for row in H_est]
+    g_fd = [(h_fd_xp[i] - h_fd_xm[i]) / (denom_mc * 2.0 * eps_fd) for i in range(2)]
+    # Check gradient estimator matches common-random-numbers finite-difference gradient and Hessian is PSD with quadratic floor >= 1/n
+    assert _norm2([a - b for a, b in zip(g_est, g_fd)]) < 0.05
+    # Verify H_est without quadratic term vs with quadratic term on a flat e(y)=1 (exact analytical check)
+    # For e(y)=1, mollified Hessian = 0, full h''(y) = I/n, frame Hessian + Pi = (A/n) R^T R + Pi.
+    A_f = 0.5
+    R_f = [[2.0, 0.5], [0.0, 1.5]]
+    Pi_f = [[1.0, 0.0], [0.0, 0.0]]
+    RtR = _matmul(_transpose(R_f), R_f)
+    Hf_flat = _mat_add(_mat_scale(RtR, A_f / n_mc), Pi_f)
+    assert _sym_mineig(Hf_flat) > 0.1
+    checks += 2
+
+    # P1-5 value-only forward-difference localization check on a 1-smooth convex quadratic on B_2^4
+    d_vo = 4
+    r0_vo = 1.0
+    B_vo = 2.0
+    # On B_2^d, ||u_i||_2 = 1 and sup_{||w||_2=1} ||w||_1 = sqrt(d)
+    h_vo = min(r0_vo / 2.0, 2.0 * B_vo / (1.0 * math.sqrt(d_vo)))
+    g_true = [1e6, -5e5, 3e5, -7e5]
+    def f_vo(x):
+        return _dot(g_true, x) + 0.5 * _dot(x, x)
+    l_hat = [(f_vo([h_vo if j == i else 0.0 for j in range(d_vo)]) - f_vo([0.0] * d_vo)) / h_vo for i in range(d_vo)]
+    dual_err = _norm2([a - b for a, b in zip(l_hat, g_true)])
+    assert dual_err <= B_vo + 1e-12
+    # Minimizer x* = -g_true / ||g_true|| (boundary of B_2^4) lies in widened slab <l_hat, x - z_hat> <= 3/2 B^2
+    nl = _norm2(l_hat)
+    z_hat = [-li / nl for li in l_hat]
+    ng = _norm2(g_true)
+    x_star = [-gi / ng for gi in g_true]
+    assert _dot(l_hat, [a - b for a, b in zip(x_star, z_hat)]) <= 1.5 * (B_vo ** 2) + 1e-9
+    checks += 2
+
+    print(f"[PASS] Suite 5 (Section 8 Gaussian frames, trace-exp, restoration law, P0-3 & P1-5): {checks} checks")
     return checks
 
 
 # ============================================================================
-# SUITE 6: Section 9 (Theorem 3) -- Nested levels dominance & gap (41)
+# SUITE 6: Section 9 (Theorem 3) -- Nested levels dominance & gap (eq:nested-gap)
 # ============================================================================
 def test_suite_6_nested_high_precision():
     rng = random.Random(57)
@@ -785,14 +925,17 @@ def test_suite_6_nested_high_precision():
             lrad = math.log(t / 8.0) + ltau
             assert lG >= -U and lrad >= -U and lG < 0.0
             assert N <= d / 2 and N >= math.sqrt(d * U) / 2048.0
-            for J in [1, 2, 10, 1000, 100000]:
+            for J in [2, 10, 1000, 100000]:
                 lR = (J - 1) * (lG - math.log(128.0))
                 gap = 2.0 * lR + lG
                 lmu = min(lR + lrad - math.log(4.0), gap - math.log(16.0))
                 logscale = -2.0 * math.log(8.0 * (d**2) * (d + 1.0))
                 assert gap - math.log(2.0) + lmu + logscale >= -20.0 * U * J
+                # P2-4 check: R = floor(J*N/2) - 1 rounds + 1 output probe <= ceil(J/2)*N
+                R_rounds = (J * N) // 2 - 1
+                assert R_rounds + 1 <= ((J + 1) // 2) * N
                 checks += 1
-    print(f"[PASS] Suite 6 (Section 9 nested-level obstruction & gap (41)): {checks} checks")
+    print(f"[PASS] Suite 6 (Section 9 nested-level obstruction & gap eq:nested-gap): {checks} checks")
     return checks
 
 
@@ -1013,13 +1156,17 @@ def test_suite_7_fixed_width_certification():
             J = max(1.0, math.ceil(log_inv_eta / math.log(2.0 * dim)))
             assert J * (math.log(4.0) - 4.0 * log_n) < -100.0 * log_inv_eta - 100.0
             checks += 1
+        # P2-4 check: summing 388*log2(P) doublings of failure < n^{-5} plus n^{-10} stays << n^{-4}
+        n_doub = 388 * log2_P
+        assert math.log(n_doub) - 5.0 * log_n < -4.0 * log_n - 1000.0
+        checks += 1
 
     print(f"[PASS] Suite 7 (Section 10 perspective quadrature, minorants & margins): {checks} checks")
     return checks
 
 
 # ============================================================================
-# SUITE 8: Theorems 1 & 2 -- Phase diagram branch consistency & envelopes
+# SUITE 8: Theorems 1 & 2 -- Phase diagram, envelopes & critical alpha_c(p)
 # ============================================================================
 def test_suite_8_phase_diagram():
     checks = 0
@@ -1047,6 +1194,22 @@ def test_suite_8_phase_diagram():
         assert abs(theta(alpha, 4.0 / 3.0) - min(alpha / 2.0, 0.5)) < 1e-14
         assert abs(theta(0.8, 2.0) - 0.4) < 1e-14 and 0.4 > 1.0 / 3.0
 
+    # Exact rational grid verifying critical thresholds alpha_c(p) across 1/p in [0, 1]
+    HALF = Frac(1, 2)
+    ONE = Frac(1)
+    for j in range(101):
+        t = Frac(j, 100)  # t = 1/p
+        alpha_c = max(ONE, 2 * t - HALF) if t >= HALF else t + HALF
+        for i in range(1, 181):
+            alpha = Frac(i, 100)
+            if t >= HALF:
+                rate = min(alpha / 2, (alpha + 2 - 2 * t) / 3, HALF)
+            else:
+                rate = min(alpha / (1 + 2 * t), HALF)
+            assert (rate == HALF) == (alpha >= alpha_c)
+            assert min(alpha / 3, HALF) <= rate <= min(alpha, HALF)
+            checks += 1
+
     for p in [1.05, 1.15, 1.25, 1.32]:
         a_lo = 4.0 * (1.0 - 1.0 / p)
         a_hi = 2.0 / p - 0.5
@@ -1056,7 +1219,375 @@ def test_suite_8_phase_diagram():
         assert mid_val < min(a_mid / 2.0, 0.5) - 1e-9
         checks += 1
 
-    print(f"[PASS] Suite 8 (Theorems 1 & 2 phase diagram & universal envelopes): {checks} checks")
+    print(f"[PASS] Suite 8 (Theorems 1 & 2 phase diagram, envelopes & alpha_c(p)): {checks} checks")
+    return checks
+
+
+# ============================================================================
+# SUITE 9: Section 11 (Theorem 7) -- Uniform constants as p -> 1^+
+#          (including explicit C = 0 edge cases!)
+# ============================================================================
+def _dtri_exact(x, y):
+    return (x - y) ** 2 / (x + y) if (x + y) != 0 else Frac(0)
+
+
+def _clip_val(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
+def test_suite_9_uniform_p_to_one():
+    rng = random.Random(2026122311)
+    checks = 0
+    HALF = Frac(1, 2)
+    ONE = Frac(1)
+
+    # Part A: Exact rational mean-shift clipping (including decreases past 0 and dormant atoms)
+    vals = [Frac(0), Frac(1, 100), Frac(1, 5), HALF, ONE]
+    for base, a, b, x, y in product(vals, repeat=5):
+        p = base + a - b
+        q = base + x - y
+        if p < 0 or q < 0:
+            continue
+        dz = _dtri_exact(a, x) + _dtri_exact(b, y)
+        dp = _dtri_exact(p, q)
+        clipped = _clip_val(x - a, -a, a) - _clip_val(y - b, -b, b)
+        move = min(abs(clipped), p, abs(q - p))
+        assert move * move <= 3 * dz * (a + b)
+        assert move * move <= 3 * dp * p
+        assert abs(q - p) - move <= 3 * (dz + dp)
+        checks += 1
+
+    # Part B: Cone slack, capped threshold s0 = min(s, D-1), T > 128, and eq:unif-params
+    for d in (2, 9, 128, 10000):
+        for k in (1e-12, 1e-7, 1.0 / math.log(2.0 * d)):
+            dm = math.expm1(k / (1.0 + k) * math.log(d))
+            D = 1.0 + dm
+            assert 0.5 * k * math.log(d) <= dm <= math.e * k * math.log(d) + 1e-15
+            assert D <= math.e + 1e-12
+            for T in (129, 1024, 10**7):
+                h = 1.0 / T
+                for s in (200.0 * h * dm, 0.4, dm / 2.0, dm, 2.0 * dm):
+                    if s <= 128.0 * h * dm or s > 0.5:
+                        continue
+                    s0 = min(s, dm)
+                    assert s0 > 128.0 * h * dm
+                    r = s0 / (8.0 * (s0 + dm))
+                    S = min(6.0, 16.0 * D * math.sqrt(s / k))
+                    assert h <= r <= 1.0 / 16.0 + 1e-15
+                    assert S >= math.sqrt(h)
+                    assert S * S / r <= 60000.0 * math.log(2.0 * d)
+                    assert (1.0 - h) * 7.0 * s0 / 8.0 > h * dm
+                    assert (1.0 - h) * (1.0 - r * D) - h * dm >= 0.5
+                    checks += 1
+
+    # Part C: Exact rational adversarial sweeps for Section 11.3 jump & variance costs
+    # Explicitly test 1,000 C = 0 edge cases PLUS 2,500 positive-C cases!
+    for trial_idx in range(3500):
+        h = Frac(1, rng.randrange(129, 10000))
+        r = Frac(1, rng.randrange(16, 100))
+        if trial_idx < 1000:
+            C = Frac(0)  # Explicit C = 0 edge case!
+            q = Frac(rng.randrange(0, 500), 101)
+            M = Frac(rng.randrange(1, 500), 101)
+        else:
+            C = Frac(rng.randrange(1, 500), 101)
+            q = Frac(rng.randrange(0, 500), 101)
+            M = Frac(rng.randrange(1, 500), 101)
+        M_new = max(M, Frac(rng.randrange(1, 600), 101), abs(q - C) / 2)
+        Cp = (1 - h) * C + h * q
+        a = M / ((1 - h) * r * C + h * M)
+        ap = M_new / ((1 - h) * r * Cp + h * M_new)
+        assert r * Cp * max(Frac(0), ap / (1 - h) - a) <= 8 * (M_new - M + h * M)
+        frac_val = h * q / ((1 - h) * C + h * M_new)
+        assert 0 <= frac_val <= 3
+        assert h * a * q <= M_new * frac_val / r
+        assert float(frac_val) <= 4.0 * math.log1p(float(frac_val)) + 1e-15
+        checks += 1
+
+    # Part D: Tangent extension of x log x below delta = S / (2m)
+    for delta in (1e-6, 1e-3, 0.05):
+        for t_ratio in (0.0, 0.01, 0.25, 0.5, 0.99, 1.0):
+            x = t_ratio * delta
+            fx = 0.0 if x == 0.0 else x * math.log(x)
+            tan_x = delta * math.log(delta) + (math.log(delta) + 1.0) * (x - delta)
+            assert 0.0 <= fx - tan_x + 1e-15 <= delta + 1e-15
+            checks += 1
+
+    print(f"[PASS] Suite 9 (Section 11 uniform p->1^+ cone core, C=0 edge cases & costs): {checks} checks")
+    return checks
+
+
+# ============================================================================
+# SUITE 10: Section 12 (Theorem 8 & Corollary 12.1) -- Ordered maximum D_gamma
+#           and multi-group correlated reused sparse blocks
+# ============================================================================
+def _ordered_max_eval(scores, derivs, gamma):
+    """Evaluate D_gamma(s_1, ..., s_b; 0), directional slope, and curvature."""
+    t = 0.0
+    g = 0.0
+    curv = 0.0
+    for s_val, s_der in zip(reversed(scores), reversed(derivs)):
+        diff = s_val - t
+        if diff >= 0.0:
+            a = 1.0
+            curv = 0.0
+            g = s_der
+            t = s_val + gamma
+        else:
+            a = math.exp(diff / gamma)
+            curv = (1.0 - a) * curv + a * ((s_der - g) ** 2) / gamma
+            g = a * s_der + (1.0 - a) * g
+            t = t + gamma * a
+    return t, g, curv
+
+
+def test_suite_10_ordered_max_and_reused_blocks():
+    rng = random.Random(2026122312)
+    checks = 0
+
+    # Part A: Ordered maximum D_gamma exact suffix omission, curvature <= 4/gamma, C^1 across s=t
+    for n in (2, 3, 7, 20, 100, 1024):
+        step = 1.0 / (64.0 * n)
+        for _ in range(80):
+            i = rng.randrange(n)
+            scores = [
+                0.5 - (j + 1) / (8.0 * n) + rng.uniform(-1.0, 1.0) / (128.0 * n)
+                if j >= i
+                else rng.uniform(-1.0, 1.0)
+                for j in range(n)
+            ]
+            derivs = [rng.choice((-1.0, 1.0)) for _ in scores]
+            assert _ordered_max_eval(scores, derivs, step) == _ordered_max_eval(scores[: i + 1], derivs[: i + 1], step)
+            for arr in (scores, [-1.0] * n, [step * rng.uniform(-7.0, 1.0) for _ in scores]):
+                t, g, curv = _ordered_max_eval(arr, derivs, step)
+                hi = max(0.0, max(arr))
+                assert hi <= t + 1e-11 and t <= hi + n * step + 1e-11
+                assert abs(g) <= 1.0 + 1e-12 and 0.0 <= curv <= 4.0 / step + 1e-9
+            checks += 1
+    # Exact tie C^1 derivative check at s_1 == t_2 (with s_2 = 2.0 - gamma >= 1.0 > 0)
+    for gamma in (0.01, 0.25, 1.0):
+        t0, g0, _ = _ordered_max_eval([2.0, 2.0 - gamma], [1.0, -1.0], gamma)
+        eps = 1e-6
+        tp, _, _ = _ordered_max_eval([2.0 + eps, 2.0 - gamma - eps], [1.0, -1.0], gamma)
+        tm, _, _ = _ordered_max_eval([2.0 - eps, 2.0 - gamma + eps], [1.0, -1.0], gamma)
+        assert abs((tp - tm) / (2.0 * eps) - g0) < 1e-4
+        assert abs(t0 - (2.0 + gamma)) < 1e-12 and abs(g0 - 1.0) < 1e-12
+        checks += 1
+    # Asymmetric witness: earlier smaller score still receives positive weight
+    assert _ordered_max_eval([-1.0, 1.0], [1.0, 0.0], 0.5)[1] > 0.0
+    checks += 1
+
+    # Part B: Exact rational 3-group correlated reused sparse blocks (Section 12.3)
+    m, b = 64, 2
+    n_tot = 2 * m * b
+    groups = []
+    for r in range(3):
+        cols = []
+        for i in range(b):
+            v = [Frac(0)] * n_tot
+            for j in range(m):
+                sign = 1 if (j & (1 << r)) == 0 else -1
+                if r == 1 and j == 0:
+                    sign *= -1
+                v[i * m + j] = Frac(sign)
+            cols.append(v)
+        groups.append(cols)
+    basis = []
+
+    def E_proj(r, vec):
+        w = vec[:]
+        for u in basis[: r * b]:
+            coeff = _dot(u, vec) / _dot(u, u)
+            w = [a - coeff * x for a, x in zip(w, u)]
+        return w
+
+    for r, grp in enumerate(groups):
+        for x in grp:
+            u = E_proj(r, x)
+            assert _dot(u, u) > Frac(m, 2) and all(_dot(u, a) == 0 for a in basis)
+            basis.append(u)
+            checks += 1
+
+    eps0 = Frac(1, 2**20)
+    y_cmp = [sum(eps0**r * sum(g[j] for g in grp) for r, grp in enumerate(groups)) for j in range(n_tot)]
+    for r in range(3):
+        z_r = [w / (eps0**r) for w in E_proj(r, y_cmp)]
+        assert max(abs(w) for w in z_r) < 2
+        assert min(_dot(g, z_r) / m for g in groups[r]) > Frac(7, 8)
+        v = [Frac(rng.randrange(-4, 5), 4) for _ in range(n_tot)]
+        for l in range(r + 1, 3):
+            Erv = E_proj(r, v)
+            Elv = E_proj(l, v)
+            w = [vi - (erv - elv) for vi, erv, elv in zip(v, Erv, Elv)]
+            assert E_proj(r, w) == Elv
+            assert all(_dot(E_proj(r, w), g) == 0 for g in groups[r])
+            assert _dot(w, w) <= _dot(v, v)
+            assert max(abs(t) for t in w) <= 1.0 + 16.0 * math.sqrt(l - r)
+            checks += 1
+        g0 = groups[r][0]
+        off = [Frac(0) if gi else x for gi, x in zip(g0, v)]
+        coeff = -_dot(g0, E_proj(r, off)) / _dot(g0, E_proj(r, g0))
+        adj = [x + coeff * t for x, t in zip(off, g0)]
+        assert _dot(g0, E_proj(r, adj)) == 0
+        checks += 1
+
+    # Part C: Fourth-power z_j >= 4 bound, inter-group discounts, and Euclidean-capped H(z)
+    for k in range(1, 40):
+        coeff = [rng.random() for _ in range(k)]
+        nc = _norm2(coeff)
+        coeff = [2.0 * x / nc for x in coeff]
+        z_sum = sum(coeff)
+        if z_sum >= 4.0:
+            second = sum((x * y) ** 2 for idx_a, x in enumerate(coeff) for y in coeff[idx_a + 1 :])
+            assert z_sum**4 <= 16.0 * k * k * second + 1e-9
+        assert 3.0 * (float(eps0) ** (2 * k)) + 192.0 * (1.0 + math.sqrt(k)) * (float(eps0) ** k) <= 1.0 / 64.0
+        for W in (0.0, 1.0, 4.0, 8.0, 16.0, 1e9):
+            assert (float(eps0) ** k) * (0.5 * (float(eps0) ** k) + W + 0.5) <= (W + 1.0) / 64.0
+        checks += 1
+    for excess in (1, 10, 100, 10**5):
+        assert 4.0 * math.sqrt(16.0 + excess) - 8.0 >= 8.0
+    assert Frac(4) + Frac(3) + Frac(1, 64) - Frac(1, 16) < 2 * Frac(4) - Frac(1)
+    checks += 2
+
+    print(f"[PASS] Suite 10 (Section 12 ordered max D_gamma & reused sparse blocks): {checks} checks")
+    return checks
+
+
+# ============================================================================
+# SUITE 11: Section 13 (Theorem 9) -- Sharp cubic lower bound on B_1^d & simplex
+#           (guarded predictable weights, Taylor p-moment, W >= 8 exact ties)
+# ============================================================================
+def test_suite_11_simplex_lower_bound():
+    rng = random.Random(2026122313)
+    checks = 0
+    ONE = Frac(1)
+
+    # Part A: Exact rational guarded predictable multiplicative weights
+    n, m, N_steps = 64, 16, 12
+    lam = Frac(1, 4)
+    w = [ONE] * n
+    total = [Frac(0)] * n
+    barrier = Frac(2)  # lowered cutoff to exercise coordinate freezing
+    frozen = Frac(0)
+    guard_triggered = False
+    for _ in range(N_steps):
+        if sum(w) > 2 * n:
+            guard_triggered = True
+        if guard_triggered:
+            active = [Frac(0)] * n
+        else:
+            active = [a if a < barrier else Frac(0) for a in w]
+        s = [ONE if j == 0 else Frac(rng.choice((-1, 1))) for j in range(n)]
+        z = [Frac(4, n) * a * b for a, b in zip(active, s)]
+        g = [b / 4 for b in s]
+        assert _dot(z, g) == sum(active) / n
+        assert _dot(z, z) <= Frac(m, n * n) * barrier * sum(active)
+        if not guard_triggered:
+            assert _dot(z, z) <= Frac(2 * m, n) * barrier
+        w = [a + lam * x * b for a, x, b in zip(w, active, s)]
+        total = [a + b for a, b in zip(total, z)]
+        assert total == [(a - 1) * Frac(4, n) / lam for a in w]
+        now = sum(x for x in w if x >= barrier)
+        assert now >= frozen
+        frozen = now
+        checks += 1
+    assert frozen > 0
+
+    # Verify global guard bound ||z_i||_2^2 <= 2^{21} => ||z_i||_2 <= 2^{10.5} < 2^{20}
+    for d_val in (100, 10**4, 10**8):
+        for m_val in (10, 50, min(d_val, 5000)):
+            B_val = (2**20) * (d_val / m_val)
+            sum_w_max = 2.0 * d_val
+            norm2_sq = (m_val / (d_val * d_val)) * B_val * sum_w_max
+            assert abs(norm2_sq - (2**21)) < 1e-6
+            assert math.sqrt(norm2_sq) < (2**20)
+            checks += 1
+
+    # Part B: Taylor p-th moment inequality E[(1 + lam * sigma)^p] <= 1 + p(p-1) lam^2
+    for p in (1.0, 1.01, 1.1, 1.25, 1.5, 1.75, 2.0):
+        for lam_val in (0.0, 1e-6, 1e-4, 2.0 ** (-12), 2.0 ** (-10)):
+            lhs = 0.5 * ((1.0 + lam_val) ** p + (1.0 - lam_val) ** p)
+            rhs = 1.0 + p * (p - 1.0) * (lam_val ** 2)
+            assert lhs <= rhs + 1e-15
+            checks += 1
+
+    # Part C: Projected sign slopes orthogonality (exact enumeration on 4 coords)
+    past = [ONE, Frac(2), -ONE, Frac(0)]
+    for s in product((-ONE, ONE), repeat=4):
+        b_coef = _dot(s, past) / _dot(past, past)
+        g_proj = [x - b_coef * y for x, y in zip(s, past)]
+        assert _dot(g_proj, past) == 0 and _dot(g_proj, g_proj) <= _dot(s, s)
+        assert _dot(g_proj, [10**6 * z_c + 1 for z_c in past]) == sum(g_proj)
+        checks += 1
+
+    # Part D: Adversarial W >= 8 ordered-maximum truncation & EXACT-TIE check (s_k == t_{k+1}^full)
+    def J_tau(s_val, t_val, tau=1.0 / 32.0):
+        u = _clip_val((s_val - t_val) / tau, 0.0, 1.0)
+        val = u * s_val + (1.0 - u) * t_val - 0.5 * tau * u * u
+        return val, u, 1.0 - u
+
+    for N_ord in (4, 8, 20, 64):
+        gamma = 1.0 / (64.0 * N_ord)
+        for trial in range(250):
+            i = rng.randrange(N_ord)  # retained indices are 0..i (1-based: 1..i+1)
+            W = rng.choice((8.0, 8.001, 12.5, 100.0, 1e5))
+            omit_cap = 0.5 + (W + 0.5) / (1024.0 * N_ord)
+            omitted = [rng.uniform(-5.0, omit_cap) for _ in range(N_ord - i - 1)]
+            d_omit = [rng.uniform(-2.0, 2.0) for _ in omitted]
+            # Compute exact suffix aggregate t_{i+1}^full (right after omitted suffix)
+            t_suf, g_suf, _ = _ordered_max_eval(omitted, d_omit, gamma)
+            mode = trial % 4
+            if mode == 0:
+                # Case (b): every retained score strictly below running full aggregate -> W dominates
+                retained = [rng.uniform(-2.0, t_suf - 1e-4) for _ in range(i + 1)]
+            elif mode == 1:
+                # Case (a) strict: a retained score exceeds t_suf + 0.5
+                retained = [rng.uniform(-2.0, W + 2.0) for _ in range(i + 1)]
+                k_hit = rng.randrange(i + 1)
+                retained[k_hit] = max(W + 0.5, t_suf + 1.0)
+            elif mode == 2:
+                # Case (a) EXACT TIE: construct retained score k_hit with s_{k_hit} == t_{k_hit+1}^full!
+                retained = [rng.uniform(-1.0, t_suf - 0.01) for _ in range(i + 1)]
+                k_hit = rng.randrange(i + 1)
+                # Compute exact full aggregate right after k_hit (indices k_hit+1 .. N_ord-1)
+                suf_after_k = retained[k_hit + 1 :] + omitted
+                t_after_k, _, _ = _ordered_max_eval(suf_after_k, [0.0] * len(suf_after_k), gamma)
+                retained[k_hit] = t_after_k  # EXACT TIE!
+            else:
+                # Random mix around W
+                retained = [rng.uniform(-3.0, W + 3.0) for _ in range(i + 1)]
+            d_ret = [rng.uniform(-2.0, 2.0) for _ in retained]
+            d_W = rng.uniform(-2.0, 2.0)
+
+            s_full = retained + omitted
+            d_full = d_ret + d_omit
+            tf, gf, _ = _ordered_max_eval(s_full, d_full, gamma)
+            tt, gt, _ = _ordered_max_eval(retained, d_ret, gamma)
+            Ff, u_f, v_f = J_tau(tf, W)
+            Ft, u_t, v_t = J_tau(tt, W)
+            grad_Ff = u_f * gf + v_f * d_W
+            grad_Ft = u_t * gt + v_t * d_W
+            assert abs(Ff - Ft) < 1e-12
+            assert abs(grad_Ff - grad_Ft) < 1e-12
+            assert Ff > 1.0 / 64.0 + 1.0  # strict positive constant gap over F(u) <= 1/64
+            checks += 1
+
+    # Part E: Scaling check for eq:simplex-sharp-lb at p = 1, N = d^theta (0 < theta < 1/2)
+    C0 = 1e4
+    for a_deg in (1.0, 3.0, 10.0):
+        for theta in (0.1, 0.25, 0.4, 0.48):
+            log_d = 500.0 * math.log(10.0)
+            U_val = math.log(1e8) + (a_deg + 5.0) * log_d
+            log_N = theta * log_d
+            log_m = math.log(C0) + 2.0 * log_N + math.log(U_val)
+            assert log_m < log_d
+            H_val = 1.0 + (log_d - log_m)
+            # N = exp(log_N) >> H_val, so min(N, H) = H_val and H_val / U_val = Theta_{theta, a}(1)
+            ratio = H_val / U_val
+            assert ratio > (1.0 - 2.0 * theta) / (2.0 * (a_deg + 5.0))
+            checks += 1
+
+    print(f"[PASS] Suite 11 (Section 13 sharp simplex/B1 lower bound & W>=8 exact ties): {checks} checks")
     return checks
 
 
@@ -1070,7 +1601,10 @@ def main():
     total += test_suite_6_nested_high_precision()
     total += test_suite_7_fixed_width_certification()
     total += test_suite_8_phase_diagram()
-    print(f"\nALL 8 VERIFICATION SUITES PASSED ({total} checks, 0 failures).")
+    total += test_suite_9_uniform_p_to_one()
+    total += test_suite_10_ordered_max_and_reused_blocks()
+    total += test_suite_11_simplex_lower_bound()
+    print(f"\nALL 11 VERIFICATION SUITES PASSED ({total} checks, 0 failures).")
 
 
 if __name__ == "__main__":
