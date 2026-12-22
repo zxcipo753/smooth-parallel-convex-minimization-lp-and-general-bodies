@@ -206,7 +206,7 @@ def _corr_k_prime(z):
 
 
 def _solve_M_lq(s, lam, q):
-    """Exact KKT solver for M_{lam,q}(s) = max_{w in Delta_<=} (w.s - (lam/2)||w||_q^2)."""
+    """Numerical KKT solver (80-step bisection) for M_{lam,q}(s) = max_{w in Delta_<=} (w.s - (lam/2)||w||_q^2)."""
     r = q / (q - 1.0)
 
     def w_of_mu(mu):
@@ -488,7 +488,7 @@ def test_suite_3_simplex_t3():
                     checks += 1
                 assert total_var_cost <= (6.0 * math.log(2.0 * T) + 2.0) * sum(M) + 1e-6
 
-    # Exact 3D Poisson summation check of dPhi_a(C)/da_i on a non-quadratic smooth convex F
+    # Truncated 3D Poisson summation & finite-difference check of dPhi_a(C)/da_i on a non-quadratic smooth convex F
     o = [1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0]
 
     def raw_f(u):
@@ -574,7 +574,7 @@ def test_suite_3_simplex_t3():
     assert abs(phi_bin - 0.5 * (1.0 - math.exp(-8.0))) < 1e-10
     assert phi_bin > 0.49  # H_l(C) = 0, so Phi_a(C) strictly dominates H_l(C)
     checks += 1
-    print(f"[PASS] Suite 3 (Section 5 simplex T^-3, exact Poisson derivative & Jensen gap): {checks} checks")
+    print(f"[PASS] Suite 3 (Section 5 simplex T^-3, truncated Poisson derivative & Jensen gap): {checks} checks")
     return checks
 
 
@@ -649,13 +649,33 @@ def test_suite_4_feasible_small_p():
     assert -1e-9 <= diff <= 2.0 * sum(b - c for b, c in zip(V2, V1)) + 1e-9
     checks += 1
 
-    # P0-2 check: interior-query additive 2*B*xi term with xi <= T^{-4} preserves O(kappa^{-2} T^{-3})
-    for T_chk in [10, 100, 10000]:
-        B_chk = 2.0
+    # Perturbed accelerated recurrence of Prop. 2.2 (boundary centers, alternating gradient errors, huge affine slopes)
+    for T_chk, c_chk, l_chk, curv_chk, d_sgn in product(
+        [1, 2, 5, 11, 39],
+        [-1.0, 0.0, 1.0],
+        [-1e6, -1.0, -0.1, 0.0, 0.1, 1.0, 1e6],
+        [0.0, 0.125, 1.0],
+        [-1.0, 1.0],
+    ):
+        if curv_chk > 0.0:
+            opt = max(-1.0, min(1.0, -l_chk / curv_chk))
+        else:
+            opt = -1.0 if l_chk > 0.0 else (1.0 if l_chk < 0.0 else 0.0)
         xi_chk = T_chk ** (-4)
-        assert 2.0 * B_chk * xi_chk <= 4.0 * (T_chk ** (-4)) <= 4.0 * (T_chk ** (-3))
+        v_it = x_it = c_chk
+        agg = 0.0
+        for j_it in range(1, T_chk + 1):
+            a_it = (2 * j_it - 1) / 4.0
+            A_it = (j_it * j_it) / 4.0
+            y_it = x_it + (a_it / A_it) * (v_it - x_it)
+            g_it = curv_chk * y_it + l_chk + d_sgn * ((-1.0) ** j_it) * xi_chk
+            agg += a_it * g_it
+            v_it = max(-1.0, min(1.0, c_chk - agg))
+            x_it += (a_it / A_it) * (v_it - x_it)
+        loss = (x_it - opt) * (l_chk + 0.5 * curv_chk * (x_it + opt))
+        assert loss <= 2.0 * ((opt - c_chk) ** 2) / (T_chk ** 2) + 4.0 * xi_chk + 1e-10
         checks += 1
-    print(f"[PASS] Suite 4 (Section 6 feasible small-p guards, symmetric Poisson & P0-2): {checks} checks")
+    print(f"[PASS] Suite 4 (Section 6 feasible small-p guards, symmetric Poisson & perturbed Prop. 2.2): {checks} checks")
     return checks
 
 
@@ -816,19 +836,76 @@ def test_suite_5_gaussian_frames():
             assert lam_min_G > 1.9 * sum_b > 0.25
             checks += 1
 
-    # Direct Monte Carlo verification of eq. (unbiased-h) + frame transform + Pi on a 1-Lipschitz convex e(y)
-    # Use e(y) = sqrt(1 + ||y||^2 / 4) (globally convex, 1/2-Lipschitz < 1-Lipschitz).
+    # Deterministic quadrature verification of eq. (unbiased-h) + frame transform + Pi on a non-axis ridge
+    # e(y) = |a . y| (unit vector a = (0.6, 0.8)), non-orthogonal R, non-diagonal projector Pi:
+    # checks value, gradient, AND nonflat Hessian simultaneously against exact closed-form erf/exp formulas.
+    a_r = [0.6, 0.8]
+    R_r = [[2.0, -0.75], [0.25, 1.5]]
+    Rt_r = _transpose(R_r)
+    Pi_r = [[0.5, -0.5], [-0.5, 0.5]]
+    A_r = 1.375
+    aa_outer = _outer(a_r, a_r)
+    inv_sqrt2pi = 1.0 / math.sqrt(2.0 * math.pi)
+    sqrt_2_over_pi = math.sqrt(2.0 / math.pi)
+    inv_sqrt2 = 1.0 / math.sqrt(2.0)
+    gl_r = 2.0 * math.sqrt(6.0 / 5.0)
+    gl_x1 = math.sqrt((3.0 - gl_r) / 7.0)
+    gl_x2 = math.sqrt((3.0 + gl_r) / 7.0)
+    gl_w1 = (18.0 + math.sqrt(30.0)) / 36.0
+    gl_w2 = (18.0 - math.sqrt(30.0)) / 36.0
+    gl_pts = ((-gl_x2, gl_w2), (-gl_x1, gl_w1), (gl_x1, gl_w1), (gl_x2, gl_w2))
+    for n_q in (2.0, 8.0, 32.0):
+        for t_q in (-3.0, -0.75, 0.0, 0.4, 2.0):
+            y_q = [t_q * a_r[0] / n_q + 0.4, t_q * a_r[1] / n_q - 0.3]
+            # Exact projection a . y_q = t_q / n_q (since a . (0.4, -0.3) = 0)
+            # Split z in [-14, 14] at kink z = -t_q into two smooth subintervals; 80 x 4-pt Gauss-Legendre panels each.
+            val_q = 0.0
+            grad_q = [0.0, 0.0]
+            hess_q = [[0.0, 0.0], [0.0, 0.0]]
+            for lo_z, hi_z in ((-14.0, -t_q), (-t_q, 14.0)):
+                n_pan = 80
+                dz = (hi_z - lo_z) / n_pan
+                half_dz = 0.5 * dz
+                for k_p in range(n_pan):
+                    mid_z = lo_z + (k_p + 0.5) * dz
+                    for gx, gw in gl_pts:
+                        z_p = mid_z + half_dz * gx
+                        wt = half_dz * gw * inv_sqrt2pi * math.exp(-0.5 * z_p * z_p)
+                        fz = abs(t_q + z_p) / n_q
+                        val_q += wt * (fz + _dot(y_q, y_q) / (2.0 * n_q))
+                        for ii in range(2):
+                            grad_q[ii] += wt * (n_q * fz * z_p * a_r[ii] + y_q[ii] / n_q)
+                            for jj in range(2):
+                                hess_q[ii][jj] += wt * (
+                                    (n_q * n_q) * fz * (z_p * z_p - 1.0) * aa_outer[ii][jj]
+                                    + (1.0 / n_q if ii == jj else 0.0)
+                                )
+            F_val_q = A_r * val_q
+            F_grad_q = _matvec(Rt_r, [A_r * g_i for g_i in grad_q])
+            F_hess_q = _mat_add(_mat_scale(_matmul(_matmul(Rt_r, hess_q), R_r), A_r), Pi_r)
+            k_ref = sqrt_2_over_pi * math.exp(-0.5 * t_q * t_q)
+            erf_ref = math.erf(t_q * inv_sqrt2)
+            ref_val = A_r * ((k_ref + t_q * erf_ref) / n_q + _dot(y_q, y_q) / (2.0 * n_q))
+            ref_grad = _matvec(Rt_r, [A_r * (a_r[ii] * erf_ref + y_q[ii] / n_q) for ii in range(2)])
+            ref_hess_phys = [
+                [n_q * k_ref * aa_outer[ii][jj] + (1.0 / n_q if ii == jj else 0.0) for jj in range(2)]
+                for ii in range(2)
+            ]
+            ref_hess = _mat_add(_mat_scale(_matmul(_matmul(Rt_r, ref_hess_phys), R_r), A_r), Pi_r)
+            assert abs(F_val_q - ref_val) < 1e-10
+            assert _norm2([a - b for a, b in zip(F_grad_q, ref_grad)]) < 1e-10
+            max_h_err = max(abs(F_hess_q[ii][jj] - ref_hess[ii][jj]) for ii in range(2) for jj in range(2))
+            assert max_h_err < 1e-10
+            checks += 1
+
+    # Antithetic Monte Carlo gradient check of eq. (unbiased-h) on smooth convex e(y) = sqrt(1 + ||y||^2 / 4)
     n_mc = 10.0
     y_phys = [0.7, -0.4]
     def e_lip(v):
         return math.sqrt(1.0 + 0.25 * _dot(v, v))
-    # Compute exact finite-difference reference for h(y) = E[e(y+Z/n)] + ||y||^2/(2n) via Gauss-Hermite-like grid
-    # Use 12000 antithetic pairs so Monte Carlo standard error is tiny.
     rng_mc = random.Random(80803)
     M_mc = 12000
-    h_est = 0.0
     g_est = [0.0, 0.0]
-    H_est = [[0.0, 0.0], [0.0, 0.0]]
     eps_fd = 1e-3
     h_fd_xp = [0.0, 0.0]
     h_fd_xm = [0.0, 0.0]
@@ -837,25 +914,17 @@ def test_suite_5_gaussian_frames():
         for sgn in (1.0, -1.0):
             zs = [sgn * z[0], sgn * z[1]]
             ev = e_lip([y_phys[0] + zs[0] / n_mc, y_phys[1] + zs[1] / n_mc])
-            h_est += ev + _dot(y_phys, y_phys) / (2.0 * n_mc)
             for i in range(2):
                 g_est[i] += n_mc * ev * zs[i] + y_phys[i] / n_mc
-                for j in range(2):
-                    H_est[i][j] += (n_mc ** 2) * ev * (zs[i] * zs[j] - (1.0 if i == j else 0.0)) + (1.0 / n_mc if i == j else 0.0)
-            for i in range(2):
                 yp = list(y_phys); yp[i] += eps_fd
                 ym = list(y_phys); ym[i] -= eps_fd
                 h_fd_xp[i] += e_lip([yp[0] + zs[0] / n_mc, yp[1] + zs[1] / n_mc]) + _dot(yp, yp) / (2.0 * n_mc)
                 h_fd_xm[i] += e_lip([ym[0] + zs[0] / n_mc, ym[1] + zs[1] / n_mc]) + _dot(ym, ym) / (2.0 * n_mc)
     denom_mc = 2.0 * M_mc
-    h_est /= denom_mc
     g_est = [x / denom_mc for x in g_est]
-    H_est = [[x / denom_mc for x in row] for row in H_est]
     g_fd = [(h_fd_xp[i] - h_fd_xm[i]) / (denom_mc * 2.0 * eps_fd) for i in range(2)]
-    # Check gradient estimator matches common-random-numbers finite-difference gradient and Hessian is PSD with quadratic floor >= 1/n
     assert _norm2([a - b for a, b in zip(g_est, g_fd)]) < 0.05
-    # Verify H_est without quadratic term vs with quadratic term on a flat e(y)=1 (exact analytical check)
-    # For e(y)=1, mollified Hessian = 0, full h''(y) = I/n, frame Hessian + Pi = (A/n) R^T R + Pi.
+    # Flat-case analytical check: for e(y)=1, mollified Hessian = 0 and frame Hessian + Pi = (A/n) R^T R + Pi.
     A_f = 0.5
     R_f = [[2.0, 0.5], [0.0, 1.5]]
     Pi_f = [[1.0, 0.0], [0.0, 0.0]]
@@ -1297,10 +1366,11 @@ def test_suite_9_uniform_p_to_one():
         Cp = (1 - h) * C + h * q
         a = M / ((1 - h) * r * C + h * M)
         ap = M_new / ((1 - h) * r * Cp + h * M_new)
-        assert r * Cp * max(Frac(0), ap / (1 - h) - a) <= 8 * (M_new - M + h * M)
+        assert r * Cp * max(Frac(0), ap / (1 - h) - a) <= 3 * (M_new - M + h * M)
         frac_val = h * q / ((1 - h) * C + h * M_new)
         assert 0 <= frac_val <= 3
         assert h * a * q <= M_new * frac_val / r
+        assert (1 + frac_val) * (1 - h) * (C + h * M_new) <= Cp + h * M_new
         assert float(frac_val) <= 4.0 * math.log1p(float(frac_val)) + 1e-15
         checks += 1
 
@@ -1313,7 +1383,69 @@ def test_suite_9_uniform_p_to_one():
             assert 0.0 <= fx - tan_x + 1e-15 <= delta + 1e-15
             checks += 1
 
-    print(f"[PASS] Suite 9 (Section 11 uniform p->1^+ cone core, C=0 edge cases & costs): {checks} checks")
+    # Part E (P1.1 regression): Poisson mean-shift identity G(q) - G(w) under incoming rate convention h * mu,
+    # verifying exact leading linear term h * g_bar . sum((q_i - w_i) v_i^+) and affine cancellation in 2nd diffs.
+    for h_lin in (Frac(1, 256), Frac(1, 1024)):
+        L_huge = 10**12
+        a_lin = Frac(1, 2**17)
+        base_mean = Frac(1, 64)
+        for w_lin, q_lin in ((Frac(0), Frac(1, 256)), (Frac(1, 128), Frac(3, 256)), (Frac(1, 10), Frac(0))):
+            # For H_l(t, y) = L * y_1 on atom v_1^+ = (1, e_1), G(mu) = L * a * ((base_mean + h * mu) / a)
+            def G_lin(mu):
+                rate = (base_mean + h_lin * mu) / a_lin
+                return L_huge * a_lin * rate
+            inc = G_lin(q_lin) - G_lin(w_lin)
+            assert inc == (q_lin - w_lin) * h_lin * L_huge
+            assert inc != (q_lin - w_lin) * L_huge
+            checks += 1
+
+    # Curved perspective H_l(t, y) = t * F(y/t) + L * y_1 with huge affine slope L = 1e9 (2D truncated Poisson sum)
+    L_aff = 1e9
+    h_curv = 1.0 / 256.0
+    a_c = (0.01, 0.015)
+    base_c = (0.05, 0.04)  # (1-h) r C
+    B_tr_t, B_tr_y = 0.85, 0.02
+
+    def eval_G_and_gbar(mu_vec):
+        lam_c = [(base_c[i] + h_curv * mu_vec[i]) / a_c[i] for i in range(2)]
+        K_c = 36
+        ps_c = [[math.exp(-l_i) * (l_i ** k) / math.factorial(k) for k in range(K_c)] for l_i in lam_c]
+        G_val = 0.0
+        g_t_bar = 0.0
+        g_y_bar = 0.0
+        for k0 in range(K_c):
+            p0 = ps_c[0][k0]
+            if p0 < 1e-16:
+                continue
+            for k1 in range(K_c):
+                pr = p0 * ps_c[1][k1]
+                if pr < 1e-16:
+                    continue
+                t_val = B_tr_t + k0 * a_c[0] + k1 * a_c[1]
+                y_val = B_tr_y + k0 * a_c[0] - k1 * a_c[1]  # v_0 = +1, v_1 = -1
+                u_val = y_val / t_val
+                # Smooth residual F(u) = 0.5 * u^2 => H(t, y) = y^2 / (2t), H_l = y^2/(2t) + L * y
+                H_nl = 0.5 * (y_val * y_val) / t_val
+                G_val += pr * (H_nl + L_aff * y_val)
+                # grad H_l = (-0.5 u^2, u + L)
+                g_t_bar += pr * (-0.5 * u_val * u_val)
+                g_y_bar += pr * (u_val + L_aff)
+        return G_val, (g_t_bar, g_y_bar)
+
+    w_c = (0.2, 0.3)
+    q_c = (0.35, 0.1)
+    Gw, (gt_w, gy_w) = eval_G_and_gbar(w_c)
+    Gq, _ = eval_G_and_gbar(q_c)
+    # v_0^+ = (1, +1), v_1^+ = (1, -1)
+    dq0, dq1 = q_c[0] - w_c[0], q_c[1] - w_c[1]
+    lin_term = h_curv * (gt_w * (dq0 + dq1) + gy_w * (dq0 - dq1))
+    rem = abs((Gq - Gw) - lin_term)
+    bound_scale = h_curv * (a_c[0] * abs(dq0) + a_c[1] * abs(dq1)) + (h_curv ** 2) * ((abs(dq0) + abs(dq1)) ** 2)
+    # Remainder must be O(bound_scale) completely independent of L_aff = 1e9!
+    assert rem <= 5.0 * bound_scale + 1e-6
+    checks += 1
+
+    print(f"[PASS] Suite 9 (Section 11 uniform p->1^+ cone core, P1.1 affine shift, P2.5 & C=0): {checks} checks")
     return checks
 
 
@@ -1449,7 +1581,30 @@ def test_suite_10_ordered_max_and_reused_blocks():
     assert Frac(4) + Frac(3) + Frac(1, 64) - Frac(1, 16) < 2 * Frac(4) - Frac(1)
     checks += 2
 
-    print(f"[PASS] Suite 10 (Section 12 ordered max D_gamma & reused sparse blocks): {checks} checks")
+    # Part D (P1.2 regression): Dense & sparse two-branch comparison for eq. (multigroup-dom)
+    # 1. Exact rational witness refuting old single-branch W < 8 inequality at b = 8, R = 9/2, W = 4:
+    b_w = 8
+    R_w = Frac(9, 2)
+    W_w = R_w - Frac(1, 2)
+    old_score_lb = Frac(3, 8) - Frac(1, 64 * b_w) - Frac(1, 16) - Frac(1, 64)
+    assert W_w == 4
+    assert old_score_lb == Frac(151, 512) < (W_w + 1) / 8
+    assert W_w - Frac(1, 16) == Frac(63, 16) >= (W_w + 1) / 8
+    checks += 1
+    # 2. Exact rational sweep over 8,193 points W in [0, 8] for repaired two-branch bound:
+    for j_w in range(8193):
+        W_q = Frac(j_w, 1024)
+        assert max(Frac(9, 32), W_q - Frac(1, 16)) >= (W_q + 1) / 8
+        checks += 1
+    for b_q in (1, 2, 8, 64, 1024):
+        assert Frac(19, 64) - Frac(1, 64 * b_q) >= Frac(9, 32)
+        # 3. Sparse three-branch verification (W >= 1; W < 1 & H >= 4; W < 1 & H < 4):
+        sparse_score_lb = Frac(3, 8) - Frac(1, 128 * b_q) - Frac(1, 16) - Frac(2, 64)
+        assert sparse_score_lb > Frac(1, 4)  # >= (W + 1) / 8 for all W < 1
+        assert Frac(2 * 4 - 1) - Frac(1, 64) > Frac(6)  # > (W + 1) / 8 for W < 1, H >= 4
+        checks += 1
+
+    print(f"[PASS] Suite 10 (Section 12 ordered max D_gamma, P1.2 two-branch & reused sparse blocks): {checks} checks")
     return checks
 
 
@@ -1493,12 +1648,44 @@ def test_suite_11_simplex_lower_bound():
         checks += 1
     assert frozen > 0
 
-    # Verify global guard bound ||z_i||_2^2 <= 2^{21} => ||z_i||_2 <= 2^{10.5} < 2^{20}
+    # Part A2 (P2.7 regression): Global-freeze witness (N = 1024, lam = 1/1024, all +1 signs)
+    # Verifies average weight first exceeds 2 at index 712 (below individual cap B), where the old
+    # intermediate bound 2^20 * w > 2^21 fails, whereas active weights satisfy sum(active) <= 2d and z_i = 0.
+    w_glob = ONE
+    freeze_idx = None
+    for idx_g in range(1, 1025):
+        if w_glob > 2:
+            freeze_idx = idx_g
+            break
+        w_glob *= Frac(1025, 1024)
+    assert freeze_idx == 712 and 2 < w_glob < 2**20
+    active_g = Frac(0) if w_glob > 2 else w_glob
+    assert (2**20) * w_glob > 2**21 and active_g == 0
+    assert (2**20) * active_g <= 2**21
+    checks += 1
+
+    # Full n=64 guarded process where the global freeze ACTUALLY triggers mid-run:
+    w_tr = [ONE] * n
+    barrier_hi = Frac(100)  # high individual cap so global average > 2 triggers first
+    glob_frozen = False
+    for _ in range(12):
+        if sum(w_tr) > 2 * n:
+            glob_frozen = True
+        active_tr = [Frac(0)] * n if glob_frozen else [a if a < barrier_hi else Frac(0) for a in w_tr]
+        s_tr = [ONE] * n  # all +1 to guarantee global freeze
+        z_tr = [Frac(4, n) * a * b for a, b in zip(active_tr, s_tr)]
+        assert sum(active_tr) <= 2 * n
+        assert _dot(z_tr, z_tr) <= Frac(m, n * n) * barrier_hi * sum(active_tr) <= Frac(2 * m, n) * barrier_hi
+        w_tr = [a + lam * x * b for a, x, b in zip(w_tr, active_tr, s_tr)]
+        checks += 1
+    assert glob_frozen and sum(w_tr) > 2 * n
+
+    # Verify global guard bound ||z_i||_2^2 <= (m/d^2)*B*sum(active) <= 2^{21} => ||z_i||_2 <= 2^{10.5} < 2^{20}
     for d_val in (100, 10**4, 10**8):
         for m_val in (10, 50, min(d_val, 5000)):
             B_val = (2**20) * (d_val / m_val)
-            sum_w_max = 2.0 * d_val
-            norm2_sq = (m_val / (d_val * d_val)) * B_val * sum_w_max
+            sum_active_max = 2.0 * d_val
+            norm2_sq = (m_val / (d_val * d_val)) * B_val * sum_active_max
             assert abs(norm2_sq - (2**21)) < 1e-6
             assert math.sqrt(norm2_sq) < (2**20)
             checks += 1
@@ -1520,7 +1707,27 @@ def test_suite_11_simplex_lower_bound():
         assert _dot(g_proj, [10**6 * z_c + 1 for z_c in past]) == sum(g_proj)
         checks += 1
 
-    # Part D: Adversarial W >= 8 ordered-maximum truncation & EXACT-TIE check (s_k == t_{k+1}^full)
+    # Part D: Adversarial W >= 8 ordered-maximum truncation & UNMASKED EXACT-TIE full-gradient check
+    def _ordered_max_full_grad(scores, gamma):
+        """Return (t, grad_vec) of D_gamma(scores; 0) w.r.t. every score coordinate."""
+        t = 0.0
+        grad = [0.0] * len(scores)
+        for idx_s in range(len(scores) - 1, -1, -1):
+            s_val = scores[idx_s]
+            diff = s_val - t
+            if diff >= 0.0:
+                grad = [0.0] * len(scores)
+                grad[idx_s] = 1.0
+                t = s_val + gamma
+            else:
+                a = math.exp(diff / gamma)
+                one_m = 1.0 - a
+                for j_g in range(idx_s + 1, len(scores)):
+                    grad[j_g] *= one_m
+                grad[idx_s] = a
+                t = t + gamma * a
+        return t, grad
+
     def J_tau(s_val, t_val, tau=1.0 / 32.0):
         u = _clip_val((s_val - t_val) / tau, 0.0, 1.0)
         val = u * s_val + (1.0 - u) * t_val - 0.5 * tau * u * u
@@ -1563,6 +1770,14 @@ def test_suite_11_simplex_lower_bound():
             d_full = d_ret + d_omit
             tf, gf, _ = _ordered_max_eval(s_full, d_full, gamma)
             tt, gt, _ = _ordered_max_eval(retained, d_ret, gamma)
+            # In Case (a) (modes 1 and 2), verify full coordinate gradient directly BEFORE outer J_tau
+            # so W cannot mask an erroneous reset derivative!
+            if mode in (1, 2):
+                tf_g, grad_full = _ordered_max_full_grad(s_full, gamma)
+                tt_g, grad_trunc = _ordered_max_full_grad(retained, gamma)
+                assert abs(tf_g - tt_g) < 1e-12
+                assert max(abs(a - b) for a, b in zip(grad_full[: i + 1], grad_trunc)) < 1e-12
+                assert all(x == 0.0 for x in grad_full[i + 1 :])
             Ff, u_f, v_f = J_tau(tf, W)
             Ft, u_t, v_t = J_tau(tt, W)
             grad_Ff = u_f * gf + v_f * d_W
@@ -1587,7 +1802,7 @@ def test_suite_11_simplex_lower_bound():
             assert ratio > (1.0 - 2.0 * theta) / (2.0 * (a_deg + 5.0))
             checks += 1
 
-    print(f"[PASS] Suite 11 (Section 13 sharp simplex/B1 lower bound & W>=8 exact ties): {checks} checks")
+    print(f"[PASS] Suite 11 (Section 13 sharp simplex/B1 LB, P2.7 global freeze & unmasked ties): {checks} checks")
     return checks
 
 
