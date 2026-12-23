@@ -1,42 +1,39 @@
 # Smooth Parallel Convex Minimization on ℓₚ Balls and Every Known Convex Body
 
-**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`) and Peiwei Wu
+[Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-## Overview
+The [manuscript](main.tex) studies how many adaptive rounds of simultaneous queries are needed to minimize a convex function with an $L$-Lipschitz gradient on a known compact convex body of affine dimension $d$. Width $Q$ counts points queried per round. Local computation and operations on the known body are unrestricted. The objective is fixed before the private seed is drawn. We consider expected error and success probability at least $2/3$.
 
-This repository contains the manuscript (`main.tex`, `main.pdf`) and standalone Python 3 verification suite (`verify.py`) for *Smooth Parallel Convex Minimization on $\ell_p$ Balls and Every Known Convex Body*.
+## Main results
 
-### Main Results
+At $\eta=\varepsilon/L=d^{-\alpha}$ for fixed $\alpha>0$ and sufficiently large fixed polynomial width, the depth is $d^{\theta+o(1)}$. Upper bounds use exact relative-interior gradients. Lower bounds allow joint values and gradients throughout the affine hull on globally smooth objectives.
 
-Let $K \subset \mathbb{R}^d$ be a known compact convex body of affine dimension $d$, and consider minimizing a continuous convex function $f: K \to \mathbb{R}$ with $L$-Lipschitz gradient in the parallel exact relative-interior gradient oracle model at dimensionless accuracy $\eta = \varepsilon/L$.
+| Geometry | Depth exponent $\theta$ |
+| --- | --- |
+| Unit $\ell_p$ ball, fixed $1\le p\le2$ | $\min\{\alpha/2,(\alpha+2-2/p)/3,1/2\}$ |
+| Unit $\ell_p$ ball, fixed $2\le p\le\infty$ | $\min\{\alpha/(1+2/p),1/2\}$ |
+| Probability simplex in $\ell_1$ | $\min\{\alpha/3,1/2\}$ |
 
-1. **Exact Dimension-Accuracy Exponents, Logarithm-Free Rates, and Transition Lower Bounds on $\ell_p$ Balls and the Simplex (Theorems 1, 5, 6, 7, 8, 9):** At $\eta = d^{-\alpha}$ ($\alpha > 0$) with sufficiently large polynomial batch width $Q = \operatorname{poly}(d, 1/\eta)$ (upper bounds, in the parallel query-depth model with unbounded local computation) and any fixed polynomial width $Q \le d^a$ (lower bounds for $d \ge d_0(a)$, allowing arbitrary global joint value-and-gradient queries):
-   - **$B_p^d$ ($1 \le p \le 2$):** $\widetilde{\Theta}\bigl(\min\{\eta^{-1/2},\, (d^{2-2/p}/\eta)^{1/3},\, \sqrt{d}\}\bigr)$, exponent $\min\{\alpha/2,\, (\alpha + 2 - 2/p)/3,\, 1/2\}$, with critical threshold $\alpha_c(p) = \max(1, 2/p - 1/2)$. Absolute constants remain completely uniform as $p \to 1^+$: Theorem 7 achieves $O(\log^4(2dT)/T^3)$ in $O(T\log^4(2dT))$ rounds for $1 < p \le 1 + 1/\log(2d)$, combining with Theorem 6 to yield $O(\log^{11}(2dT) D_p^2 / T^3)$ uniformly across $1 < p \le 2$.
-   - **$B_p^d$ ($2 \le p < \infty$):** $\widetilde{\Theta}\bigl(\min\{\eta^{-p/(p+2)},\, \sqrt{d}\}\bigr)$, exponent $\min\{\alpha p/(p+2),\, 1/2\}$, threshold $\alpha_c(p) = 1/2 + 1/p$. Theorem 8(1) uses an asymmetric ordered maximum $D_\gamma$ to remove the logarithmic loss across all $2 \le p \le \infty$, proving exact $c N^{-1-2/p}$ in the short range ($d \ge C N^2 \log(2N(Q+1))$, covering $N \lesssim \sqrt{d/\log d}$ at polynomial width) and matching sequential acceleration up to absolute constants for every fixed $2 \le p < \infty$ and fixed $\alpha < \alpha_c(p)$.
-   - **$B_\infty^d$ ($p = \infty$):** $\Theta(R^{-1})$ throughout the short range $R \lesssim \sqrt{d/\log d}$ (no $\log$ loss via Theorem 8(1)), $\widetilde{\Theta}(\min\{\eta^{-1}, \sqrt{d}\})$ overall, exponent $\min\{\alpha, 1/2\}$, threshold $\alpha_c(\infty) = 1/2$.
-   - **Probability simplex $\Delta_{d+1}$ and $B_1^d$:** $\widetilde{\Theta}\bigl(\min\{\eta^{-1/3},\, \sqrt{d}\}\bigr)$, exponent $\min\{\alpha/3,\, 1/2\}$, threshold $\alpha_c = 3/2$. Theorem 5 delivers $\widetilde{O}(R^{-3})$ error in $R$ actual adaptive rounds (surpassing the classical deterministic sequential $\widetilde{\Theta}(R^{-2})$ benchmark), while Theorem 9 proves a matching logarithm-free $\Omega(R^{-3})$ lower bound for all fixed powers $R = d^\theta$ ($0 < \theta < 1/2$) via guarded predictable multiplicative weights and projected sign slopes.
-   - **Universal One-Sided Transition Lower Bounds (Theorem 8(2) & Corollary 12.1):** For *every* fixed $p \in [1, \infty]$ and $\Delta_{d+1}$ ($Q \le d^a$, $d \ge d_0(a)$), saturation at $\alpha_c(p)$ is sharp in exponent and the parallel depth is at least $\Omega(\sqrt{d/\log d}\,\log\log d)$ at $\alpha = \alpha_c(p)$ and at least $\Omega(\sqrt{d\log d})$ for every fixed $\alpha > \alpha_c(p)$ (in particular, Euclidean depth is $\Theta(d^{2/5})$ at $\alpha = 4/5$ and $\Omega(\sqrt{d\log d})$ for fixed $\alpha > 1$, refuting any $\widetilde{O}(d^{1/3})$ ceiling).
-2. **Universal Envelopes over All Known Convex Bodies (Theorem 2):** Measuring displacements in the affine-invariant difference norm $D = K - K$, every compact convex body requires $\widetilde{\Omega}(\min\{\eta^{-1/3}, \sqrt{d}\})$ rounds and admits $\widetilde{O}(\min\{\eta^{-1}, \sqrt{d}\})$ rounds. Both envelopes are sharp in powers (attained on simplices and hypercubes), collapsing uniformly to exponent $1/2$ on every body for all $\alpha \ge 3/2$.
-3. **Arbitrarily High Precision at Fixed Polynomial Width (Theorems 3 & 4, Corollary 10.4):** Refuting the smooth high-probability linear-in-$d$ lower-bound conjecture of Diakonikolas–Guzmán (*COLT* 2019, §4) on every convex body, we prove an unconditional lower bound $\Omega(\sqrt{d/U}\,\log(1/\eta))$ for all $\eta \le \exp(-80 U)$ (where $U = \log(10^5(Q+1)d^3)$) with no upper restriction on $\log(1/\eta)$, and a matching fixed-width upper bound $O(\sqrt{d}\log^{5/2}(2d)[1 + \log_+(1/\eta)/\log(2d)])$ with a single polynomial batch width $Q_0(d)$ independent of $\eta$ (extending directly to randomized, values-only minimization on Nemirovski's continuous bounded-range cube objective class).
+**Simplex and one-norm ball.** For $0<\alpha<3/2$ the depth is $\Theta((d^\alpha\log d)^{1/3})$. For $1\le T\le d^{1/2-\xi}$ with fixed $0<\xi<1/4$ the error divided by $L$ is of order $\min\{T^{-2},\log(2d)/T^3\}$. For fixed $1<p<2$, the corresponding short-range order is $\min\{T^{-2},d^{2-2/p}/(T^3\log(2d))\}$. Section 11 gives separate estimates uniform as $p$ tends to one.
 
-## Verification
+**Cube and general bodies.** On the cube the normalized error is $O(d/(T^3\log(2d)))$ at width polynomial in $d,T$. This gives $O(\sqrt d/(\log d)^{1/3})$ rounds at $\eta=d^{-1/2}$. The error bound extends to every known body of diameter at most one with global smoothness and global gradient queries. In the difference norm the simplex and cube attain the extreme exponents over all bodies. Every body has exponent $1/2$ for $\alpha\ge3/2$.
 
-The standalone verification script `verify.py` uses only the Python 3 standard library (`math`, `random`, `fractions`, `itertools`) and runs deterministically in isolated mode:
+**Euclidean unit ball.** The minimax error is $(1+o(1))L/T^2$ as $T\to\infty$ with $T^2\log d=o(d)$. Under the global smoothness promise the limiting error for fixed $T$ is $L R_T$ for any polynomially bounded width. Section 16 gives the OptISTA recurrence and distinguishes consecutive budgets for $T=o((d/\log d)^{1/3})$. For one round and every $Q\ge2$ the improvement over $L/6$ is of order $L\min\{1,(\log Q)/d\}$ even with smoothness restricted to the ball. For this expectation statement the rules are jointly measurable in replies and seed.
 
-```bash
+**High precision.** One polynomial width independent of $\eta$ suffices for $O(\sqrt d\log^{3/2}(2d)\log(2d/\eta))$ rounds on any body in its difference norm for $0<\eta\le1$. For sufficiently large $d$, $Q\le d^a$, $U=\log(10^5(Q+1)d^3)$ and $\eta\le e^{-80U}$ the lower bound is $\Omega(\sqrt{d/U}\log(1/\eta))$. At fixed positive dimension the depth for arbitrary width is $\Theta_d(1+\log(1/\eta)/\log(1+Q))$. The fixed polynomial width upper bound also holds for continuous convex objectives of oscillation at most one with only interior values, taking $\eta$ as absolute tolerance.
+
+## Reproduction
+
+Compile the manuscript with Tectonic and run the checks from this directory with Python 3.8 or later. The script uses only the standard library.
+
+~~~sh
+tectonic main.tex
 python3 -I -B -W error verify.py
-```
+~~~
 
-It executes 11 finite verification suites (78,397 deterministic checks, 0 failures) testing selected analytical identities, algebraic inequalities, edge cases, and finite-dimensional instances across Sections 1–13 (including numerical KKT bisection exclusion and disjoint-block curvature, dense orthogonal barriers and simplex pullbacks, simplex $T^{-3}$ truncated-sum Poisson-perspective derivatives and strict Jensen gaps, feasible small-$p$ guards and perturbed Proposition 2.2 trajectories, Gaussian-frame trace-exponential, restoration-law, and deterministic quadrature checks of nonflat value/gradient/Hessian + quadratic-plus-projector estimators, nested-level superpolynomial-precision margins, one-sided perspective quadrature against cliff walls and affine minorants, phase-diagram thresholds $\alpha_c(p)$, uniform $p \to 1^+$ cone-slack, affine Poisson mean-shift, and exact weighted jump-price bounds including `C = 0` edge cases, ordered-maximum $D_\gamma$ suffix omission, two-branch dense/sparse multi-group comparisons, and correlated reused-block projections, and Section 13 global-freeze active-weight and unmasked ordered-maximum exact-tie full-gradient checks). These scripts serve as sanity and falsification tests on finite instances and do not replace the analytical proofs of asymptotic tail bounds, minimax quantifiers, or full algorithms. No formal proof-assistant verification is claimed.
-
-## Building the Manuscript
-
-Compile `main.tex` with Tectonic (0 warnings, 66 pages):
-
-```bash
-tectonic -X compile main.tex
-```
+The [verification script](verify.py) tests selected finite cases with rational arithmetic, high-precision decimal arithmetic, numerical quadrature, explicit optimization and seeded examples. Each counted case can include several assertions. The proofs of concentration, minimax transfer, geometric existence and asymptotic rates are analytic.
 
 ## License
 
-This work is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
+[Creative Commons Attribution 4.0 International](LICENSE)

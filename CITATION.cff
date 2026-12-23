@@ -11,7 +11,7 @@ authors:
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
 date-released: "2026-12-23"
-version: "2.1.0"
+version: "3.0.0"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/zxcipo753/smooth-parallel-convex-minimization-lp-and-general-bodies"
 keywords:

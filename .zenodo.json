@@ -1,19 +1,21 @@
 {
-  "title": "Smooth Parallel Convex Minimization on \u2113\u209a Balls and Every Known Convex Body",
+  "title": "Smooth Parallel Convex Minimization on ℓₚ Balls and Every Known Convex Body",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-23",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "license": "cc-by-4.0",
   "access_right": "open",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
   "keywords": [
@@ -27,11 +29,11 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/smooth-parallel-convex-minimization-lp-and-general-bodies/releases/tag/v2.1.0",
+      "identifier": "https://github.com/zxcipo753/smooth-parallel-convex-minimization-lp-and-general-bodies",
       "relation": "isSupplementedBy",
       "resource_type": "software",
       "scheme": "url"
     }
   ],
-  "description": "<p>A polynomial batch of parallel queries strictly accelerates smooth convex minimization on the probability simplex and the \u2113<sub>1</sub> ball beyond the classical deterministic sequential \u0398\u0303(T<sup>\u22122</sup>) benchmark: with unit gradient Lipschitz constant in the \u2113<sub>1</sub> norm, R adaptive rounds achieve suboptimality \u00d5(R<sup>\u22123</sup>) in the large-dimension regime, matching our logarithm-free \u03a9(R<sup>\u22123</sup>) lower bound for every fixed power R = d<sup>\u03b8</sup> (0 &lt; \u03b8 &lt; 1/2) and our \u03a9\u0303(min{\u03b7<sup>\u22121/3</sup>, \u221ad}) lower bound across the entire spectrum, where \u03b7 = \u03b5/L. Throughout the short range R \u2272 \u221a(d/log d) at polynomial width (including every fixed power R = d<sup>\u03b8</sup>, 0 &lt; \u03b8 &lt; 1/2), the rate remains \u0398(R<sup>\u22122</sup>) on the Euclidean ball B<sub>2</sub><sup>d</sup> (including \u0398(d<sup>2/5</sup>) at \u03b7 = d<sup>\u22124/5</sup>, refuting any \u00d5(d<sup>1/3</sup>) ceiling) and \u0398(R<sup>\u22121</sup>) without logarithmic loss on the hypercube B<sub>\u221e</sub><sup>d</sup>.</p><p>We determine the exact dimension-accuracy query-depth exponent at \u03b7 = d<sup>\u2212\u03b1</sup> (\u03b1 &gt; 0) across all unit \u2113<sub>p</sub> balls (1 \u2264 p \u2264 \u221e) and the probability simplex: min{\u03b1/2, (\u03b1 + 2 \u2212 2/p)/3, 1/2} for 1 \u2264 p \u2264 2 (with absolute constants completely uniform as p \u2192 1<sup>+</sup>), min{\u03b1p/(p+2), 1/2} for 2 \u2264 p &lt; \u221e, min{\u03b1, 1/2} for p = \u221e, and min{\u03b1/3, 1/2} on the simplex. At and above each geometry's critical saturation threshold \u03b1<sub>c</sub>(p) (sharp in exponent), multi-group orthogonal and reused sparse-block constructions prove one-sided transition lower bounds \u03a9(\u221a(d/log d) log log d) at \u03b1 = \u03b1<sub>c</sub>(p) and \u03a9(\u221a(d log d)) for every fixed \u03b1 &gt; \u03b1<sub>c</sub>(p) across all p \u2208 [1, \u221e] and the simplex. Over arbitrary known compact convex bodies K \u2282 R<sup>d</sup> in the difference norm D = K \u2212 K, we establish the universal envelopes \u03a9\u0303(min{\u03b7<sup>\u22121/3</sup>, \u221ad}) and \u00d5(min{\u03b7<sup>\u22121</sup>, \u221ad}), sharp in powers (attained on simplices and cubes), with uniform saturation to exponent 1/2 on every body for all \u03b1 \u2265 3/2.</p><p>In the arbitrarily-high-precision regime with a fixed batch width Q = poly(d) independent of \u03b7, we refute the smooth high-probability linear-in-d lower-bound conjecture of Diakonikolas\u2013Guzm\u00e1n (COLT 2019, \u00a74) on every convex body, proving an unconditional lower bound \u03a9(\u221a(d / log((Q+1)d)) log(1/\u03b7)) for all \u03b7 \u2264 exp(\u221280 log(10<sup>5</sup>(Q+1)d<sup>3</sup>)) and a matching fixed-poly(d)-width upper bound O(\u221ad log<sup>5/2</sup>(2d)[1 + log<sub>+</sub>(1/\u03b7)/log(2d)]) on every known body (extending directly to randomized, values-only minimization on Nemirovski's continuous bounded-range cube objective class).</p><p><strong>Updates in v2.1.0:</strong> Completes and tightens proofs and scope precision across Sections 1\u201313: (i) restores the exact incoming-rate linear mean-change identity and affine-canceling rectangular second-difference bound in Theorem 7 (Section 11), together with the exact weighted jump-price inequality and positive-denominator telescoping bound valid at C = 0 and C' = 0; (ii) replaces the dense multi-group scalar bound in Theorem 8(2) (Section 12) with the two-branch lower bound max{9/32, W \u2212 1/16} \u2265 (W+1)/8, expands the three-branch sparse comparison transparently, enforces prefix-measurable good events in the sparse tail tests, and distinguishes the slab threshold and C<sup>1,1</sup> ordered-maximum insertion parameter; (iii) replaces the post-freeze norm bound in Theorem 9 (Section 13) with the deterministic active-weight bound \u2211 w\u0304<sub>ij</sub> \u2264 2d and disambiguates simplex size from the block parameter; (iv) refines short-range dimension scope (R \u2272 \u221a(d/log d) / fixed powers R = d<sup>\u03b8</sup>), deterministic sequential benchmarks, and literature comparisons (Section 1.3 and Corollary 10.4); (v) adds strictly interior contractions (1 \u2212 \u03c4)\u03c0y for value-only queries in Section 8, explicit inductive previous-frame, polynomial-growth, fixed-denominator covariance, and worst-path frame-cutoff arguments in Sections 8 and 10, a finite-transcript quantifier proof for boundary-center interior queries in Section 2, apex slope g(0) = 0 and disambiguated initial safe point z<sub>init</sub> across Sections 2\u201311, and a cleaned 21-entry bibliography with one version-specific DOI per companion preprint. Includes the 66-page self-contained manuscript and expanded zero-dependency Python 3 script (11 suites, 78,397 deterministic checks including affine Poisson mean-shift, perturbed accelerated trajectories, deterministic quadrature of nonflat Gaussian-frame value/gradient/Hessian estimators, two-branch multi-group bounds, global-freeze witnesses, and unmasked ordered-maximum exact-tie full-gradient checks, 0 failures; no formal proof-assistant verification is claimed).</p>"
+  "description": "<p>We study the randomized query depth of smooth convex minimization with unrestricted local computation. At normalized accuracy ε/L = d<sup>−α</sup> and sufficiently large polynomial width, we determine the depth exponent on every fixed ℓ<sub>p</sub> ball and on the simplex. Upper bounds use interior gradients. The lower bounds allow exact global values and gradients. In the difference norm the simplex and cube attain the two extreme exponents over known bodies, which coincide at 1/2 for α ≥ 3/2.</p><p>On the simplex and the one-norm ball we obtain order (d<sup>α</sup> log d)<sup>1/3</sup> rounds for 0 &lt; α &lt; 3/2 and locate the change of error rate at logarithmic depth. On the cube the critical accuracy d<sup>−1/2</sup> takes O(√d/(log d)<sup>1/3</sup>) rounds. The cubic upper estimate extends to all bodies of diameter one under global smoothness and global gradient access.</p><p>The Euclidean minimax error is asymptotic to L/T² for growing T with T² log d = o(d). Under global smoothness it converges to the OptISTA bound at each fixed round count. For a single batch of Q ≥ 2 probes the improvement over L/6 has order L min{1, (log Q)/d}, including in expectation for jointly measurable rules. We also give precision bounds at fixed polynomial width on every known convex body.</p>"
 }
