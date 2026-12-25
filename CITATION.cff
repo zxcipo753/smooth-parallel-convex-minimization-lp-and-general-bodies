@@ -1,7 +1,7 @@
-cff-version: 1.2.0
+cff-version: "1.2.0"
 message: "If you use or cite this work, please use the metadata below."
 type: article
-title: "Smooth Parallel Convex Minimization on ℓₚ Balls and Every Known Convex Body"
+title: "Parallel Query Depth for Smooth Convex Minimization on ℓₚ Balls and General Convex Bodies"
 authors:
   - family-names: "Peng"
     given-names: "Qian"
@@ -10,15 +10,15 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-date-released: "2026-12-23"
-version: "3.0.0"
+version: "4.0.0"
+doi: "10.5281/zenodo.25634722"
+date-released: "2026-12-25"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/zxcipo753/smooth-parallel-convex-minimization-lp-and-general-bodies"
 keywords:
   - "parallel convex optimization"
-  - "smooth convex optimization"
-  - "adaptive query complexity"
-  - "Lp balls"
-  - "probability simplex"
+  - "smooth minimization"
+  - "query complexity"
+  - "lp balls"
   - "convex bodies"
-  - "oracle lower bounds"
+  - "weak spherical nets"

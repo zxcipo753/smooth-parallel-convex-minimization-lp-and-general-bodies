@@ -1,6 +1,6 @@
 """
 Standalone verification suite for
-  "Smooth Parallel Convex Minimization on l_p Balls and Every Known Convex Body"
+  "Parallel Query Depth for Smooth Convex Minimization on l_p Balls and General Convex Bodies"
 
 Requires Python 3.8+ and only its standard library (cmath, decimal, fractions,
 itertools, math, random). Run in isolated mode with assertions enabled
@@ -1048,16 +1048,24 @@ def test_suite_6_nested_high_precision():
         assert 1.0 / (2.0 * (1.0 - theta)) <= 1.0
         checks += 1
 
+    # Section 9 separates V (accuracy per level) from U (width).
+    # Represent very large widths by log(Q+1), without materializing Q.
+    large_ratio = False
     for d_exp in [6, 8, 10, 12, 16, 30, 60]:
         d = 10**d_exp
-        for degree in [1, 2, 5, 10, 30]:
-            U = math.log(1e5) + math.log(d) * (degree + 3) + math.log1p(d ** (-degree))
+        V = math.log(2e5) + 3*math.log(d)
+        widths = [math.log(1 + d**degree) for degree in (0, 1, 2, 5, 10, 30)]
+        widths.extend(k*math.log(2) for k in (math.isqrt(d), d//12000))
+        for S in widths:
+            U = math.log(1e5) + S + 3*math.log(d)
+            if U > d/16384:
+                continue
+            large_ratio |= U > 1000*V
             t = 16.0 * math.sqrt(U / d)
-            if t > 0.125:
-                continue
-            N = int(math.sqrt(d * U) // 1024)
-            if N < 2:
-                continue
+            assert t <= 0.125
+            N = math.floor(V/(64*t))
+            assert 2 <= N <= d//2 and N*t <= V/64*(1+1e-14)
+            assert math.log(2) + S + 2*math.log(N) - 4*U < math.log(.001)
             assert math.log(t / 4.0) >= -4.0 * math.log(d)
             k_rem = d - N + 1
             assert 0.5 * (k_rem - 1) * ((t / 4.0) ** 2) >= 4.0 * U
@@ -1067,18 +1075,19 @@ def test_suite_6_nested_high_precision():
             ltau = lA + N * lb
             lG = lb - math.log1p(t) + lA + (N - 1) * (ls + lb)
             lrad = math.log(t / 8.0) + ltau
-            assert lG >= -U and lrad >= -U and lG < 0.0
-            assert N <= d / 2 and N >= math.sqrt(d * U) / 2048.0
+            assert lG >= -V and lrad >= -V and lG < 0.0
+            assert N >= V*math.sqrt(d/U)/2048.0
             for J in [2, 10, 1000, 100000]:
                 lR = (J - 1) * (lG - math.log(128.0))
                 gap = 2.0 * lR + lG
                 lmu = min(lR + lrad - math.log(4.0), gap - math.log(16.0))
                 logscale = -2.0 * math.log(8.0 * (d**2) * (d + 1.0))
-                assert gap - math.log(2.0) + lmu + logscale >= -20.0 * U * J
+                assert gap - math.log(2.0) + lmu + logscale >= -20.0 * V * J
                 # R = floor(J*N/2) - 1 rounds + 1 output probe <= ceil(J/2)*N
                 R_rounds = (J * N) // 2 - 1
                 assert R_rounds + 1 <= ((J + 1) // 2) * N
                 checks += 1
+    assert large_ratio
     print(f"[PASS] Suite 6 (Section 9 nested-level obstruction & gap eq:nested-gap): {checks} checks")
     return checks
 
@@ -2617,6 +2626,146 @@ def test_suite_16_regimes_and_geometry():
     return checks
 
 
+def test_suite_17_width():
+    """Exact small examples for the volume and hidden-ball arguments."""
+    checks = 0
+
+    # Integrate f_n(y) f_n(2x-y) piecewise on [0,1]. The coefficients
+    # come from differentiating the inclusion-exclusion formula for the
+    # volume of a cube cut by a halfspace. Check conditional normalization
+    # and barycenter independently of the asserted conditional density.
+    def density(n, x):
+        if not 0 < x < 1:
+            return Frac(0)
+        return Frac(n, math.factorial(n-1))*sum(
+            (-1)**j*math.comb(n, j)*(n*x-j)**(n-1)
+            for j in range(n+1) if n*x > j)
+
+    def polynomial(n, a, b, mid):
+        # Power coefficients of f_n(a + b y) on the cell containing mid.
+        if not 0 < a+b*mid < 1:
+            return [Frac(0)]
+        return [Frac(n, math.factorial(n-1))*math.comb(n-1, k)*(n*b)**k
+                * sum((-1)**j*math.comb(n, j)*(n*a-j)**(n-1-k)
+                      for j in range(n+1) if n*(a+b*mid) > j)
+                for k in range(n)]
+
+    for n, i in product(range(1, 6), range(1, 16)):
+        x = Frac(i, 16)
+        grid = {Frac(j, n) for j in range(n+1)}
+        cuts = sorted(grid | {2*x-y for y in grid if 0 < 2*x-y < 1})
+        moments = [Frac(0), Frac(0)]
+        for lo, hi in zip(cuts, cuts[1:]):
+            mid = (lo+hi)/2
+            f = polynomial(n, Frac(0), 1, mid)
+            g = polynomial(n, 2*x, -1, mid)
+            for k, a in enumerate(f):
+                for l, b in enumerate(g):
+                    for t in (0, 1):
+                        j = k+l+1+t
+                        moments[t] += a*b*(hi**j-lo**j)/j
+        assert 2*moments[0] == density(2*n, x)
+        assert moments[1] == x*moments[0]
+        assert density(2*n, x) <= 2*density(n, x)
+        checks += 1
+
+    # Independently minimize an upper envelope of affine pieces plus a
+    # quadratic. All stationary points and pairwise intersections suffice.
+    def proximal(lines, z, mu):
+        candidates = {z-mu*a for a, _ in lines}
+        for a, b in lines:
+            for c, e in lines:
+                if a != c:
+                    candidates.add((e-b)/(a-c))
+        def objective(y):
+            return mu*max(a*y+b for a, b in lines)+(y-z)**2/2
+        y = min(candidates, key=objective)
+        return objective(y), z-y  # value and gradient of mu times the envelope
+
+    # Use just two separated choices per node. Only locality is being
+    # checked here, not the probability that a batch misses a random ball.
+    for theta, signs in product((Frac(1, 64), Frac(1, 128)), product((-1, 1), repeat=3)):
+        J = len(signs)
+        mu = theta**(2*J-1)
+        lines = [(Frac(0), Frac(0))]
+        nodes = []
+        center = Frac(0)
+        for j, sign in enumerate(signs):
+            radius = theta**j
+            center += sign*radius/2
+            for a in (-radius, radius):
+                lines.append((a, -a*center-2*theta*radius**2))
+            nodes.append((center, radius, list(lines)))
+        assert abs(center) < 1
+        assert proximal(lines, center, mu) == (0, 0)
+        # Also move a probe arbitrarily far beyond the unit ball.
+        for c, r, prefix in nodes:
+            for sign, stretch in product((-1, 1), (5*theta, 8*theta, 1, 10**6)):
+                z = c+sign*stretch*r
+                reply = proximal(lines, z, mu)
+                assert reply == proximal(prefix, z, mu)
+                assert reply[0] >= 2*mu*theta*r**2 >= theta**(4*J)
+                checks += 1
+
+    # Compare the strict dimension and depth powers for kappa=1.
+    for p in (Frac(1), Frac(21, 20), Frac(109, 100), Frac(12, 11), Frac(11, 10)):
+        u = 1-1/p
+        assert ((1+2*Frac(6, 5)*u)/3 < Frac(2, 5)) == (p < Frac(12, 11))
+        if p < Frac(12, 11):
+            beta = Frac(2) if u == 0 else (Frac(6, 5)+1/(10*u))/2
+            assert beta > Frac(6, 5) and (1+2*beta*u)/3 < Frac(2, 5) < beta/2
+        checks += 1
+    # In the unit disk the arc [-a,a] swept from its endpoint has
+    # area a - sin(2a)/2 (a sector minus a triangle). Independently
+    # integrate the cone Jacobian, and check the dyadic layer weights.
+    for a in (.01, .2, .7, math.pi/2, 2.0, math.pi):
+        kmax = 2048
+        h = 2*a/kmax
+        swept = h/6*sum((1 if i in (0, kmax) else 4 if i%2 else 2)
+                         *(1-math.cos(i*h)) for i in range(kmax+1))
+        assert abs(swept - (a-math.sin(2*a)/2)) < 1e-11
+        checks += 1
+    for j in range(1, 257):
+        f = Frac(j, 256)
+        mass = sum(Frac(1, 2**k) for k in range(10) if f >= Frac(1, 2**(k+1)))
+        assert f <= mass <= 4*f
+        checks += 1
+
+    # Directly enumerate the empirical distributions in a triangle.
+    # The affine coefficients cancel in expectation even when very large.
+    prob = (Frac(1, 2), Frac(1, 3), Frac(1, 6))
+    start = (Frac(1), Frac(0), Frac(0))
+    affine = (10**24, -10**25, 3)
+    def cost(y):
+        return sum(a*v + v*v/2 for a, v in zip(affine, y))
+    for k, j in product(range(1, 6), (1, 2, 7)):
+        h = Frac(2, j+1)
+        mean = tuple((1-h)*x+h*y for x, y in zip(start, prob))
+        value = Frac(0)
+        visited = set()
+        for seq in product(range(3), repeat=k):
+            hist = tuple(seq.count(i) for i in range(3))
+            visited.add(hist)
+            point = tuple((1-h)*x+h*t/k for x, t in zip(start, hist))
+            value += math.prod(prob[i] for i in seq)*cost(point)
+        assert len(visited) == math.comb(k+2, k)
+        assert value-cost(mean) == h*h*(1-_dot(prob, prob))/(2*k)
+        assert value-cost(mean) <= 2*h*h/k  # diameter two in l1
+        checks += 1
+    # Check that the signed corners of the inner scaled cube are
+    # available even at the endpoint p=infinity.
+    for d, p in product((2, 3, 7, 16, 257), (2, 3, 5, 10, math.inf)):
+        scale = d**(1/p-0.5)
+        coord = 1/(math.sqrt(d)*scale)
+        norm = coord if math.isinf(p) else (d*coord**p)**(1/p)
+        assert abs(norm-1) < 1e-12
+        logball = d/2*math.log(math.pi)-math.lgamma(1+d/2)
+        assert d*(math.log(2)-math.log(d)/2)-logball >= d*math.log(.4)
+        checks += 1
+    print(f"[PASS] Suite 17 (sample means, proximal locality, powers and grids): {checks} checks")
+    return checks
+
+
 def main():
     total = 0
     total += test_suite_1_disjoint_blocks()
@@ -2635,7 +2784,8 @@ def main():
     total += test_suite_14_transition()
     total += test_suite_15_one_batch()
     total += test_suite_16_regimes_and_geometry()
-    print(f"\nALL 16 VERIFICATION SUITES PASSED ({total} checks, 0 failures).")
+    total += test_suite_17_width()
+    print(f"\nALL 17 VERIFICATION SUITES PASSED ({total} checks, 0 failures).")
 
 
 if __name__ == "__main__":

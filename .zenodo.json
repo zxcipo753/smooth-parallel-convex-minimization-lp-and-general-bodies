@@ -1,11 +1,11 @@
 {
-  "title": "Smooth Parallel Convex Minimization on ℓₚ Balls and Every Known Convex Body",
+  "title": "Parallel Query Depth for Smooth Convex Minimization on ℓₚ Balls and General Convex Bodies",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-23",
-  "version": "3.0.0",
-  "license": "cc-by-4.0",
+  "version": "4.0.0",
+  "publication_date": "2026-12-25",
   "access_right": "open",
+  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -18,22 +18,13 @@
       "affiliations": []
     }
   ],
+  "description": "<p>On the unit &ell;<sub>1</sub> ball and the probability simplex in &ell;<sub>1</sub>, the randomized parallel query depth of L-smooth convex minimization is &Theta;((d<sup>&alpha;</sup> log d)<sup>1/3</sup>) at error &epsilon; = L d<sup>&minus;&alpha;</sup> for fixed 0 &lt; &alpha; &lt; 3/2 and sufficiently large polynomial batch width, refuting the previously claimed &Omega;((L/&epsilon;)<sup>2/5</sup>) lower bound in that range. Across all 1 &le; p &le; &infin;, we determine the exact polynomial-width depth exponent &theta;(p, &alpha;) on the unit &ell;<sub>p</sub> ball, together with the exact (1 + o(1)) L/T<sup>2</sup> Euclidean minimax constant and the extreme simplex/cube exponents in the difference-body norm K &minus; K.</p><p>In the exponential batch-width regime Q &ge; e<sup>&sigma; d</sup>, Theorem 4A establishes a dimension-uniform matching complexity law &Theta;(1 + d log(L/&epsilon;) / log(1 + Q)) on every known convex body, via a deterministic half-space depth volume cut that also yields matching weak nets for uniform spherical area of log size &Theta;(b + &radic;(db)).</p><p>Selected algebraic and structural reductions from the earlier release are formalized in the companion Lean 4 archive (SmoothParallelAllBodies_4K_verified.tar.gz); the full analytic complexity bounds and Theorem 4A are proved analytically with companion finite verification script verify.py.</p>",
   "keywords": [
     "parallel convex optimization",
-    "smooth convex optimization",
-    "adaptive query complexity",
-    "Lp balls",
-    "probability simplex",
+    "smooth minimization",
+    "query complexity",
+    "lp balls",
     "convex bodies",
-    "oracle lower bounds"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/zxcipo753/smooth-parallel-convex-minimization-lp-and-general-bodies",
-      "relation": "isSupplementedBy",
-      "resource_type": "software",
-      "scheme": "url"
-    }
-  ],
-  "description": "<p>We study the randomized query depth of smooth convex minimization with unrestricted local computation. At normalized accuracy ε/L = d<sup>−α</sup> and sufficiently large polynomial width, we determine the depth exponent on every fixed ℓ<sub>p</sub> ball and on the simplex. Upper bounds use interior gradients. The lower bounds allow exact global values and gradients. In the difference norm the simplex and cube attain the two extreme exponents over known bodies, which coincide at 1/2 for α ≥ 3/2.</p><p>On the simplex and the one-norm ball we obtain order (d<sup>α</sup> log d)<sup>1/3</sup> rounds for 0 &lt; α &lt; 3/2 and locate the change of error rate at logarithmic depth. On the cube the critical accuracy d<sup>−1/2</sup> takes O(√d/(log d)<sup>1/3</sup>) rounds. The cubic upper estimate extends to all bodies of diameter one under global smoothness and global gradient access.</p><p>The Euclidean minimax error is asymptotic to L/T² for growing T with T² log d = o(d). Under global smoothness it converges to the OptISTA bound at each fixed round count. For a single batch of Q ≥ 2 probes the improvement over L/6 has order L min{1, (log Q)/d}, including in expectation for jointly measurable rules. We also give precision bounds at fixed polynomial width on every known convex body.</p>"
+    "weak spherical nets"
+  ]
 }
